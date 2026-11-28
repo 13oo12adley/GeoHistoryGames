@@ -655,10 +655,10 @@
       this.seen[t] = true;
       if (t === "home") {
         this.modal = { kind: "note", title: "Your Redoubt", text:
-          "High above the crashing surf sits your family's cliffside estate. Here your silver, stone and timber are safely tucked away from the trouble below, and the Specialists you rescue gather to plan your survival.\n\nFill all four parts of the Redoubt before the old world falls: silver in the vault, stone and timber for the walls, grain for the hungry years, and at least 4 Specialists." };
+          "High above the crashing surf sits your family's cliffside estate. Here your silver, stone and timber are safely tucked away from the trouble below, and the Specialists you rescue gather to plan your survival.\n\nFill all four parts of the Redoubt before the old world falls: silver in the vault, stone and timber for the walls, grain for the hungry years, and at least 4 Specialists.\n\nYour ship waits in Ugarit. Tap Sea Lanes at the top to trade and send it sailing." };
       } else {
         this.modal = { kind: "note", title: "The Sea Lanes", text:
-          "Salt spray hits your face as your galley pulls away from the docks of Ugarit. Every port whispers about the \"Sea Peoples\", raiders and refugees nobody can name. Where they came from is still one of history's great puzzles.\n\nTap a port on the map to set a course. Buy copper and tin, smelt them into bronze at a workshop, and sell the bronze where the palaces pay most." };
+          "Salt spray hits your face as your galley pulls away from the docks of Ugarit. Every port whispers about the \"Sea Peoples\", raiders and refugees nobody can name. Where they came from is still one of history's great puzzles.\n\nEvery season:\n1. Buy and sell in port.\n2. Tap a port on the map to pick where your ship sails next.\n3. Press Advance season.\n\nSmelt copper and tin into bronze at a workshop, and sell it where the palaces pay most." };
       }
     }
 
@@ -730,7 +730,12 @@
       } else {
         this.drawTitleBackdrop();
       }
-      if (this.modal) this.drawModal();
+      if (this.modal) {
+        var first = this.objs.length;
+        this.drawModal();
+        // the modal sits above everything on the page, including map banners and toasts
+        for (var i = first; i < this.objs.length; i++) this.objs[i].setDepth(10 + this.objs[i].depth);
+      }
     }
 
     drawTitleBackdrop() {
@@ -753,12 +758,15 @@
       }
       // tabs
       var ty = P ? 62 : 56, th = P ? 50 : 48;
-      var tabs = [["home", "Home: the Redoubt"], ["sea", "Sea Lanes"]];
+      var idle = this.idleShips().length;
+      var tabs = [["home", "Home: the Redoubt"], ["sea", idle && this.tab !== "sea" ? "Sea Lanes \u25B6" : "Sea Lanes"]];
       var tw = P ? (W - 40) / 2 : 230;
       tabs.forEach(function (t, i) {
         var x = 20 + i * (tw + (P ? 0 : 8));
         var on = self.tab === t[0];
-        var r = self.box(x, ty, tw, th - 4, on ? C.parchment : C.aegean, 1, on ? null : 0x5d7aa3);
+        var nudge = t[0] === "sea" && idle && !on;
+        var r = self.box(x, ty, tw, th - 4, on ? C.parchment : nudge ? C.terracotta : C.aegean, 1, on ? null : nudge ? 0xf2c879 : 0x5d7aa3);
+        if (nudge) self.tweens.add({ targets: r, alpha: 0.7, duration: 700, yoyo: true, repeat: -1 });
         self.T(x + tw / 2, ty + (th - 4) / 2, t[1], F.btn, on ? CSS.ink : CSS.light, { bold: true, origin: [0.5, 0.5] });
         r.setInteractive({ useHandCursor: true });
         r.on("pointerup", function () { self.setTab(t[0]); });
@@ -797,9 +805,10 @@
       this.btn(W - bw - 16, y + 10, bw, fh - 20, "Advance season  ▶", function () { self.doAdvance(); }, { fill: C.aegean });
     }
 
-    doAdvance() {
+    doAdvance(force) {
       var s = this.s;
       this.flash = "";
+      if (!force && this.idleShips().length) { this.modal = { kind: "idle" }; return; }
       R.advance(s);
       this.tab = "home";
       this.modal = { kind: "report", step: "lines" };
@@ -813,7 +822,14 @@
       var colW = P ? W - 40 : 440;
       var x = 20, y = top;
 
-      this.T(x, y, R.omen(s), F.small, CSS.muted, { wrap: colW, display: false });
+      var idle = this.idleShips();
+      if (idle.length) {
+        var who = idle.length > 1 ? "Your ships need orders" : idle[0].name + " needs orders";
+        this.btn(x, y - 4, colW, P ? 50 : 42, who + ": go to the Sea Lanes \u25B6", function () { self.goPickPort(idle[0]); },
+          { fill: C.aegean, size: F.small });
+      } else {
+        this.T(x, y, R.omen(s), F.small, CSS.muted, { wrap: colW, display: false });
+      }
       y += P ? 54 : 50;
       this.T(x, y, "THE REDOUBT", F.small, CSS.bronze, { bold: true });
       y += P ? 30 : 28;
@@ -895,7 +911,8 @@
           var dot = st === "home" ? C.good : st === "aboard" ? C.aegean : C.parchmentDark;
           self.add_(self.add.circle(cx + 11, cy + 13, 10, dot).setStrokeStyle(2, C.bronze));
           self.T(cx + 28, cy, sp.role, F.small, st === "unknown" ? CSS.muted : CSS.ink, { bold: st !== "unknown" });
-          var sub = st === "home" ? sp.name + ", at home" : st === "aboard" ? sp.name + ", aboard ship" : "Not found yet";
+          var boat = st === "aboard" && self.shipCarrying(sp.id);
+          var sub = st === "home" ? sp.name + ", at home" : st === "aboard" ? sp.name + ", on " + (boat ? boat.name : "your ship") : "Not found yet";
           self.T(cx + 28, cy + 26, sub, F.small - 4, CSS.muted, { wrap: cw - 30 });
         });
       } else {
@@ -904,7 +921,8 @@
           var st = s.specialists[sp.id];
           var dot = st === "home" ? C.good : st === "aboard" ? C.aegean : C.parchmentDark;
           self.add_(self.add.circle(sx + 11, sy + 13, 10, dot).setStrokeStyle(2, C.bronze));
-          var title = st === "unknown" ? sp.role : sp.role + ": " + sp.name + (st === "aboard" ? " (aboard ship)" : "");
+          var boat = st === "aboard" && self.shipCarrying(sp.id);
+          var title = st === "unknown" ? sp.role : sp.role + ": " + sp.name + (st === "aboard" ? " (on " + (boat ? boat.name : "your ship") + ")" : "");
           self.T(sx + 30, sy, title, F.small + 1, st === "unknown" ? CSS.muted : CSS.ink, { bold: st !== "unknown" });
           self.T(sx + 30, sy + 24, sp.perk, F.small - 2, CSS.muted, { wrap: sw - 34 });
           sy += srow;
@@ -919,10 +937,24 @@
 
     say(err) { this.flash = err || ""; }
 
+    // Ships sitting in a harbor with no port picked for next season.
+    idleShips() { return this.s.fleet.filter(function (sh) { return sh.at && !sh.to; }); }
+    shipCarrying(specId) {
+      return this.s.fleet.filter(function (sh) { return sh.passengers.indexOf(specId) >= 0; })[0];
+    }
+    goPickPort(ship) {
+      if (ship) this.selShip = ship.id;
+      this.flash = "";
+      this.modal = null;
+      this.tab = "sea";
+      if (!this.seen.sea) this.showFirstLook("sea");
+    }
+
     // ---------- SEA ----------
     mapArea() {
       var P = this.portrait, W = this.W;
-      return P ? { x: 8, y: 116, w: W - 16, h: 344 } : { x: 12, y: 110, w: 568, h: 420 };
+      // on phones the map gives up some height when there are two ship buttons to show
+      return P ? { x: 8, y: 116, w: W - 16, h: this.s && this.s.fleet.length > 1 ? 292 : 344 } : { x: 12, y: 110, w: 568, h: 420 };
     }
     proj(lon, lat) {
       var m = this.mapGeo;
@@ -997,6 +1029,31 @@
         hit.on("pointerup", function () { self.tapPort(p.id); });
       });
 
+      // a banner on the map that says what to do next
+      var banner = null, bannerFill = C.terracotta;
+      if (ship && ship.at && !ship.to) banner = this.portrait ? "Tap a port for " + ship.name + " to sail" : "Tap a port to choose where " + ship.name + " sails next";
+      else if (ship && ship.at && ship.to) {
+        var tt = R.travel(s, ship.at, ship.to);
+        banner = ship.name + " \u2192 " + PORT[ship.to].name + " (" + tt + " season" + (tt > 1 ? "s" : "") + "). Ready to sail!";
+        bannerFill = C.good;
+      } else if (ship) {
+        banner = ship.name + " is at sea, " + ship.left + " season" + (ship.left > 1 ? "s" : "") + " from " + PORT[ship.to].name;
+        bannerFill = C.aegean;
+      }
+      if (banner) {
+        var bt = this.T(M.ox + mw / 2, M.oy + 10, banner, F.small, CSS.light, { bold: true, origin: [0.5, 0], align: "center", wrap: mw - 40 });
+        var bb = this.box(M.ox + 8, M.oy + 4, mw - 16, bt.height + 12, bannerFill, 0.95);
+        bt.setDepth(2); bb.setDepth(1.9);
+      }
+      if (ship && ship.at && !ship.to) {
+        PORTS.forEach(function (p) {
+          if (p.id === ship.at || s.dark[p.id]) return;
+          var q = self.proj(p.lon, p.lat);
+          var ring = self.add_(self.add.circle(q.x, q.y, 14, 0, 0).setStrokeStyle(3, 0xf2c879));
+          self.tweens.add({ targets: ring, scale: 1.9, alpha: 0, duration: 1300, repeat: -1 });
+        });
+      }
+
       // ships
       s.fleet.forEach(function (sh, i) {
         var pos;
@@ -1010,7 +1067,17 @@
           var pa = self.proj(a.lon, a.lat), pb = self.proj(b.lon, b.lat);
           pos = { x: pa.x + (pb.x - pa.x) * f, y: pa.y + (pb.y - pa.y) * f };
         }
-        self.drawShipIcon(pos.x, pos.y, sh.id === self.selShip);
+        var sel = sh.id === self.selShip;
+        if (sel) self.add_(self.add.circle(pos.x, pos.y - 6, 24, 0xf2c879, 0.6).setStrokeStyle(3, C.ink));
+        self.drawShipIcon(pos.x, pos.y, sel);
+        if (s.fleet.length > 1) {
+          var tag = self.T(pos.x, pos.y + 10, sh.name, F.small - 5, sel ? CSS.ink : CSS.light, { bold: true, origin: [0.5, 0] });
+          var tb = self.box(tag.x - tag.width / 2 - 4, tag.y - 1, tag.width + 8, tag.height + 2, sel ? 0xf2c879 : C.ink, 0.9);
+          tag.setDepth(1.2); tb.setDepth(1.1);
+        }
+        var hit = self.add_(self.add.circle(pos.x, pos.y - 6, 24, 0xffffff, 0.001).setInteractive({ useHandCursor: true }));
+        hit.setDepth(1.3);
+        hit.on("pointerup", function () { self.selShip = sh.id; self.flash = ""; self.refresh(); });
       });
     }
 
@@ -1054,16 +1121,20 @@
 
     drawShipPanel(ship) {
       var s = this.s, W = this.W, F = this.F, P = this.portrait, self = this;
-      var x = P ? 20 : 596, y = P ? 468 : 112, w = P ? W - 40 : W - 612;
+      var A = this.mapArea();
+      var x = P ? 20 : 596, y = P ? A.y + A.h + 8 : 112, w = P ? W - 40 : W - 612;
 
       if (s.fleet.length > 1) {
-        var cw = (w - 8) / 2;
+        var cw = (w - 8) / 2, chh = P ? 58 : 50;
         s.fleet.forEach(function (sh, i) {
           var on = sh.id === self.selShip;
-          self.btn(x + i * (cw + 8), y, cw, P ? 44 : 38, sh.name, function () { self.selShip = sh.id; self.flash = ""; },
-            { fill: on ? C.aegean : C.parchmentDark, color: on ? CSS.light : CSS.ink, stroke: C.aegean, size: F.small });
+          var status = !sh.at ? "at sea" : sh.to ? "\u2192 " + PORT[sh.to].name : "needs a port!";
+          var cx = x + i * (cw + 8);
+          if (on) self.box(cx - 4, y - 4, cw + 8, chh + 8, C.ink);
+          self.btn(cx, y, cw, chh, (on ? "\u25B6 " : "") + sh.name, function () { self.selShip = sh.id; self.flash = ""; },
+            { fill: on ? 0xf2c879 : C.parchmentDark, color: on ? CSS.ink : CSS.muted, stroke: on ? null : C.bronze, size: F.small, sub: status });
         });
-        y += P ? 52 : 44;
+        y += chh + (P ? 10 : 8);
       }
       if (!ship) {
         this.T(x, y, "You have no ships left.", F.big, CSS.terracotta, { bold: true, display: true });
@@ -1077,8 +1148,7 @@
         : "At sea, sailing to " + PORT[ship.to].name + ": " + ship.left + (ship.left === 1 ? " season left" : " seasons left"));
       this.T(x, y, where, F.body, CSS.ink, { bold: true, wrap: w });
       y += P ? 30 : 28;
-      var pass = ship.passengers.length ? " · " + ship.passengers.length + " specialist" + (ship.passengers.length > 1 ? "s" : "") + " aboard" : "";
-      this.T(x, y, "Hold " + R.used(ship) + "/" + R.capacity(s) + " · Hull " + ship.hull + "%" + pass, F.small, ship.hull < 50 ? CSS.terracotta : CSS.muted, { wrap: w });
+      this.T(x, y, "Hold " + R.used(ship) + "/" + R.capacity(s) + " · Hull " + ship.hull + "%", F.small, ship.hull < 50 ? CSS.terracotta : CSS.muted, { wrap: w });
       y += P ? 30 : 28;
 
       var trading = ship.at && ship.at !== "home";
@@ -1088,7 +1158,7 @@
       if (trading) this.T(colPrice, y, "PRICE", F.small - 2, CSS.bronze, { bold: true, origin: [1, 0] });
       this.T(colHave, y, "HAVE", F.small - 2, CSS.bronze, { bold: true, origin: [1, 0] });
       y += P ? 26 : 24;
-      var rh = P ? 42 : 40, bw = P ? 92 : 58;
+      var rh = P ? 42 : 36, bw = P ? 92 : 58;
       R.GOODS.forEach(function (gd) {
         var pr = trading ? R.price(s, ship.at, gd.id) : null;
         var buyable = trading && R.canBuyHere(ship.at, gd.id);
@@ -1123,12 +1193,12 @@
           { enabled: rc > 0 && s.silver > 0, fill: C.bronze, size: F.small - 2 });
         y += abh + 8;
       }
-      var line = ship.at
-        ? (ship.to ? "Course: " + PORT[ship.to].name + " (" + R.travel(s, ship.at, ship.to) + " season" + (R.travel(s, ship.at, ship.to) > 1 ? "s" : "") + "). Leaves when you advance."
-                   : "Tap a port on the map to set a course.")
-        : "Orders can change once the ship docks.";
-      if (ship.at === "home") line = "Unload on the Home tab. " + line;
-      this.T(x, y, line, F.small, CSS.muted, { wrap: w });
+      if (ship.passengers.length) {
+        var names = ship.passengers.map(function (id) { return R.SPEC[id].name + " the " + R.SPEC[id].role.toLowerCase(); });
+        this.T(x, y, "Aboard: " + names.join(", "), F.small, CSS.aegean, { bold: true, wrap: w });
+      } else if (ship.at === "home") {
+        this.T(x, y, "Unload stone, grain and passengers on the Home tab.", F.small, CSS.muted, { wrap: w });
+      }
     }
 
     // ---------- MODALS ----------
@@ -1145,6 +1215,7 @@
       else if (m.kind === "note") this.drawNote(card);
       else if (m.kind === "report") this.drawReport(card);
       else if (m.kind === "end") this.drawEnd(card);
+      else if (m.kind === "idle") this.drawIdle(card);
     }
 
     heading(card, text, sub) {
@@ -1228,6 +1299,21 @@
       this.selShip = this.s.fleet[0].id;
       this.tab = "home";
       this.showFirstLook("home");
+    }
+
+    drawIdle(card) {
+      var F = this.F, self = this, P = this.portrait;
+      var idle = this.idleShips();
+      var y = this.heading(card, idle.length > 1 ? "Your ships have no orders" : idle[0].name + " has no orders");
+      var where = idle.map(function (sh) { return sh.name + " will wait at " + (sh.at === "home" ? "your Redoubt" : PORT[sh.at].name) + "."; }).join("\n");
+      this.T(card.x, y, where + "\n\nShips only sail when you pick a port for them on the Sea Lanes map. A ship that waits earns nothing this season, and the world keeps falling apart.",
+        F.body, CSS.ink, { wrap: card.w, lineSpacing: 6 });
+      var bh = P ? 76 : 62;
+      var by = card.bottom - bh * 2 - 12;
+      this.btn(card.x, by, card.w, bh, "Pick a port for " + idle[0].name, function () { self.goPickPort(idle[0]); },
+        { fill: C.terracotta, sub: "Go to the Sea Lanes map" });
+      this.btn(card.x, by + bh + 12, card.w, bh, "Wait in port and advance", function () { self.modal = null; self.doAdvance(true); },
+        { fill: C.parchmentDark, color: CSS.ink, stroke: C.bronze, sub: "The season passes anyway" });
     }
 
     drawNote(card) {
