@@ -1,5 +1,7 @@
 # Geo History Games
 
+Live at https://13oo12adley.github.io/GeoHistoryGames/
+
 Static landing page for the Geo History Games collection. Plain HTML, CSS and JavaScript, no build step, ready for GitHub Pages.
 
 ## How it fits together
