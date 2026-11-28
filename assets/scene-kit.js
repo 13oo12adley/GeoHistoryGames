@@ -41,6 +41,25 @@
   GHG.FONT_BODY = '"Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif';
   GHG.FONT_MONO = '"IBM Plex Mono", ui-monospace, Menlo, monospace';
 
+  // Change the canvas shape while this scene runs (for example a tall layout on phones held
+  // upright). The stage box follows the new shape, and both go back to 960 x 600 when the
+  // scene shuts down.
+  GHG.setStageSize = function (scene, w, h) {
+    var el = scene.game.canvas.parentElement;
+    if (el) el.style.aspectRatio = w + " / " + h;
+    scene.scale.setGameSize(w, h);
+    scene.scale.refresh();
+    if (!scene.__ghgRestoreSize) {
+      scene.__ghgRestoreSize = true;
+      scene.events.once("shutdown", function () {
+        scene.__ghgRestoreSize = false;
+        if (el) el.style.aspectRatio = "";
+        scene.scale.setGameSize(GHG.WIDTH, GHG.HEIGHT);
+        scene.scale.refresh();
+      });
+    }
+  };
+
   // A simple text button drawn in Phaser.
   GHG.button = function (scene, x, y, label, onClick, opts) {
     opts = opts || {};
