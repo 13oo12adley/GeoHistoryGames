@@ -196,7 +196,7 @@
       silver: RULES.startSilver, vault: 0, stone: 0, grain: 0,
       specialists: {}, fleet: [], nextShip: 0,
       darkIndex: 0, darkOrder: [], dark: {}, noise: {},
-      report: null, sinceOffer: 0, warned: {},
+      report: null, sinceOffer: 0, warned: {}, cooldown: {}, lastOffer: null,
       stats: { shipsLost: 0, shipsBuilt: 1, bronzeMade: 0, raids: 0, earned: 0 }
     };
     SPECIALISTS.forEach(function (sp) { s.specialists[sp.id] = "unknown"; });
@@ -257,12 +257,23 @@
   }
 
   // ---- Player actions (each returns an error string, or null when it worked) ----
+  function sellersOf(s, good) {
+    return PORTS.filter(function (p) { return p.sells && p.sells.indexOf(good) >= 0 && !s.dark[p.id]; })
+      .map(function (p) { return p.name; });
+  }
+  function goodName(good) { return GOODS.filter(function (g) { return g.id === good; })[0].name; }
   function buy(s, ship, good, n) {
     n = n || 1;
-    if (!ship.at || !canBuyHere(ship.at, good)) return "Nobody sells that here.";
+    if (!ship.at) return "The ship is at sea.";
+    if (!canBuyHere(ship.at, good)) {
+      var where = sellersOf(s, good);
+      var why = PORT[ship.at].name + " buys " + goodName(good).toLowerCase() + " but doesn't sell it.";
+      if (good === "bronze") return why + " Smelt your own at a workshop" + (where.length ? ", or buy it in " + where.join(" or ") : "") + ".";
+      return why + (where.length ? " Buy it in " + where.join(", ") + "." : " No open port sells it now.");
+    }
     var p = price(s, ship.at, good);
-    if (free(s, ship) < n) return "The hold is full.";
-    if (s.silver < p * n) return "Not enough silver.";
+    if (free(s, ship) < n) return "The hold is full. Sell something or unload at home first.";
+    if (s.silver < p * n) return "Not enough silver: it costs " + p * n + " and you have " + s.silver + ".";
     s.silver -= p * n; ship.cargo[good] += n;
     return null;
   }
@@ -271,7 +282,7 @@
     if (!ship.at) return "The ship is at sea.";
     var p = price(s, ship.at, good);
     if (p == null) return "Nobody buys that here.";
-    if (ship.cargo[good] < n) return "Nothing to sell.";
+    if (ship.cargo[good] < n) return "You have no " + goodName(good).toLowerCase() + " aboard to sell.";
     ship.cargo[good] -= n; s.silver += p * n; s.stats.earned += p * n;
     return null;
   }
@@ -408,12 +419,19 @@
           lines.push(sh.name + " is home at the Redoubt. Unload it on the Home tab.");
         } else {
           lines.push(sh.name + " has docked at " + PORT[sh.at].name + ".");
-          var pool = SPECIALISTS.filter(function (sp) { return s.specialists[sp.id] === "unknown"; });
+          // Refugees turn up now and then, more often as the world falls apart. Someone you
+          // turned away (or the last person offered) won't be back for a while.
+          var pool = SPECIALISTS.filter(function (sp) {
+            return s.specialists[sp.id] === "unknown" && sp.id !== s.lastOffer && !((s.cooldown[sp.id] || 0) > s.turn);
+          });
           if (pool.length) {
             s.sinceOffer++;
-            if (rng() < 0.15 + 0.2 * s.sinceOffer) {
+            var chance = Math.min(0.6, 0.12 + 0.05 * s.sinceOffer + (100 - s.stability) * 0.002);
+            if (rng() < chance) {
               s.sinceOffer = 0;
-              decisions.push({ type: "refugee", ship: sh.id, spec: pick(rng, pool).id, port: sh.at });
+              var who = pick(rng, pool).id;
+              s.lastOffer = who;
+              decisions.push({ type: "refugee", ship: sh.id, spec: who, port: sh.at });
             }
           }
         }
@@ -507,6 +525,7 @@
         sh.passengers.push(sp.id); s.specialists[sp.id] = "aboard";
         out = sp.name + " the " + sp.role.toLowerCase() + " is aboard " + sh.name + ". Bring them home to the Redoubt.";
       } else {
+        s.cooldown[sp.id] = s.turn + 6;
         out = sp.name + " watched " + sh.name + " sail away without them.";
       }
     }
@@ -752,16 +771,27 @@
       this.box(0, y, W, fh, C.parchmentDark);
       this.box(0, y, W, 2, C.bronze);
       var docked = s.fleet.filter(function (sh) { return sh.at && !sh.to; });
-      var hint = this.flash || (docked.length
+      var hint = docked.length
         ? docked.map(function (sh) { return sh.name; }).join(" and ") + (docked.length > 1 ? " have" : " has") + " no course set."
-        : "Your orders are ready.");
+        : "Your orders are ready.";
       var bw = P ? 250 : 260;
       if (P) {
         this.T(20, y + 10, R.seasonName(s.turn), F.small, CSS.ink, { bold: true });
-        this.T(20, y + 40, hint, F.small - 3, this.flash ? CSS.terracotta : CSS.muted, { wrap: W - bw - 50, bold: !!this.flash });
+        this.T(20, y + 40, hint, F.small - 3, CSS.muted, { wrap: W - bw - 50 });
       } else {
-        this.T(20, y + fh / 2, hint, F.small, this.flash ? CSS.terracotta : CSS.muted,
-          { origin: [0, 0.5], wrap: W - bw - 50, bold: !!this.flash });
+        this.T(20, y + fh / 2, hint, F.small, CSS.muted, { origin: [0, 0.5], wrap: W - bw - 50 });
+      }
+      // Feedback from the last tap (why something can't be done, where a ship is going)
+      // sits in a strip just above the footer, so long messages always fit.
+      if (this.flash) {
+        var msg = this.T(28, 0, this.flash, F.small, CSS.light, { bold: true, wrap: W - 56 });
+        var th = msg.height + 18;
+        var ty = y - th - 6;
+        var strip = this.box(12, ty, W - 24, th, C.ink, 0.94);
+        msg.y = ty + 9;
+        msg.setDepth(1); strip.setDepth(0.5);
+        strip.setInteractive({ useHandCursor: true });
+        strip.on("pointerup", function () { self.flash = ""; self.refresh(); });
       }
       this.btn(W - bw - 16, y + 10, bw, fh - 20, "Advance season  ▶", function () { self.doAdvance(); }, { fill: C.aegean });
     }
@@ -1044,9 +1074,14 @@
         self.T(colHave, y + (rh - 4) / 2, String(ship.cargo[gd.id]), F.small, CSS.ink, { origin: [1, 0.5], bold: true });
         if (trading) {
           self.btn(x + w - bw * 2 - 6, y + 2, bw, rh - 8, "Sell", function () { self.say(R.sell(s, ship, gd.id, 1)); },
-            { enabled: pr != null && ship.cargo[gd.id] > 0, fill: C.bronze, size: F.small - 1 });
-          self.btn(x + w - bw, y + 2, bw, rh - 8, "Buy", function () { self.say(R.buy(s, ship, gd.id, 1)); },
-            { enabled: buyable && s.silver >= pr && R.free(s, ship) > 0, fill: C.terracotta, size: F.small - 1 });
+            { dim: ship.cargo[gd.id] === 0, fill: C.bronze, size: F.small - 1 });
+          if (buyable) {
+            self.btn(x + w - bw, y + 2, bw, rh - 8, "Buy", function () { self.say(R.buy(s, ship, gd.id, 1)); },
+              { dim: s.silver < pr || R.free(s, ship) < 1, fill: C.terracotta, size: F.small - 1 });
+          } else {
+            self.btn(x + w - bw, y + 2, bw, rh - 8, "Not sold", function () { self.say(R.buy(s, ship, gd.id, 1)); },
+              { fill: C.parchmentDark, color: CSS.muted, size: F.small - 4 });
+          }
         }
         y += rh;
       });
