@@ -777,7 +777,8 @@
       var bw = P ? 250 : 260;
       if (P) {
         this.T(20, y + 10, R.seasonName(s.turn), F.small, CSS.ink, { bold: true });
-        this.T(20, y + 40, hint, F.small - 3, CSS.muted, { wrap: W - bw - 50 });
+        var short = docked.length > 1 ? "Both ships need a course." : docked.length ? docked[0].name + " needs a course." : "Orders ready.";
+        this.T(20, y + 40, short, F.small - 3, CSS.muted, { wrap: W - bw - 50 });
       } else {
         this.T(20, y + fh / 2, hint, F.small, CSS.muted, { origin: [0, 0.5], wrap: W - bw - 50 });
       }
@@ -813,16 +814,16 @@
       var x = 20, y = top;
 
       this.T(x, y, R.omen(s), F.small, CSS.muted, { wrap: colW, display: false });
-      y += P ? 62 : 50;
+      y += P ? 54 : 50;
       this.T(x, y, "THE REDOUBT", F.small, CSS.bronze, { bold: true });
-      y += P ? 32 : 28;
+      y += P ? 30 : 28;
       var rows = [
         ["Silver in the vault", s.vault, g.vault, 0xb8b8b8],
         ["Stone & timber", s.stone, g.stone, C.bronze],
         ["Grain", s.grain, g.grain, 0xc9a23c],
         ["Specialists at home", R.rescuedCount(s), g.specialists, C.terracotta]
       ];
-      var rowH = P ? 62 : 54;
+      var rowH = P ? 56 : 52;
       rows.forEach(function (r) {
         var done = r[1] >= r[2];
         self.T(x, y, r[0], F.body, CSS.ink, { bold: true });
@@ -831,65 +832,88 @@
         y += rowH;
       });
 
-      // actions
+      // actions: at most two rows on wide screens, three on phones, so nothing slides under the footer
       y += 6;
       var bh = P ? 58 : 48, gap = 10;
       var bw2 = (colW - gap) / 2;
       var room = g.vault - s.vault;
-      this.btn(x, y, bw2, bh, "Lock 10 shekels in the vault", function () { self.say(R.deposit(s, 10)); },
-        { enabled: s.silver > 0 && room > 0, size: F.small });
-      this.btn(x + bw2 + gap, y, bw2, bh, "Lock 50 shekels in the vault", function () { self.say(R.deposit(s, 50)); },
-        { enabled: s.silver > 0 && room > 0, size: F.small });
-      y += bh + gap;
-
-      var atHome = s.fleet.filter(function (sh) { return sh.at === "home"; });
       var actions = [];
-      atHome.forEach(function (sh) {
-        var has = sh.cargo.timber + sh.cargo.grain + sh.passengers.length > 0;
-        actions.push({ label: "Unload " + sh.name, ok: has, fn: function () {
-          var u = R.unload(s, sh);
-          var bits = [];
-          if (u.stone) bits.push(u.stone + " stone & timber");
-          if (u.grain) bits.push(u.grain + " grain");
-          u.people.forEach(function (id) { bits.push(R.SPEC[id].name + " the " + R.SPEC[id].role.toLowerCase()); });
-          self.flash = bits.length ? "Unloaded " + bits.join(", ") + "." : "Nothing more is needed from that hold.";
+      if (R.redoubtDone(s)) {
+        actions.push({ label: "Seal the gates and wait out the dark", ok: true, fill: C.good, wide: true, fn: function () {
+          self.modal = { kind: "end", won: true, sealed: true };
         } });
-      });
+      }
+      if (room > 0) {
+        actions.push({ label: "Lock 10 shekels in the vault", ok: s.silver > 0, fill: C.terracotta, fn: function () { self.say(R.deposit(s, 10)); } });
+        actions.push({ label: "Lock 50 shekels in the vault", ok: s.silver > 0, fill: C.terracotta, fn: function () { self.say(R.deposit(s, 50)); } });
+      }
+      var atHome = s.fleet.filter(function (sh) { return sh.at === "home"; });
+      var toUnload = atHome.filter(function (sh) { return sh.cargo.timber + sh.cargo.grain + sh.passengers.length > 0; });
+      if (toUnload.length) {
+        actions.push({ label: toUnload.length > 1 ? "Unload both ships" : "Unload " + toUnload[0].name, ok: true, fn: function () {
+          var st = 0, gr = 0, people = [];
+          toUnload.forEach(function (sh) {
+            var u = R.unload(s, sh); st += u.stone; gr += u.grain; people = people.concat(u.people);
+          });
+          var bits = [];
+          if (st) bits.push(st + " stone & timber");
+          if (gr) bits.push(gr + " grain");
+          people.forEach(function (id) { bits.push(R.SPEC[id].name + " the " + R.SPEC[id].role.toLowerCase()); });
+          self.flash = bits.length ? "Unloaded " + bits.join(", ") + "." : "The Redoubt doesn't need any more of that. It stays in the hold.";
+        } });
+      }
       if (s.fleet.length < R.RULES.maxShips) {
         actions.push({ label: (s.fleet.length ? "Build a second galley" : "Build a new galley") + ": " + R.RULES.shipCost + " shekels",
           ok: R.canBuildShip(s), fn: function () { self.say(R.buildShip(s)); self.selShip = s.fleet[s.fleet.length - 1].id; } });
       }
-      if (R.redoubtDone(s)) {
-        actions.push({ label: "Seal the gates and wait out the dark", ok: true, fill: C.good, fn: function () {
-          self.modal = { kind: "end", won: true, sealed: true };
+      if (P && s.report) {
+        actions.push({ label: "Read the last Scribe Report", ok: true, fill: C.parchmentDark, color: CSS.ink, fn: function () {
+          self.modal = { kind: "report", step: "review" };
         } });
       }
-      actions.forEach(function (a, i) {
-        var col = i % 2, ax = x + col * (bw2 + gap);
-        self.btn(ax, y, bw2, bh, a.label, a.fn, { enabled: a.ok, size: F.small, fill: a.fill != null ? a.fill : C.bronze });
-        if (col === 1 || i === actions.length - 1) y += bh + gap;
+      var col = 0;
+      actions.forEach(function (a) {
+        if (a.wide && col === 1) { y += bh + gap; col = 0; }
+        var w = a.wide ? colW : bw2;
+        self.btn(x + col * (bw2 + gap), y, w, bh, a.label, a.fn,
+          { enabled: a.ok, size: F.small, fill: a.fill != null ? a.fill : C.bronze, color: a.color, stroke: a.color ? C.bronze : null });
+        if (a.wide || col === 1) { y += bh + gap; col = 0; } else col = 1;
       });
+      if (col === 1) y += bh + gap;
 
       // specialists
-      var sx = P ? 20 : 490, sy = P ? y + 8 : top, sw = P ? W - 40 : W - 510;
+      var sw = P ? W - 40 : W - 510;
+      var sx = P ? 20 : 490, sy = P ? y + 4 : top;
       this.T(sx, sy, "SPECIALISTS  (rescue " + g.specialists + " of 6)", F.small, CSS.bronze, { bold: true });
-      sy += P ? 32 : 28;
-      var srow = P ? 50 : 56;
-      R.SPECIALISTS.forEach(function (sp) {
-        var st = s.specialists[sp.id];
-        var dot = st === "home" ? C.good : st === "aboard" ? C.aegean : C.parchmentDark;
-        self.add_(self.add.circle(sx + 11, sy + 13, 10, dot).setStrokeStyle(2, C.bronze));
-        var title = st === "unknown" ? sp.role : sp.role + ": " + sp.name + (st === "aboard" ? " (aboard ship)" : "");
-        self.T(sx + 30, sy, title, F.small + 1, st === "unknown" ? CSS.muted : CSS.ink, { bold: st !== "unknown" });
-        if (!P || st !== "unknown") {
-          self.T(sx + 30, sy + (P ? 25 : 24), sp.perk, F.small - 2, CSS.muted, { wrap: sw - 34 });
+      sy += P ? 30 : 28;
+      if (P) {
+        // two columns on phones
+        var cw = (sw - 12) / 2, ch = 62;
+        R.SPECIALISTS.forEach(function (sp, i) {
+          var st = s.specialists[sp.id];
+          var cx = sx + (i % 2) * (cw + 12), cy = sy + Math.floor(i / 2) * ch;
+          var dot = st === "home" ? C.good : st === "aboard" ? C.aegean : C.parchmentDark;
+          self.add_(self.add.circle(cx + 11, cy + 13, 10, dot).setStrokeStyle(2, C.bronze));
+          self.T(cx + 28, cy, sp.role, F.small, st === "unknown" ? CSS.muted : CSS.ink, { bold: st !== "unknown" });
+          var sub = st === "home" ? sp.name + ", at home" : st === "aboard" ? sp.name + ", aboard ship" : "Not found yet";
+          self.T(cx + 28, cy + 26, sub, F.small - 4, CSS.muted, { wrap: cw - 30 });
+        });
+      } else {
+        var srow = 56;
+        R.SPECIALISTS.forEach(function (sp) {
+          var st = s.specialists[sp.id];
+          var dot = st === "home" ? C.good : st === "aboard" ? C.aegean : C.parchmentDark;
+          self.add_(self.add.circle(sx + 11, sy + 13, 10, dot).setStrokeStyle(2, C.bronze));
+          var title = st === "unknown" ? sp.role : sp.role + ": " + sp.name + (st === "aboard" ? " (aboard ship)" : "");
+          self.T(sx + 30, sy, title, F.small + 1, st === "unknown" ? CSS.muted : CSS.ink, { bold: st !== "unknown" });
+          self.T(sx + 30, sy + 24, sp.perk, F.small - 2, CSS.muted, { wrap: sw - 34 });
+          sy += srow;
+        });
+        if (s.report) {
+          this.btn(sx, sy + 4, 260, 42, "Read the last Scribe Report", function () {
+            self.modal = { kind: "report", step: "review" };
+          }, { fill: C.parchmentDark, color: CSS.ink, stroke: C.bronze, size: F.small });
         }
-        sy += (P && st === "unknown") ? srow - 14 : srow;
-      });
-      if (s.report) {
-        this.btn(sx, sy + 4, P ? sw : 260, P ? 50 : 42, "Read the last Scribe Report", function () {
-          self.modal = { kind: "report", step: "review" };
-        }, { fill: C.parchmentDark, color: CSS.ink, stroke: C.bronze, size: F.small });
       }
     }
 
