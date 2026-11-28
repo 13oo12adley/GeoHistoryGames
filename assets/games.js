@@ -121,6 +121,17 @@ window.GHG = {
       books: []
     },
     {
+      slug: "wwi-geography-sprint",
+      title: "Lines on the Map: WWI Geography Sprint",
+      era: "modern", start: 1914, end: 1923,
+      place: "Europe, from the Western Front to the new borders of 1923",
+      regions: ["europe"],
+      hook: "Race the clock to drag empires, new nations and armies onto the map of Europe before, during and after World War I.",
+      manage: ["Empires & nations", "Armies & fronts", "Seconds on the clock"],
+      ready: true,
+      books: []
+    },
+    {
       slug: "convoy-escort",
       title: "Convoy Escort",
       era: "modern", start: 1940, end: 1943,

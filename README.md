@@ -20,6 +20,7 @@ assets/home.js                  Landing page filters and cards
 assets/site.css                 All styles (light and dark)
 assets/vendor/phaser-3.80.1.min.js  Phaser, served with the site
 assets/*-template.*             Templates the hub, redirect and scene files were generated from
+tools/wwi-maps/build_maps.py    Rebuilds the WWI game's maps (games/wwi-geography-sprint/map-data.js) from Natural Earth
 .nojekyll                       Tells GitHub Pages to serve files as-is
 ```
 
