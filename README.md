@@ -1,0 +1,70 @@
+# Geo History Games
+
+Static landing page for the Geo History Games collection. Plain HTML, CSS and JavaScript, no build step, ready for GitHub Pages.
+
+## How it fits together
+
+One shared stack. The landing page filters games by era and region. Each era has a hub page that launches its games as self-contained Phaser scenes in one shared canvas: start, play, finish, then back to the hub. No accounts, no saves, no streaks.
+
+```
+index.html                      Landing page: era timeline + region filters + game cards
+eras/<era>/index.html           Era hub: list of journeys + the Phaser stage + Dig deeper
+games/<slug>/scene.js           One self-contained Phaser scene per game
+games/<slug>/index.html         Old link, redirects to the game in its era hub
+assets/games.js                 The catalog. Every game, era and region lives here.
+assets/scene-kit.js             Shared helpers and the scene contract (read this before writing a game)
+assets/hub.js                   Hub page logic: loads a game's scene.js and runs it
+assets/home.js                  Landing page filters and cards
+assets/site.css                 All styles (light and dark)
+assets/vendor/phaser-3.80.1.min.js  Phaser, served with the site
+assets/*-template.*             Templates the hub, redirect and scene files were generated from
+.nojekyll                       Tells GitHub Pages to serve files as-is
+```
+
+## Writing a game
+
+In `games/<slug>/scene.js`:
+
+```js
+GHG.registerScene("<slug>", class extends Phaser.Scene {
+  create(data) {                 // data.game is this game's entry in games.js
+    // ... play ...
+    GHG.finish(this, { won: true, summary: "You held out 40 days" });
+  }
+});
+```
+
+The canvas is 960 x 600 and scales to fit. `GHG.color("era-medieval")`, `GHG.button(...)` and the font constants in `scene-kit.js` keep games looking like the site. A game hosted in its own repo sets `sceneUrl` in `games.js` to its published `scene.js`, and the hub loads that instead (Castle Defense does this). A game can load its own images or sounds from `games/<slug>/` (paths relative to the hub page are `../../games/<slug>/...`).
+
+## Publish on GitHub Pages
+
+1. Create a repository and push these files to the `main` branch.
+2. In the repository, go to Settings > Pages, choose "Deploy from a branch", pick `main` and `/ (root)`.
+3. The site appears at `https://<your-username>.github.io/<repo-name>/` after a minute or two.
+
+All links are relative, so it works under any repository name.
+
+## Add a game
+
+1. Add an entry to `games` in `assets/games.js` (slug, title, era, start/end years, place, regions, hook, manage).
+2. Copy any folder in `games/` to `games/<new-slug>/` and change the slug in both files.
+
+When a game is playable, set `ready: true` on it. The card then says "Play" instead of "See the journey".
+
+A game that still lives outside the shared stack (Castle Defense, until its Phaser rewrite lands) gets a `playUrl`. With `ready: true`, its placeholder scene shows a button that opens that address.
+
+## Add books (Dig deeper)
+
+Each game has a `books` list. Add entries like:
+
+```js
+books: [
+  { title: "Book title", author: "Author name", url: "https://your-affiliate-link", note: "Ages 8-12" }
+]
+```
+
+Until a game has books, its page shows three "coming soon" slots.
+
+## Sharing a filtered view
+
+Filters are kept in the address, so `?era=frontier` or `?region=europe` (or both) opens the landing page already filtered. `eras/<era>/?game=<slug>` opens a hub straight into a game.

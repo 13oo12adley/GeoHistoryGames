@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Modern Era · Geo History Games</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=IBM+Plex+Mono:wght@400;600&family=Zilla+Slab:wght@600;700&display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body data-era="modern">
+<header class="masthead">
+  <div class="wrap">
+    <a class="crumb" href="../../">← All games</a>
+    <h1 id="era-title">Modern Era</h1>
+    <p class="play-meta"><span class="yr" id="era-dates"></span></p>
+    <nav class="era-tabs" id="era-tabs" aria-label="Eras"></nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap stage-wrap">
+    <div id="game" class="stage live" aria-label="Game"></div>
+  </div>
+
+  <div class="wrap play-cols">
+    <section>
+      <h2>Journeys in this era</h2>
+      <ul class="journeys" id="journeys"></ul>
+    </section>
+    <aside class="dig" id="info" aria-labelledby="dig-h" hidden>
+      <p class="filter-label" id="info-place"></p>
+      <h2 id="dig-h">Dig deeper: <span id="info-title"></span></h2>
+      <p>Books for parents and kids who want to go further into this time and place.</p>
+      <ol id="books"></ol>
+      <p class="fine">Some book links may be affiliate links. Buying through them supports this site at no extra cost to you.</p>
+    </aside>
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <a href="../../">Geo History Games</a>
+    <span>Made for homeschool families</span>
+  </div>
+</footer>
+
+<script src="../../assets/vendor/phaser-3.80.1.min.js"></script>
+<script src="../../assets/games.js"></script>
+<script src="../../assets/scene-kit.js"></script>
+<script src="../../assets/hub.js"></script>
+</body>
+</html>

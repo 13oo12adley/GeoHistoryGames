@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Geo History Games</title>
+<meta name="description" content="Free history and geography journey games for homeschool families. Pick a time period or a place and start playing in your browser.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231c2a35'/%3E%3Cpath d='M6 22c5-9 9 2 14-6 2-3 4-4 6-4' stroke='%23c98a12' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='6' cy='22' r='2.5' fill='%23eef2ee'/%3E%3Ccircle cx='26' cy='12' r='2.5' fill='%23eef2ee'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=IBM+Plex+Mono:wght@400;600&family=Zilla+Slab:wght@600;700&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<header class="masthead">
+  <div class="wrap">
+    <a class="brand" href="./">
+      <svg width="22" height="22" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 22c5-9 9 2 14-6 2-3 4-4 6-4" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="6" cy="22" r="3" fill="currentColor"/><circle cx="26" cy="12" r="3" fill="currentColor"/></svg>
+      Geo History Games
+    </a>
+    <h1>Pick a time and place. <em>Then make the journey.</em></h1>
+    <p>History games where every choice costs something: food, soldiers, tin, time. Each one is a short trip through a real place and period, made for learning at the kitchen table.</p>
+    <ul class="facts">
+      <li>Free to play</li>
+      <li>No sign-up</li>
+      <li>Plays in the browser</li>
+    </ul>
+  </div>
+</header>
+
+<main>
+  <section class="wrap filters" aria-label="Find a game">
+    <div>
+      <p class="filter-label" id="era-label">When · tap an era</p>
+      <div class="timeline" id="timeline" role="group" aria-labelledby="era-label"></div>
+    </div>
+    <div>
+      <p class="filter-label" id="region-label">Where</p>
+      <div class="chips" id="regions" role="group" aria-labelledby="region-label"></div>
+    </div>
+    <div class="status">
+      <p id="summary" aria-live="polite"></p>
+      <span class="status-links">
+        <a class="linkish" id="hub-link" href="#" hidden></a>
+        <button type="button" class="linkish" id="clear" hidden>Clear filters</button>
+      </span>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <ul class="grid" id="grid"></ul>
+    <div class="empty" id="empty" hidden>
+      <h2>No journeys there yet</h2>
+      <p>Try another era or region, or <button type="button" class="linkish" id="empty-clear">see every game</button>.</p>
+    </div>
+  </div>
+
+  <section class="parents" id="parents">
+    <div class="wrap">
+      <div>
+        <h2>For parents</h2>
+        <p>Each game puts your child in charge of a real historical problem, like feeding a castle through a siege or getting the mail across the West before the telegraph. The numbers they juggle are the same trade-offs people faced at the time.</p>
+        <p>Games are short and need no account. Nothing is saved, so every play-through starts fresh.</p>
+      </div>
+      <div>
+        <h2>Dig deeper</h2>
+        <p>Every game page has a short reading list of books that go further into that time and place, so a game can lead into a week of history or civics reading.</p>
+        <p class="fine">Some book links may be affiliate links. Buying through them supports this site at no extra cost to you.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <span>Geo History Games</span>
+    <span>Made for homeschool families</span>
+  </div>
+</footer>
+
+<script src="assets/games.js"></script>
+<script src="assets/home.js"></script>
+</body>
+</html>

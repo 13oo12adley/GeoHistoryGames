@@ -1,0 +1,165 @@
+/*
+  Geo History Games: the game catalog.
+  Add a game by adding an entry here and copying any folder in /games/ to /games/<slug>/.
+
+  Years: negative numbers are BC, positive are AD.
+  `guess: true` marks fields Claude filled in that Brad has not confirmed yet.
+*/
+window.GHG = {
+  eras: [
+    { id: "ancient",     name: "Ancient World",      short: "Ancient",     from: -3500, to: 500 },
+    { id: "medieval",    name: "Middle Ages",        short: "Medieval",    from: 500,   to: 1450 },
+    { id: "exploration", name: "Age of Exploration", short: "Explore", from: 1450,  to: 1750 },
+    { id: "frontier",    name: "Industry & Frontier", short: "1800s",  from: 1750,  to: 1900 },
+    { id: "modern",      name: "Modern Era",         short: "1900s",       from: 1900,  to: 2000 }
+  ],
+
+  regions: [
+    { id: "north-america", name: "North America" },
+    { id: "europe",        name: "Europe" },
+    { id: "atlantic",      name: "Atlantic Ocean" },
+    { id: "mediterranean", name: "Mediterranean & North Africa" },
+    { id: "middle-east",   name: "Middle East & Central Asia" },
+    { id: "world",         name: "Around the World" }
+  ],
+
+  games: [
+    {
+      slug: "mesopotamian-diplomacy",
+      title: "Mesopotamian Diplomacy",
+      era: "ancient", start: -1800, end: -1750, guess: true,
+      place: "City-states of Mesopotamia (modern Iraq and Syria)",
+      regions: ["middle-east"],
+      hook: "Keep your city-state alive among rival kings. Trade grain, lend soldiers, and arrange marriage alliances.",
+      manage: ["Grain", "Soldiers", "Alliances"],
+      books: []
+    },
+    {
+      slug: "mediterranean-trading",
+      title: "Mediterranean Trading",
+      era: "ancient", start: -1500, end: -1177, guess: true,
+      place: "From the mountains of Afghanistan to the Aegean Sea",
+      regions: ["middle-east", "mediterranean"],
+      hook: "Carry tin from Afghanistan to the bronze workshops of the Mediterranean, and finish your trades before the Bronze Age collapse.",
+      manage: ["Tin & copper", "Ships & donkeys", "Time left"],
+      books: []
+    },
+    {
+      slug: "library-of-alexandria",
+      title: "Library of Alexandria",
+      era: "ancient", start: -283, end: -48, guess: true,
+      place: "Alexandria, Egypt",
+      regions: ["mediterranean"],
+      hook: "Run the great Library. With only so many copyists and shelves, choose which scrolls get copied and survive for the future.",
+      manage: ["Scrolls", "Copyists", "Shelf space"],
+      books: []
+    },
+    {
+      slug: "castle-defense",
+      title: "Castle Defense",
+      era: "medieval", start: 1150, end: 1350, guess: true,
+      place: "A castle in medieval Europe",
+      regions: ["europe"],
+      hook: "Hold your castle through a siege. Every soldier must be fed, so balance soldiers, supplies, and how many days you can last.",
+      manage: ["Soldiers", "Food stores", "Days under siege"],
+      // Phaser scene is published from the CastleSiege repo (live since 2026-11-28).
+      // If it ever fails to load, the hub falls back to the placeholder, which links to playUrl.
+      sceneUrl: "https://13oo12adley.github.io/CastleSiege/scene.js",
+      playUrl: "https://13oo12adley.github.io/CastleSiege/",
+      ready: true,
+      books: []
+    },
+    {
+      slug: "medieval-guild",
+      title: "Medieval Guild",
+      era: "medieval", start: 1250, end: 1450, guess: true,
+      place: "A guild town in medieval Europe",
+      regions: ["europe"],
+      hook: "Work your way from apprentice to master craftsman, under guild rules that set your prices and your quality.",
+      manage: ["Skill", "Coins", "Guild standing"],
+      books: []
+    },
+    {
+      slug: "exploration-cartography",
+      title: "Age of Exploration Cartography",
+      era: "exploration", start: 1480, end: 1600, guess: true,
+      place: "The world's oceans and coastlines",
+      regions: ["world", "atlantic"],
+      hook: "Start with a blank map. Send out ships and fill it in, one coastline at a time, from what your crews report back.",
+      manage: ["Ships & crew", "Provisions", "Map filled in"],
+      books: []
+    },
+    {
+      slug: "pony-express",
+      title: "Pony Express",
+      era: "frontier", start: 1860, end: 1861,
+      place: "St. Joseph, Missouri to Sacramento, California",
+      regions: ["north-america"],
+      hook: "Rush the mail west by horse relay, station to station, in a race against the telegraph wire going up beside you.",
+      manage: ["Horses", "Riders", "Days to deliver"],
+      books: []
+    },
+    {
+      slug: "homestead-farming",
+      title: "Homestead Farming",
+      era: "frontier", start: 1862, end: 1890, guess: true,
+      place: "The Great Plains",
+      regions: ["north-america"],
+      hook: "Prove up a 160-acre claim. Build a sod house, secure your water rights, and survive the grasshopper plagues.",
+      manage: ["Acres", "Water", "Harvest"],
+      books: []
+    },
+    {
+      slug: "railroad-building",
+      title: "Railroad Building",
+      era: "frontier", start: 1863, end: 1869,
+      place: "Sacramento, California to Promontory Summit, Utah",
+      regions: ["north-america"],
+      hook: "Build the transcontinental railroad. Hire crews, grade the land, lay track over the mountains, and race to Promontory Summit.",
+      manage: ["Work crews", "Rails & ties", "Miles of track"],
+      books: []
+    },
+    {
+      slug: "convoy-escort",
+      title: "Convoy Escort",
+      era: "modern", start: 1940, end: 1943,
+      place: "The North Atlantic",
+      regions: ["atlantic", "north-america", "europe"],
+      hook: "Escort supply ships across the Atlantic past U-boat wolf packs. Count the tonnage that arrives and decide what you can afford to lose.",
+      manage: ["Escort ships", "Cargo tonnage", "Fuel"],
+      books: []
+    },
+    {
+      slug: "home-front-rationing",
+      title: "Home Front Rationing",
+      era: "modern", start: 1942, end: 1945, guess: true,
+      place: "An American town during World War II",
+      regions: ["north-america"],
+      hook: "Feed your family with a ration book. Spend your points wisely, and decide whether a black-market trade is worth the risk.",
+      manage: ["Ration points", "Family meals", "Risk"],
+      books: []
+    },
+    {
+      slug: "d-day-planning",
+      title: "D-Day Planning",
+      era: "modern", start: 1944, end: 1944,
+      place: "Normandy, France",
+      regions: ["europe"],
+      hook: "Plan the Normandy landings. Line up landing craft, tides, and weather, and keep the enemy guessing about where you will land.",
+      manage: ["Landing craft", "Tides", "Weather", "Deception"],
+      books: []
+    }
+  ]
+};
+
+window.GHG.formatYear = function (y) {
+  return y < 0 ? Math.abs(y) + " BC" : (y < 1000 ? "AD " + y : String(y));
+};
+
+window.GHG.formatRange = function (g) {
+  var f = window.GHG.formatYear;
+  var circa = g.guess ? "c. " : "";
+  if (g.start === g.end) return circa + f(g.start);
+  if (g.start < 0 && g.end < 0) return circa + Math.abs(g.start) + "–" + Math.abs(g.end) + " BC";
+  return circa + f(g.start) + "–" + f(g.end);
+};
