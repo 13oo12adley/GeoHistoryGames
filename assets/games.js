@@ -37,11 +37,12 @@ window.GHG = {
     {
       slug: "mediterranean-trading",
       title: "Mediterranean Trading",
-      era: "ancient", start: -1500, end: -1177, guess: true,
-      place: "From the mountains of Afghanistan to the Aegean Sea",
+      era: "ancient", start: -1200, end: -1177,
+      place: "The eastern Mediterranean: Greece, Crete, Cyprus, Syria and Egypt",
       regions: ["middle-east", "mediterranean"],
-      hook: "Carry tin from Afghanistan to the bronze workshops of the Mediterranean, and finish your trades before the Bronze Age collapse.",
-      manage: ["Tin & copper", "Ships & donkeys", "Time left"],
+      hook: "Run a merchant house in 1200 BC. Turn copper and tin into bronze, and build a safe Redoubt before the Bronze Age world collapses.",
+      manage: ["Copper, tin & bronze", "Galleys & cargo", "Your Redoubt"],
+      ready: true,
       books: []
     },
     {
