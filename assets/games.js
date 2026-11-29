@@ -46,8 +46,8 @@ window.GHG = {
       books: [],
       // Free sources behind the game (not affiliate links). Shown under "Listen & watch".
       references: [
-        { kind: "Podcast", title: "Fall of Civilizations: The Bronze Age Collapse", by: "Paul Cooper",
-          url: "https://fallofcivilizationspodcast.com/" }
+        { kind: "Podcast", title: "Fall of Civilizations: The Bronze Age Collapse (Spotify)", by: "Paul Cooper",
+          url: "https://open.spotify.com/episode/4oNSIytHDNpMmp06Wchyqz" }
       ]
     },
     {
