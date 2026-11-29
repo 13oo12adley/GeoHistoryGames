@@ -53,11 +53,12 @@ window.GHG = {
     {
       slug: "library-of-alexandria",
       title: "Library of Alexandria",
-      era: "ancient", start: -283, end: -48, guess: true,
+      era: "ancient", start: -245, end: 391,
       place: "Alexandria, Egypt",
       regions: ["mediterranean"],
-      hook: "Run the great Library. With only so many copyists and shelves, choose which scrolls get copied and survive for the future.",
-      manage: ["Scrolls", "Copyists", "Shelf space"],
+      hook: "Keep the great Library's books alive for 600 years. Papyrus rots, patrons change and wars come: choose which scrolls to recopy, and which to ship to safety.",
+      manage: ["Scribes & papyrus", "Ships to other cities", "Patron's favor"],
+      ready: true,
       books: []
     },
     {
