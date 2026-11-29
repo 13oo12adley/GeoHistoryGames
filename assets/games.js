@@ -87,7 +87,9 @@ window.GHG = {
       // Free sources behind the game (not affiliate links). Shown under "Listen & watch".
       references: [
         { kind: "Podcast", title: "The podcast episode that inspired this game (Spotify)",
-          url: "https://open.spotify.com/episode/59Oszc01hkOSbbToBPwmrG" }
+          url: "https://open.spotify.com/episode/59Oszc01hkOSbbToBPwmrG" },
+        { kind: "Video", title: "The video that inspired this game (YouTube)",
+          url: "https://www.youtube.com/watch?v=qSfFq02pK4s" }
       ]
     },
     {
