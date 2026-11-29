@@ -49,7 +49,7 @@ window.GHG = {
     },
     {
       slug: "mediterranean-trading",
-      title: "Mediterranean Trading",
+      title: "The Edge of the Bronze Age",
       era: "ancient", start: -1200, end: -1177,
       place: "The eastern Mediterranean: Greece, Crete, Cyprus, Syria and Egypt",
       regions: ["middle-east", "mediterranean"],
@@ -65,7 +65,7 @@ window.GHG = {
     },
     {
       slug: "library-of-alexandria",
-      title: "Library of Alexandria",
+      title: "Scrolls & Ashes: Library of Alexandria",
       era: "ancient", start: -245, end: 391,
       place: "Alexandria, Egypt",
       regions: ["mediterranean"],
@@ -94,7 +94,7 @@ window.GHG = {
     },
     {
       slug: "castle-defense",
-      title: "Castle Defense",
+      title: "Castle Siege",
       era: "medieval", start: 1150, end: 1350, guess: true,
       place: "A castle in medieval Europe",
       regions: ["europe"],
@@ -109,7 +109,7 @@ window.GHG = {
     },
     {
       slug: "medieval-guild",
-      title: "Medieval Guild",
+      title: "The Guild's Seal: Craft & Charter",
       era: "medieval", start: 1350, end: 1400,
       place: "A walled craft town in 14th-century Europe",
       regions: ["europe"],
@@ -191,7 +191,7 @@ window.GHG = {
     },
     {
       slug: "convoy-escort",
-      title: "Convoy Escort",
+      title: "Atlantic Convoy, 1917",
       era: "modern", start: 1917, end: 1917,
       place: "The North Atlantic, from North America to Britain",
       regions: ["atlantic", "north-america", "europe"],
