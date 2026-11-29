@@ -162,6 +162,29 @@
         books.appendChild(li);
       }
     }
+
+    // Free references (podcasts, videos, sites) that the game draws on.
+    var refs = document.getElementById("refs");
+    if (!refs) {
+      refs = document.createElement("div");
+      refs.id = "refs";
+      books.parentNode.insertBefore(refs, books.nextSibling);
+    }
+    refs.innerHTML = "";
+    if (g.references && g.references.length) {
+      var h = document.createElement("p"); h.className = "filter-label"; h.textContent = "Listen & watch";
+      var ul = document.createElement("ul"); ul.className = "refs";
+      g.references.forEach(function (r) {
+        var li = document.createElement("li");
+        if (r.kind) { var k = document.createElement("span"); k.className = "ref-kind"; k.textContent = r.kind; li.appendChild(k); }
+        var a = document.createElement("a");
+        a.href = r.url; a.rel = "noopener"; a.target = "_blank"; a.textContent = r.title;
+        li.appendChild(a);
+        if (r.by) li.appendChild(document.createTextNode(" by " + r.by));
+        ul.appendChild(li);
+      });
+      refs.appendChild(h); refs.appendChild(ul);
+    }
   }
 
   renderList();

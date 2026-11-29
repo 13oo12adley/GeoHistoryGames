@@ -242,3 +242,6 @@ a { color: inherit; }
 @media (max-width: 520px) { .journey { flex-direction: column; align-items: stretch; } }
 .status-links { display: flex; gap: 1rem; align-items: baseline; }
 .era-tag:hover { text-decoration: underline; color: var(--c); }
+.refs { list-style: none; margin: 0 0 0.75rem; padding: 0; display: grid; gap: 0.5rem; }
+.ref-kind { font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted);
+  border: 1px solid var(--line); border-radius: 3px; padding: 0.05rem 0.35rem; margin-right: 0.45rem; }
