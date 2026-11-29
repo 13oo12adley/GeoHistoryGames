@@ -43,7 +43,12 @@ window.GHG = {
       hook: "Run a merchant house in 1200 BC. Turn copper and tin into bronze, and build a safe Redoubt before the Bronze Age world collapses.",
       manage: ["Copper, tin & bronze", "Galleys & cargo", "Your Redoubt"],
       ready: true,
-      books: []
+      books: [],
+      // Free sources behind the game (not affiliate links). Shown under "Listen & watch".
+      references: [
+        { kind: "Podcast", title: "Fall of Civilizations: The Bronze Age Collapse", by: "Paul Cooper",
+          url: "https://fallofcivilizationspodcast.com/" }
+      ]
     },
     {
       slug: "library-of-alexandria",

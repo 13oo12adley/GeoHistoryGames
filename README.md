@@ -68,6 +68,12 @@ books: [
 
 Until a game has books, its page shows three "coming soon" slots.
 
+Free sources a game draws on (podcasts, videos, sites) go in `references` and show under "Listen & watch":
+
+```js
+references: [{ kind: "Podcast", title: "Episode title", by: "Host", url: "https://..." }]
+```
+
 ## Sharing a filtered view
 
 Filters are kept in the address, so `?era=frontier` or `?region=europe` (or both) opens the landing page already filtered. `eras/<era>/?game=<slug>` opens a hub straight into a game.
