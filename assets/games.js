@@ -26,13 +26,26 @@ window.GHG = {
   games: [
     {
       slug: "mesopotamian-diplomacy",
-      title: "Mesopotamian Diplomacy",
-      era: "ancient", start: -1800, end: -1750, guess: true,
-      place: "City-states of Mesopotamia (modern Iraq and Syria)",
+      title: "Tablets of Mari: Zimri-Lim and the Age of Hammurabi",
+      era: "ancient", start: -1775, end: -1761,
+      place: "Mari on the middle Euphrates (modern Syria), between Aleppo and Babylon",
       regions: ["middle-east"],
-      hook: "Keep your city-state alive among rival kings. Trade grain, lend soldiers, and arrange marriage alliances.",
-      manage: ["Grain", "Soldiers", "Alliances"],
-      books: []
+      hook: "Rule Mari as King Zimri-Lim. Answer clay-tablet letters from rival kings, send gifts counted to the last jar of oil, keep the tribes loyal, and get ready for Hammurabi of Babylon.",
+      manage: ["Barley, oil, silver & tin", "Couriers & exact gifts", "Tribes & alliances"],
+      ready: true,
+      // Brad's recommended reading (2026-11-29). Plain library links for now: swap in affiliate links when ready.
+      books: [
+        { title: "From the Mari Archives: An Anthology of Old Babylonian Letters (2015)", author: "Jack M. Sasson",
+          url: "https://search.worldcat.org/search?q=From+the+Mari+Archives+Sasson" },
+        { title: "Letters to the King of Mari (2003)", author: "Wolfgang Heimpel",
+          url: "https://search.worldcat.org/search?q=Letters+to+the+King+of+Mari+Heimpel" },
+        { title: "Archives Royales de Mari (ARM), especially volumes 26/1, 26/2 and 27", author: "various editors",
+          url: "https://search.worldcat.org/search?q=Archives+royales+de+Mari" }
+      ],
+      references: [
+        { kind: "Website", title: "ARCHIBAB: searchable Mari and Old Babylonian texts, with translations",
+          url: "https://www.archibab.fr/" }
+      ]
     },
     {
       slug: "mediterranean-trading",
