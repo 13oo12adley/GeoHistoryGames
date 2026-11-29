@@ -62,6 +62,22 @@ window.GHG = {
       books: []
     },
     {
+      slug: "nabataean-trade",
+      title: "Cisterns & Incense: The Nabataean Trade Empire",
+      era: "ancient", start: -312, end: 106,
+      place: "Petra and the Incense Road, from southern Arabia to Gaza and Damascus",
+      regions: ["middle-east"],
+      hook: "Lead a desert clan that knows where the water is. Hide cisterns, tame flash floods, tax the frankincense caravans, and keep Petra free from kings and Rome.",
+      manage: ["Water & cisterns", "Incense tolls", "Kings & Rome"],
+      ready: true,
+      books: [],
+      // Free sources behind the game (not affiliate links). Shown under "Listen & watch".
+      references: [
+        { kind: "Podcast", title: "The podcast episode that inspired this game (Spotify)",
+          url: "https://open.spotify.com/episode/59Oszc01hkOSbbToBPwmrG" }
+      ]
+    },
+    {
       slug: "castle-defense",
       title: "Castle Defense",
       era: "medieval", start: 1150, end: 1350, guess: true,
