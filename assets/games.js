@@ -66,12 +66,29 @@ window.GHG = {
     {
       slug: "library-of-alexandria",
       title: "Library of Alexandria",
-      era: "ancient", start: -283, end: -48, guess: true,
+      era: "ancient", start: -245, end: 391,
       place: "Alexandria, Egypt",
       regions: ["mediterranean"],
-      hook: "Run the great Library. With only so many copyists and shelves, choose which scrolls get copied and survive for the future.",
-      manage: ["Scrolls", "Copyists", "Shelf space"],
+      hook: "Keep the great Library's books alive for 600 years. Papyrus rots, patrons change and wars come: choose which scrolls to recopy, and which to ship to safety.",
+      manage: ["Scribes & papyrus", "Ships to other cities", "Patron's favor"],
+      ready: true,
       books: []
+    },
+    {
+      slug: "nabataean-trade",
+      title: "Cisterns & Incense: The Nabataean Trade Empire",
+      era: "ancient", start: -312, end: 106,
+      place: "Petra and the Incense Road, from southern Arabia to Gaza and Damascus",
+      regions: ["middle-east"],
+      hook: "Lead a desert clan that knows where the water is. Hide cisterns, tame flash floods, tax the frankincense caravans, and keep Petra free from kings and Rome.",
+      manage: ["Water & cisterns", "Incense tolls", "Kings & Rome"],
+      ready: true,
+      books: [],
+      // Free sources behind the game (not affiliate links). Shown under "Listen & watch".
+      references: [
+        { kind: "Podcast", title: "The podcast episode that inspired this game (Spotify)",
+          url: "https://open.spotify.com/episode/59Oszc01hkOSbbToBPwmrG" }
+      ]
     },
     {
       slug: "castle-defense",
@@ -173,11 +190,12 @@ window.GHG = {
     {
       slug: "convoy-escort",
       title: "Convoy Escort",
-      era: "modern", start: 1940, end: 1943,
-      place: "The North Atlantic",
+      era: "modern", start: 1917, end: 1917,
+      place: "The North Atlantic, from North America to Britain",
       regions: ["atlantic", "north-america", "europe"],
-      hook: "Escort supply ships across the Atlantic past U-boat wolf packs. Count the tonnage that arrives and decide what you can afford to lose.",
-      manage: ["Escort ships", "Cargo tonnage", "Fuel"],
+      hook: "It is 1917 and U-boats are starving Britain. Gather merchant ships into convoys, guard them with scarce destroyers, and prove convoys work before the food runs out.",
+      manage: ["Convoys & escorts", "Cargo tonnage", "Food reserve"],
+      ready: true,
       books: []
     },
     {
