@@ -140,11 +140,12 @@ window.GHG = {
     {
       slug: "convoy-escort",
       title: "Convoy Escort",
-      era: "modern", start: 1940, end: 1943,
-      place: "The North Atlantic",
+      era: "modern", start: 1917, end: 1917,
+      place: "The North Atlantic, from North America to Britain",
       regions: ["atlantic", "north-america", "europe"],
-      hook: "Escort supply ships across the Atlantic past U-boat wolf packs. Count the tonnage that arrives and decide what you can afford to lose.",
-      manage: ["Escort ships", "Cargo tonnage", "Fuel"],
+      hook: "It is 1917 and U-boats are starving Britain. Gather merchant ships into convoys, guard them with scarce destroyers, and prove convoys work before the food runs out.",
+      manage: ["Convoys & escorts", "Cargo tonnage", "Food reserve"],
+      ready: true,
       books: []
     },
     {
