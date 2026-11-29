@@ -38,8 +38,8 @@
     favorWanted: 4,           // recopying a work your patron wants
     favorOverShip: 10,        // each ship beyond what the patron allows
     lowFavor: 20, confiscate: 3,
-    pointsKnown: 1,           // per saved work that history also saved
-    pointsLost: 3             // per saved work that history lost
+    // The Reckoning has two tracks, each out of 6: Historical Survival (the works history kept)
+    // and the Rare-Work Challenge (the works history lost). Titles need both.
   };
 
   var CATS = {
@@ -53,51 +53,63 @@
     { id: "homer", name: "Homer's Iliad & Odyssey", short: "Homer", by: "Homer", date: "c. 700s BC", cat: "epic",
       size: 4, demand: 3, copies: 4, cond: 70, survived: true,
       desc: "The two great epic poems: the Trojan War, and Odysseus' ten-year journey home. Every Greek schoolchild learned them by heart.",
-      fate: "Survived. Schools everywhere kept copying Homer. The careful text made by Alexandria's librarians is the one we still read." },
+      fate: "Survived. Schools everywhere kept copying Homer. The careful text made by Alexandria's librarians is the one we still read.",
+      known: "Hundreds of medieval manuscripts, plus thousands of papyrus scraps dug up in Egypt." },
     { id: "plato", name: "Plato's Dialogues", short: "Plato", by: "Plato", date: "c. 380s BC", cat: "philosophy",
       size: 3, demand: 2, copies: 2, cond: 80, survived: true,
       desc: "Conversations led by Socrates about justice, truth and how to live a good life.",
-      fate: "Survived. Schools of philosophy in Athens, and later in Constantinople, kept copying every dialogue." },
+      fate: "Survived. Schools of philosophy in Athens, and later in Constantinople, kept copying every dialogue.",
+      known: "Medieval manuscripts copied from ancient ones, like a copy made in Constantinople in AD 895 that still exists." },
     { id: "aristotle", name: "Aristotle's Treatises", short: "Aristotle", by: "Aristotle", date: "c. 340s BC", cat: "philosophy",
       size: 3, demand: 1, copies: 1, cond: 65, survived: true,
       desc: "Aristotle's lecture notes on logic, animals, weather, politics and the stars. Hard reading, even for scholars.",
-      fate: "Mostly survived, thanks to an edition made in Rome by Andronicus of Rhodes. The polished books Aristotle wrote for the public were lost." },
+      fate: "Mostly survived, thanks to an edition made in Rome by Andronicus of Rhodes. The polished books Aristotle wrote for the public were lost.",
+      known: "Medieval manuscripts of the Roman edition. His lost public books are known from quotes, and from Cicero praising their style." },
     { id: "euclid", name: "Euclid's Elements", short: "Euclid", by: "Euclid of Alexandria", date: "c. 300 BC", cat: "science",
       size: 2, demand: 2, copies: 1, cond: 85, survived: true,
       desc: "Thirteen books of geometry, written right here in Alexandria. Useful to builders, astronomers and teachers.",
-      fate: "Survived. It was taught for over 2,000 years and translated into Arabic and Latin." },
+      fate: "Survived. It was taught for over 2,000 years and translated into Arabic and Latin.",
+      known: "Medieval Greek manuscripts, Arabic translations, and a few scraps of papyrus." },
     { id: "plays", name: "The Great Tragedies", short: "Famous tragedies", by: "Aeschylus, Sophocles, Euripides", date: "400s BC", cat: "drama",
       size: 2, demand: 2, copies: 2, cond: 60, survived: true,
       desc: "The best-loved plays of Athens' three great tragic poets, still performed and read everywhere.",
-      fate: "Survived: 7 plays by Aeschylus, 7 by Sophocles and 18 or 19 by Euripides. Teachers picked favorites, and those were copied again and again." },
+      fate: "Survived: 7 plays by Aeschylus, 7 by Sophocles and 18 or 19 by Euripides. Teachers picked favorites, and those were copied again and again.",
+      known: "Medieval manuscripts of the plays teachers chose. Extra Euripides plays survive in one manuscript that kept part of a complete set." },
     { id: "sappho", name: "Sappho's Poems", short: "Sappho", by: "Sappho of Lesbos", date: "c. 600 BC", cat: "poetry",
       size: 1, demand: 1, copies: 2, cond: 50, survived: true,
       desc: "Nine books of songs about love, friendship and the gods, in an old dialect that later readers found hard.",
-      fate: "Survived only in pieces. One complete poem was quoted by a later writer. Other bits turned up on scraps of papyrus, some as recently as 2014." },
+      fate: "Survived only in pieces. One complete poem was quoted by a later writer. Other bits turned up on scraps of papyrus, some as recently as 2014.",
+      known: "Lines quoted by later writers, and scraps of papyrus dug up in Egypt." },
     { id: "pinakes", name: "Callimachus' Pinakes", short: "Pinakes", by: "Callimachus", date: "c. 245 BC", cat: "catalog",
       size: 4, demand: 0, copies: 0, cond: 100, survived: false,
       desc: "The \"Tables\": a list of Greek writers and all their books, 120 scrolls long, made here at the Library. Precious to librarians, dull to almost everyone else.",
-      fate: "Lost. Only a few quotes survive. Scholars still argue whether it listed the Library's own shelves or all of Greek literature." },
+      fate: "Lost. Only a few quotes in later books survive. Scholars still argue whether it listed the Library's own shelves or all of Greek literature.",
+      known: "Mentions and short quotes in later writers, such as Athenaeus and a Byzantine encyclopedia called the Suda." },
     { id: "aristarchus", name: "Aristarchus' Sun-centered System", short: "Aristarchus", by: "Aristarchus of Samos", date: "c. 270 BC", cat: "science",
       size: 1, demand: 0, copies: 0, cond: 75, survived: false,
-      desc: "Aristarchus argued that the Earth goes around the Sun. Almost every astronomer thought he was wrong.",
-      fate: "Lost. We only know it existed because Archimedes mentioned it in a book called The Sand Reckoner. The idea waited 1,800 years for Copernicus." },
+      desc: "Aristarchus argued that the Earth goes around the Sun. Almost every astronomer thought he was wrong. Even in his own day, most people heard of it only through others, like Archimedes.",
+      fate: "Lost. We know the idea only secondhand: Archimedes summed it up in The Sand Reckoner. It waited 1,800 years for Copernicus.",
+      known: "One passage by Archimedes, in The Sand Reckoner, written while Aristarchus was alive." },
     { id: "cycle", name: "The Epic Cycle", short: "Epic Cycle", by: "Several early poets", date: "c. 600s BC", cat: "epic",
       size: 3, demand: 1, copies: 1, cond: 55, survived: false,
       desc: "Poems that tell the rest of the Trojan War story, before the Iliad and after it: the Cypria, the Aethiopis, the Little Iliad and the Sack of Troy.",
-      fate: "Lost. Readers preferred Homer. We have only short summaries by a later scholar named Proclus, and a few quotes." },
+      fate: "Lost. Readers preferred Homer. We have only short summaries by a later scholar named Proclus, and a few quotes.",
+      known: "A short summary by a later scholar named Proclus, kept in a Byzantine book, and a few quotes." },
     { id: "lostplays", name: "The Other Plays of Athens", short: "Other plays", by: "Many playwrights", date: "500s to 300s BC", cat: "drama",
       size: 4, demand: 1, copies: 1, cond: 45, survived: false,
       desc: "Hundreds more tragedies and comedies. Aeschylus alone wrote about 70 plays, and Menander over 100 comedies.",
-      fate: "Lost. Fewer than 1 in 10 Greek plays survived. A few came back from the sands of Egypt: a nearly complete comedy by Menander was found on papyrus in 1958." },
+      fate: "Lost. Fewer than 1 in 10 Greek plays survived. A few came back from the sands of Egypt: a nearly complete comedy by Menander was found on papyrus in 1958.",
+      known: "Titles and quotes in later writers, and papyrus finds in Egypt." },
     { id: "eratosthenes", name: "Eratosthenes' Geography", short: "Eratosthenes", by: "Eratosthenes of Cyrene", date: "c. 225 BC", cat: "science",
       size: 2, demand: 1, copies: 0, cond: 100, arrive: 2, survived: false,
       desc: "The head of the Library measured the size of the whole Earth using shadows at noon, and drew a map of the known world.",
-      fate: "Lost. We know his method and his answer (about 250,000 stadia around the Earth) only because later writers like Cleomedes and Strabo described them." },
+      fate: "Lost. His own books are gone. We know his method and his answer (about 250,000 stadia around the Earth) secondhand, from later writers who described them.",
+      known: "Later writers who described his work: Cleomedes explained the Earth measurement, and Strabo argued with his Geography." },
     { id: "manetho", name: "Manetho's History of Egypt", short: "Manetho", by: "Manetho, an Egyptian priest", date: "c. 280 BC", cat: "history",
       size: 2, demand: 1, copies: 0, cond: 90, survived: false,
       desc: "An Egyptian priest wrote the story of the pharaohs in Greek for the Ptolemies. He split Egypt's kings into groups called dynasties.",
-      fate: "Lost. Only pieces survive, copied by later writers such as Josephus. We still number Egypt's dynasties his way." }
+      fate: "Lost. Only excerpts survive, copied into other writers' books. We still number Egypt's dynasties his way.",
+      known: "Excerpts copied by the historian Josephus and by Christian chroniclers such as Eusebius." }
   ];
   var WORK = {};
   WORKS.forEach(function (w) { WORK[w.id] = w; });
@@ -217,7 +229,7 @@
     };
   }
   function clamp(v) { return Math.max(0, Math.min(100, v)); }
-  function plural(n, word) { return n + " " + word + (n === 1 ? "" : "s"); }
+  function plural(n, word, irregular) { return n + " " + (n === 1 ? word : irregular || word + "s"); }
   function yearName(y) { return y < 0 ? -y + " BC" : "AD " + y; }
   function shuffle(rng, a) {
     for (var i = a.length - 1; i > 0; i--) { var j = rand(rng, i + 1), t = a[i]; a[i] = a[j]; a[j] = t; }
@@ -334,6 +346,13 @@
     return shelfIds(s).some(function (id) {
       return (!s.q[id] || !s.q[id].recopy) && !whyNotRecopy(s, id) || (!s.q[id] || !s.q[id].ship) && !whyNotShip(s, id);
     });
+  }
+  function favorAfter(s) { return clamp(s.favor + favorChange(s)); }
+  // How many years this turn covers (there is no year 0 between 1 BC and AD 1).
+  function spanYears(s) {
+    var a = era(s).year, n = ERAS[s.turn];
+    if (!n) return 0;
+    return n.year - a - (a < 0 && n.year > 0 ? 1 : 0);
   }
   function papyrusForecast(s, favor) {
     var next = ERAS[s.turn];
@@ -482,20 +501,27 @@
     return report;
   }
 
-  // The Historical Reckoning.
+  // The Historical Reckoning: two tracks, each out of 6.
+  //   Historical Survival: the works history kept. Did they make it through your watch too?
+  //   Rare-Work Challenge: the works history lost. Could you keep them alive?
   function reckoning(s) {
     var both = [], youOnly = [], vanished = [];
+    var core = 0, coreMax = 0, rare = 0, rareMax = 0;
     WORKS.forEach(function (w) {
       var st = s.works[w.id];
+      if (w.survived) coreMax++; else rareMax++;
       if (!st.arrived) return;
-      if (st.copies > 0) (w.survived ? both : youOnly).push(w.id);
-      else vanished.push(w.id);
+      if (st.copies > 0) {
+        if (w.survived) { both.push(w.id); core++; } else { youOnly.push(w.id); rare++; }
+      } else vanished.push(w.id);
     });
-    var score = both.length * RULES.pointsKnown + youOnly.length * RULES.pointsLost;
-    var max = WORKS.reduce(function (a, w) { return a + (w.survived ? RULES.pointsKnown : RULES.pointsLost); }, 0);
-    var title = score >= 20 ? "Guardian of the Mouseion" : score >= 14 ? "Master Copyist" : score >= 8 ? "Careful Scribe" : "Keeper of a Quiet Shelf";
+    var title = core >= 6 && rare >= 5 ? "Guardian of the Mouseion"
+      : core >= 5 && rare >= 3 ? "Master Copyist"
+      : core >= 4 && rare >= 1 ? "Careful Scribe"
+      : "Keeper of a Quiet Shelf";
     var asHistory = WORKS.every(function (w) { return (s.works[w.id].copies > 0) === w.survived; });
-    return { both: both, youOnly: youOnly, vanished: vanished, score: score, max: max, title: title, saved: both.length + youOnly.length, asHistory: asHistory };
+    return { both: both, youOnly: youOnly, vanished: vanished, core: core, coreMax: coreMax, rare: rare, rareMax: rareMax,
+      title: title, saved: core + rare, won: core >= 5 && rare >= 3, asHistory: asHistory };
   }
 
   var Rules = {
@@ -504,7 +530,7 @@
     shelfIds: shelfIds, isQueued: isQueued, wanted: wanted, shipsQueued: shipsQueued, overAllowance: overAllowance,
     favorChange: favorChange, isGone: isGone, needsFetch: needsFetch, recopyCost: recopyCost, shipCost: shipCost,
     whyNotRecopy: whyNotRecopy, whyNotShip: whyNotShip, toggleRecopy: toggleRecopy, toggleShip: toggleShip,
-    clearQueue: clearQueue, canDoMore: canDoMore, papyrusForecast: papyrusForecast,
+    clearQueue: clearQueue, canDoMore: canDoMore, papyrusForecast: papyrusForecast, favorAfter: favorAfter, spanYears: spanYears,
     condName: condName, readersName: readersName, yearName: yearName, plural: plural
   };
 
@@ -651,7 +677,9 @@
         t.y = y + (h - total) / 2 + t.height / 2;
         sub.y = t.y + t.height / 2 + 2;
         if (!enabled) sub.setAlpha(0.75);
+        sub._btn = r;
       }
+      t._btn = r; r._isBtn = true; // lets the layout test tell a button's own label from text running into it
       if (!enabled) t.setAlpha(0.8);
       var self = this;
       if (enabled || opts.why) {
@@ -676,6 +704,7 @@
 
     // ---------- main render ----------
     render() {
+      this._card = null; this._courtLimit = null;
       this.tweens.killAll();
       this.objs.forEach(function (o) { o.destroy(); });
       this.objs = [];
@@ -732,9 +761,9 @@
       var hh = P ? 158 : 104;
       this.box(0, 0, W, hh, C.ink);
       this.box(0, hh - 3, W, 3, C.gold);
-      var gen = s.turn;
+      var span = R.spanYears(s);
       this.T(18, 6, s.name + "'s Scriptorium", P ? F.small + 2 : F.big - 2, CSS.light, { display: true, bold: true });
-      this.T(18, P ? 36 : 34, R.yearName(e.year) + " · Turn " + s.turn + " of " + R.lastTurn() + " · Generation " + gen + " of scribes", F.small - 4, CSS.goldLight, { bold: true });
+      this.T(18, P ? 36 : 34, R.yearName(e.year) + " · Era " + s.turn + " of " + R.lastTurn() + " · " + (span ? "this era spans " + span + " years" : "the final era"), F.small - 4, CSS.goldLight, { bold: true });
 
       // resources, always visible
       var chips = [
@@ -786,7 +815,7 @@
       var bw = P ? 250 : 300;
       var rec = 0, sh = R.shipsQueued(s);
       Object.keys(s.q).forEach(function (k) { if (s.q[k].recopy) rec++; });
-      var status = "Planned: " + R.plural(rec, "recopy").replace("recopys", "recopies") + ", " + R.plural(sh, "ship");
+      var status = "Planned: " + R.plural(rec, "recopy", "recopies") + ", " + R.plural(sh, "ship");
       var df = R.favorChange(s);
       var sub = "Favor " + s.favor + (df ? " → " + Math.max(0, Math.min(100, s.favor + df)) : "") + (P ? "" : " · next papyrus about " + R.papyrusForecast(s, Math.max(0, Math.min(100, s.favor + df))));
       if (s.turn === R.lastTurn()) sub = "Last turn! Only copies outside Alexandria will survive.";
@@ -818,6 +847,9 @@
         var brittle = ids.filter(function (id) { return !R.isGone(s, id) && s.works[id].cond < 25 && !R.isQueued(s, id) && !R.whyNotRecopy(s, id); });
         if (brittle.length) reasons.push(brittle.map(function (id) { return R.WORK[id].short; }).join(", ") + (brittle.length === 1 ? " is" : " are") + " brittle and may crumble this turn.");
         if (R.canDoMore(s)) reasons.push("You still have " + R.plural(s.scribes, "scribe") + " free, and there is work they could do.");
+        var over = R.overAllowance(s);
+        if (over) reasons.push("You plan " + R.plural(R.shipsQueued(s), "ship") + ", but your patron allows " + e.allow + ". The extra " + over + " × " + R.RULES.favorOverShip + " = " + over * R.RULES.favorOverShip + " favor lost.");
+        if (R.favorAfter(s) < R.RULES.lowFavor && s.turn < R.lastTurn()) reasons.push("Favor will drop to " + R.favorAfter(s) + ". Below " + R.RULES.lowFavor + ", your patron's men take " + R.RULES.confiscate + " rolls of papyrus.");
         if (reasons.length) { this.modal = { kind: "ask", reasons: reasons }; return; }
       }
       R.advance(s);
@@ -834,8 +866,8 @@
       this.btn(18, y, W - 36, P ? 50 : 40, step.text + (step.tab || step.act ? "  ▶" : ""), function () { self.doStep(step); },
         { fill: step.tab === "court" ? C.ember : step.tab ? C.lapis : C.dark, size: F.small + 1, stroke: C.gold, strokeW: step.act ? 3 : 1 });
       y += P ? 60 : 48;
-      this.heading(18, y, "YOUR SHELVES · tap a scroll" + (e.wants ? " · ★ = your patron wants " + R.CATS[e.wants] : ""));
-      y += P ? 30 : 24;
+      var hd = this.T(18, y, (P ? "YOUR SHELVES" + (e.wants ? " · ★ = patron wants " + R.CATS[e.wants] : " · tap a scroll") : "YOUR SHELVES · tap a scroll" + (e.wants ? " · ★ = your patron wants " + R.CATS[e.wants] : "")), F.small - 1, CSS.ember, { bold: true, wrap: W - 36 });
+      y += hd.height + (P ? 8 : 6);
       var ids = R.shelfIds(s);
       var bottom = this.H - (P ? 90 : 66) - 8;
       var rows = Math.ceil(ids.length / 2);
@@ -860,7 +892,7 @@
       var nameSize = P ? F.small - 1 : F.small;
       if (P) {
         var nm = this.T(x + pad, y + 6, star + wk.name, nameSize, gone ? CSS.muted : CSS.ink, { bold: true, wrap: w - pad * 2 - (sel ? 26 : 0) });
-        if (nm.height > 50) nm.setFontSize(nameSize - 3);
+        if (nm.height > h - 50) nm.setFontSize(nameSize - 3);
         if (sel) {
           this.add_(this.add.circle(x + w - 18, y + 18, 13, C.ink));
           this.T(x + w - 18, y + 18, "✓", 18, CSS.goldLight, { origin: [0.5, 0.5], bold: true });
@@ -915,11 +947,27 @@
       this.bar(lx + 70, y + 2, lw - 70 - 60, P ? 20 : 17, s.favor / 100, s.favor < 30 ? C.ember : C.gold);
       this.T(lx + lw, y, String(s.favor), F.small, CSS.ink, { bold: true, origin: [1, 0] });
       y += P ? 30 : 26;
-      var allowTxt = e.allow === 0 ? "Allows NO ships to leave with copies. Each ship costs " + R.RULES.favorOverShip + " favor."
-        : "Allows " + R.plural(e.allow, "ship") + " to leave with copies this turn. Each extra ship costs " + R.RULES.favorOverShip + " favor.";
-      var at = this.T(lx, y, allowTxt + " Planned: " + R.shipsQueued(s) + ".", F.small - 2, R.overAllowance(s) ? CSS.ember : CSS.ink, { wrap: lw, bold: !!R.overAllowance(s) });
-      y += at.height + 6;
-      if (s.turn < R.lastTurn()) {
+      // the ship math, spelled out
+      var over = R.overAllowance(s), planned = R.shipsQueued(s);
+      var allowTxt = "Ships allowed: " + e.allow + " · planned: " + planned +
+        (over ? " · extra: " + over + " × " + R.RULES.favorOverShip + " = −" + over * R.RULES.favorOverShip + " favor"
+              : planned < e.allow ? " · " + (e.allow - planned) + " more allowed free" : " · no more free");
+      var at = this.T(lx, y, allowTxt, F.small - 2, over ? CSS.ember : CSS.ink, { wrap: lw, bold: true });
+      y += at.height + 4;
+      var after = R.favorAfter(s);
+      if (after !== s.favor) {
+        var ft0 = this.T(lx, y, "When you seal: favor " + s.favor + " → " + after + ".", F.small - 2, after < s.favor ? CSS.ember : CSS.good, { wrap: lw, bold: true });
+        y += ft0.height + 4;
+      }
+      if (after < R.RULES.lowFavor + 10 && s.turn < R.lastTurn()) {
+        var danger = after < R.RULES.lowFavor;
+        var wtx = this.T(lx + 10, y + 6, (danger ? "Warning: favor will be below " : "Careful: favor is close to ") + R.RULES.lowFavor + ". Below " + R.RULES.lowFavor + ", your patron's men take " + R.RULES.confiscate + " rolls of papyrus when you seal.",
+          F.small - 3, CSS.light, { wrap: lw - 20, bold: true });
+        var wb = this.box(lx, y, lw, wtx.height + 12, danger ? C.brittle : C.ember);
+        wtx.setDepth(1); wb.setDepth(0.5);
+        y += wtx.height + 18;
+      }
+      if (s.turn < R.lastTurn() && !(P && after < R.RULES.lowFavor + 10)) {
         var pt = this.T(lx, y, "More favor means more papyrus next turn (about " + R.papyrusForecast(s, s.favor) + " rolls now).", F.small - 3, CSS.muted, { wrap: lw });
         y += pt.height + 10;
       }
@@ -936,17 +984,19 @@
       this.T(rx + 12, ty + 8, th0[0], F.big - 2, CSS.light, { bold: true, display: true }).setDepth(1);
       tt.setDepth(1); tb.setDepth(0.5);
       ty += bh + 10;
-      var rt = this.T(rx, ty, "Rot risk: damp sea air. Every scroll you do not recopy loses " + R.RULES.rotMin + " to " + R.RULES.rotMax + " condition each turn.", F.small - 3, CSS.muted, { wrap: rw });
+      var rt = this.T(rx, ty, (P ? "Rot: scrolls you do not recopy lose " : "Rot risk: damp sea air. Every scroll you do not recopy loses ") + R.RULES.rotMin + " to " + R.RULES.rotMax + " condition each turn.", F.small - 3, CSS.muted, { wrap: rw });
       ty += rt.height + 10;
 
       // dispatch
       this.heading(rx, ty, "LAST DISPATCH");
       ty += P ? 28 : 22;
       if (s.report) {
-        var first = (s.report.warn[0] || s.report.done[0] || "");
-        var ft = this.T(rx, ty, first, F.small - 3, CSS.ink, { wrap: rw });
-        if (ft.height > (P ? 72 : 58)) { ft.setText(first.slice(0, P ? 120 : 140) + "…"); }
-        ty += Math.min(ft.height, P ? 72 : 60) + 8;
+        if (!P) { // on phones there is only room for the button
+          var first = (s.report.warn[0] || s.report.done[0] || "");
+          var ft = this.T(rx, ty, first, F.small - 3, CSS.ink, { wrap: rw });
+          if (ft.height > 58) { ft.setText(first.slice(0, 140) + "…"); }
+          ty += Math.min(ft.height, 60) + 8;
+        }
         this.btn(rx, ty, rw, P ? 46 : 36, "Read the full dispatch from " + R.yearName(s.report.year), function () { self.modal = { kind: "report", step: "done", review: true }; },
           { fill: C.papyrusDark, color: CSS.ink, stroke: C.rule, size: F.small - 1 });
         ty += (P ? 46 : 36) + 10;
@@ -957,6 +1007,7 @@
 
       // timeline of the turns
       var tly = H - (P ? 90 : 66) - (P ? 76 : 58);
+      this._courtLimit = { idx: this.objs.length, y: tly - 8 };
       this.drawTimeline(18, tly, W - 36);
     }
 
@@ -969,7 +1020,8 @@
         var cur = i + 1 === s.turn, past = i + 1 < s.turn;
         var col = e.crisis ? C.ember : C.lapis;
         self.add_(self.add.circle(cx, y + 19, cur ? 11 : 7, past ? C.rule : col).setStrokeStyle(cur ? 3 : 0, C.ink));
-        if (cur || i === 0 || i === n - 1) {
+        var nearCur = Math.abs(i + 1 - s.turn) <= (self.portrait ? 2 : 1);
+        if (cur || ((i === 0 || i === n - 1) && !nearCur)) {
           self.T(cx, y + 34, R.yearName(e.year), F.small - 4, cur ? CSS.ink : CSS.muted, { origin: [i === 0 ? 0 : i === n - 1 ? 1 : 0.5, 0], bold: cur });
         }
       });
@@ -987,6 +1039,7 @@
       this.box(mx, my, mw, mh, C.papyrus, 1, C.rule, 3);
       this.box(mx + 8, my + 8, mw - 16, mh - 16, 0, 0, 0xcdb98e);
       var card = { x: mx + 30, y: my + 24, w: mw - 60, bottom: my + mh - 22 };
+      this._card = card;
       if (m.kind === "intro") this.drawIntro(card);
       else if (m.kind === "note") this.drawNote(card);
       else if (m.kind === "scroll") this.drawScroll(card);
@@ -1016,7 +1069,7 @@
       var bh = P ? 64 : 52;
       if (this.modal.page === 1) {
         var y = this.cardHeading(card, "Scrolls & Ashes", "The Library of Alexandria · 245 BC to AD 391");
-        this.T(card.x, y, "Alexandria, Egypt. In the Mouseion, the \"house of the Muses\", stands the greatest library of the ancient world: hundreds of thousands of papyrus scrolls of poems, plays, science and history.\n\nBut papyrus rots in the damp sea air. Kings and emperors come and go, and money runs short. Wars reach the palace quarter. The Library will not burn in a single night: it will fade, slowly, over six hundred years.",
+        this.T(card.x, y, "Alexandria, Egypt. In the Mouseion, the \"house of the Muses\", stands the greatest library of the ancient world: hundreds of thousands of papyrus scrolls of poems, plays, science and history.\n\nBut papyrus rots in the damp sea air. Kings and emperors come and go, and money runs short. Wars reach the palace quarter. The Library will not burn in a single night: it will fade, slowly, over six hundred years.\n\nThis is a what-if game. In real life, which books survived depended on thousands of readers and copyists over many centuries. Here you can ask: what if one scriptorium had made different choices?",
           F.body, CSS.ink, { wrap: card.w, lineSpacing: 6 });
         this.btn(card.x + card.w - 220, card.bottom - bh, 220, bh, "Next  ▶", function () { self.modal.page = 2; }, { fill: C.lapis });
         this.removeNameInput();
@@ -1094,7 +1147,7 @@
     // One scroll: what we know about it, and the three levers.
     drawScroll(card) {
       var s = this.s, F = this.F, self = this, P = this.portrait, m = this.modal, id = m.id;
-      var wk = R.WORK[id], st = s.works[id], q = s.q[id] || {}, e = R.era(s);
+      var wk = R.WORK[id], st = s.works[id], q = s.q[id] || {}, e = R.era(s), cr = null;
       var y = this.cardHeading(card, (R.wanted(s, id) ? "★ " : "") + wk.name, wk.by + " · " + wk.date);
       var dt = this.T(card.x, y, wk.desc, F.small, CSS.ink, { wrap: card.w, lineSpacing: 4 });
       y += dt.height + 12;
@@ -1114,15 +1167,15 @@
           this.bar(card.x + lab, y + 1, P ? 120 : 150, 20, st.cond / 100, condColor(st.cond));
           this.T(card.x + lab + (P ? 130 : 160), y, R.condName(st.cond) + " " + st.cond, F.small - 1, st.cond < 25 ? CSS.brittle : CSS.ink, { bold: true });
         } else {
-          this.T(card.x + lab, y, "Crumbled. A ship can fetch a copy back.", F.small - 1, CSS.brittle, { bold: true, wrap: card.w - lab });
+          var cr = this.T(card.x + lab, y, "Crumbled. A ship can fetch a copy back.", F.small - 1, CSS.brittle, { bold: true, wrap: card.w - lab });
         }
-        y += P ? 30 : 28;
+        y += Math.max(cr ? cr.height + 6 : 0, P ? 30 : 28);
         row("Copies elsewhere", st.copies ? st.copies + " in other cities" : "None! If the Library's scroll is lost, the work is gone.", st.copies ? CSS.ink : CSS.ember, !st.copies);
         row("Readers", R.readersName(st.demand) + (st.demand >= 2 ? ": others copy it too" : st.demand === 0 ? ": nobody else copies it" : ": others rarely copy it"));
         row("Your patron", R.wanted(s, id) ? "★ wants " + R.CATS[wk.cat] + " copied" : "is not interested in " + R.CATS[wk.cat], R.wanted(s, id) ? CSS.good : CSS.muted, R.wanted(s, id));
       }
       y += 4;
-      var bh = P ? 76 : 56, bw = P ? card.w : (card.w - 24) / 3;
+      var bh = P ? 80 : 68, bw = P ? card.w : (card.w - 24) / 3;
       var closeH = P ? 56 : 46;
       if (!gone) {
         var rc = R.recopyCost(s, id), sc = R.shipCost(s, id);
@@ -1133,7 +1186,7 @@
         var opts = [
           { on: !!q.recopy, label: (q.recopy ? "✓ " : "") + (fetch ? "Fetch & recopy" : "Recopy"), sub: rc.scribes + " scribes, " + rc.papyrus + " papyrus" + (fetch ? ", 1 ship" : "") + fav,
             why: whyR, run: function () { return R.toggleRecopy(s, id); } },
-          { on: !!q.ship, label: (q.ship ? "✓ " : "") + "Ship to " + e.to.split(" and ")[0], sub: sc.scribes + " scribes, " + sc.papyrus + " papyrus, 1 ship" + (overNext ? " · favor -" + R.RULES.favorOverShip : ""),
+          { on: !!q.ship, label: (q.ship ? "✓ " : "") + "Ship copy", sub: "To " + e.to + "\n" + sc.scribes + " scribes, " + sc.papyrus + " papyrus, 1 ship" + (overNext ? " · favor −" + R.RULES.favorOverShip : ""),
             why: whyS, run: function () { return R.toggleShip(s, id); } },
           { on: !R.isQueued(s, id), label: (!R.isQueued(s, id) ? "✓ " : "") + "Leave on shelf", sub: "Costs nothing. Risky.", why: null,
             run: function () { return { ok: true, msg: R.clearQueue(s, id) || "It stays on the shelf." }; } }
@@ -1221,46 +1274,49 @@
       }
     }
 
+    // The end: the Reckoning, then lists that page themselves so nothing runs into the buttons.
     drawEnd(card) {
       var s = this.s, F = this.F, self = this, P = this.portrait, m = this.modal;
       var rk = R.reckoning(s);
       var bh = P ? 60 : 50;
+      var limit = card.bottom - bh - 14;
       var names = function (ids) { return ids.length ? ids.map(function (id) { return R.WORK[id].short; }).join(", ") : "None"; };
+      m.hist = m.hist || [];
+      var go = function (page, from) { m.hist.push({ page: m.page, from: m.from || 0 }); m.page = page; m.from = from || 0; };
+      var back = function () { var h = m.hist.pop(); m.page = h.page; m.from = h.from; };
       var y;
       if (m.page === 1) {
-        y = this.cardHeading(card, "The Historical Reckoning", rk.title + " · " + rk.saved + " of " + R.shelfIds(s).length + " works reach the future · score " + rk.score + " of " + rk.max);
-        var sec = function (title, body, color, note) {
-          var tt = self.T(card.x, y, title, F.small, color, { bold: true, wrap: card.w });
-          y += tt.height + 4;
-          var t = self.T(card.x, y, body, F.small, CSS.ink, { wrap: card.w });
-          y += t.height + 2;
-          if (note) { var n = self.T(card.x, y, note, F.small - 3, CSS.muted, { wrap: card.w }); y += n.height; }
-          y += P ? 16 : 12;
-        };
-        sec("You saved them, and so did history (" + R.RULES.pointsKnown + " point each)", names(rk.both), CSS.lapis,
-          "Famous books with many readers were copied all over the ancient world, so they had the best chance.");
-        sec("You saved them, but history lost them (" + R.RULES.pointsLost + " points each)", names(rk.youOnly), CSS.good,
-          rk.youOnly.length ? "In real life, these were lost. Thanks to you, this world still has them." : "Rare books with few readers needed you most.");
-        sec("Vanished on your watch", names(rk.vanished), CSS.brittle,
-          rk.vanished.length ? "No copy survived anywhere. Most ancient books were lost this way: not in one fire, but because nobody copied them in time." : "Nothing was lost. Real history was not so kind.");
-        if (rk.asHistory) {
-          var ht = this.T(card.x, y, "Your results match real history exactly.", F.small - 1, CSS.ember, { bold: true, wrap: card.w });
-          y += ht.height + 6;
-        }
-        this.btn(card.x + card.w - 260, card.bottom - bh, 260, bh, "What really happened  ▶", function () { m.page = 2; }, { fill: C.lapis });
-      } else if (m.page === 2) {
-        y = this.cardHeading(card, "What really happened", "The works history lost, and how we know they existed");
-        var lost = R.WORKS.filter(function (w) { return !w.survived; });
-        var sz = P ? F.small - 2 : F.small - 4;
-        lost.forEach(function (w) {
-          var saved = s.works[w.id].copies > 0;
-          var t = self.T(card.x + 22, y, w.short + ": " + w.fate, sz, CSS.ink, { wrap: card.w - 22 });
-          self.T(card.x, y, saved ? "✓" : "✗", sz + 1, saved ? CSS.good : CSS.brittle, { bold: true });
-          y += t.height + (P ? 10 : 6);
+        y = this.cardHeading(card, "The Historical Reckoning", rk.title + " · " + rk.saved + " of " + R.shelfIds(s).length + " works reach the future");
+        // the two tracks
+        var tw = (card.w - 16) / 2, th = P ? 104 : 78;
+        [["HISTORICAL SURVIVAL", rk.core, rk.coreMax, "the works history kept", C.lapis],
+         ["RARE-WORK CHALLENGE", rk.rare, rk.rareMax, "the works history lost", C.good]].forEach(function (t, i) {
+          var x = card.x + i * (tw + 16);
+          self.box(x, y, tw, th, t[4]);
+          self.T(x + 12, y + 8, t[0], F.small - 4, CSS.light, { bold: true, wrap: tw - 24 });
+          self.T(x + 12, y + th - 8, t[1] + " of " + t[2], F.big + 2, CSS.goldLight, { bold: true, display: true, origin: [0, 1] });
+          self.T(x + tw - 12, y + th - 10, t[3], F.small - 5, CSS.light, { origin: [1, 1], align: "right", wrap: tw / 2 });
         });
-        this.btn(card.x, card.bottom - bh, 130, bh, "◀ Back", function () { m.page = 1; }, { fill: C.papyrusDark, color: CSS.ink, stroke: C.rule });
-        this.btn(card.x + card.w - 240, card.bottom - bh, 240, bh, "Myth or history?  ▶", function () { m.page = 3; }, { fill: C.lapis });
-      } else {
+        y += th + (P ? 16 : 12);
+        var sec = function (title, body, color, note) {
+          var tt = self.T(card.x, y, title, F.small - 1, color, { bold: true, wrap: card.w });
+          y += tt.height + 2;
+          var t = self.T(card.x, y, body, F.small - 1, CSS.ink, { wrap: card.w });
+          y += t.height + 2;
+          if (note) { var n = self.T(card.x, y, note, F.small - 4, CSS.muted, { wrap: card.w }); y += n.height; }
+          y += P ? 12 : 8;
+        };
+        sec("Kept by you, and by history", names(rk.both), CSS.lapis, null);
+        sec("Kept by you, but lost in real history", names(rk.youOnly), CSS.good,
+          rk.youOnly.length ? "In real life these were lost. In your game, they made it." : "Rare books with few readers needed you most.");
+        sec("Vanished on your watch", names(rk.vanished), CSS.brittle,
+          rk.vanished.length ? "Most ancient books were lost this way: not in one fire, but because nobody copied them in time." : "Nothing was lost. Real history was not so kind.");
+        var note = rk.asHistory ? "Your results match real history exactly." : "Remember, this is a what-if: in real life, which books survived depended on thousands of readers and copyists over many centuries.";
+        this.T(card.x, y, note, F.small - 4, rk.asHistory ? CSS.ember : CSS.muted, { bold: rk.asHistory, wrap: card.w });
+        this.btn(card.x + card.w - 280, card.bottom - bh, 280, bh, "How do we know?  ▶", function () { go(2); }, { fill: C.lapis });
+        return;
+      }
+      if (m.page === 4) {
         y = this.cardHeading(card, "Myth or history?", "Four stories people tell about the Library");
         var msz = P ? F.small - 2 : F.small - 3;
         R.MYTHS.forEach(function (my) {
@@ -1269,16 +1325,48 @@
           var b = self.T(card.x, y, "History: " + my[1], msz, CSS.ink, { wrap: card.w });
           y += b.height + (P ? 14 : 9);
         });
-        var summary = s.name + "'s scriptorium carried " + rk.saved + " of " + R.shelfIds(s).length + " works past AD 391 (score " + rk.score + ")";
+        var summary = s.name + "'s scriptorium kept " + rk.core + " of " + rk.coreMax + " lasting works and saved " + rk.rare + " of " + rk.rareMax + " rare ones past AD 391";
         var bw1 = P ? (card.w - 12) / 2 : 200;
         this.btn(card.x, card.bottom - bh, bw1, bh, "Play again", function () {
           self.scene.restart({ game: self.gameEntry });
         }, { fill: C.ember });
         var bw = P ? (card.w - 12) / 2 : 260;
         this.btn(card.x + card.w - bw, card.bottom - bh, bw, bh, "Back to the journeys", function () {
-          GHG.finish(self, { won: rk.saved >= 8, summary: summary });
+          GHG.finish(self, { won: rk.won, summary: summary });
         }, { fill: C.lapis });
+        return;
       }
+      // pages 2 and 3: how historians know, for the lost works and then the kept ones
+      var lostPage = m.page === 2;
+      var list = R.WORKS.filter(function (w) { return lostPage ? !w.survived : w.survived; });
+      y = this.cardHeading(card, lostPage ? "The works history lost" : "The works history kept",
+        lostPage ? "What happened to them, and how historians know they existed" : "How they reached us");
+      var sz = P ? F.small - 2 : F.small - 4;
+      var i = m.from || 0;
+      for (; i < list.length; i++) {
+        var w = list[i], kept = s.works[w.id].copies > 0;
+        var first = this.objs.length;
+        var t1 = this.T(card.x + 24, y, w.name + (kept ? " (you kept it)" : " (lost on your watch)"), sz, kept ? CSS.good : CSS.brittle, { bold: true, wrap: card.w - 24 });
+        var mk = this.T(card.x, y, kept ? "✓" : "✗", sz + 1, kept ? CSS.good : CSS.brittle, { bold: true });
+        var yy = y + t1.height + 2;
+        var t2 = lostPage ? this.T(card.x + 24, yy, w.fate, sz, CSS.ink, { wrap: card.w - 24 }) : null;
+        if (t2) yy += t2.height + 2;
+        var t3 = this.T(card.x + 24, yy, "How we know: " + w.known, sz, CSS.muted, { wrap: card.w - 24 });
+        yy += t3.height;
+        if (yy > limit && i > (m.from || 0)) {
+          // doesn't fit: take it off this page
+          this.objs.splice(first).forEach(function (o) { o.destroy(); });
+          break;
+        }
+        y = yy + (P ? 12 : 8);
+      }
+      var more = i < list.length;
+      this.btn(card.x, card.bottom - bh, 130, bh, "◀ Back", back, { fill: C.papyrusDark, color: CSS.ink, stroke: C.rule });
+      var label = more ? "More  ▶" : lostPage ? "The works history kept  ▶" : "Myth or history?  ▶";
+      var bw2 = P ? card.w - 142 : 320;
+      this.btn(card.x + card.w - bw2, card.bottom - bh, bw2, bh, label, function () {
+        if (more) go(m.page, i); else go(m.page + 1);
+      }, { fill: C.lapis });
     }
   }
 
