@@ -53,11 +53,12 @@ window.GHG = {
     {
       slug: "library-of-alexandria",
       title: "Library of Alexandria",
-      era: "ancient", start: -283, end: -48, guess: true,
+      era: "ancient", start: -245, end: 391,
       place: "Alexandria, Egypt",
       regions: ["mediterranean"],
-      hook: "Run the great Library. With only so many copyists and shelves, choose which scrolls get copied and survive for the future.",
-      manage: ["Scrolls", "Copyists", "Shelf space"],
+      hook: "Keep the great Library's books alive for 600 years. Papyrus rots, patrons change and wars come: choose which scrolls to recopy, and which to ship to safety.",
+      manage: ["Scribes & papyrus", "Ships to other cities", "Patron's favor"],
+      ready: true,
       books: []
     },
     {
@@ -101,6 +102,26 @@ window.GHG = {
       manage: ["Iron, glass & lead", "Fixed prices & quotas", "Guild standing"],
       ready: true,
       books: []
+    },
+    {
+      slug: "cathedral-builder",
+      title: "Stones & Charters: Building a Gothic Cathedral",
+      era: "medieval", start: 1194, end: 1260,
+      place: "A cathedral town in northern France, after the fire of 1194",
+      regions: ["europe"],
+      hook: "Be the master builder of a Gothic cathedral. Hire masons, carpenters and glaziers, haul stone through the mud, and raise vaults and flying buttresses that won't fall down.",
+      manage: ["Stone, timber & glass", "Masons, carpenters & glaziers", "Structure & money"],
+      ready: true,
+      books: [],
+      // Field trips: free 360-degree tours, shown under "Listen & watch" (opened in a new tab).
+      references: [
+        { kind: "360° tour", title: "Chartres Cathedral: panoramic views (by Andrew Tallon)",
+          url: "https://www.cathedrale-chartres.org/en/cathedrale/monument/panoramic-views/" },
+        { kind: "360° tour", title: "Inside York Minster (York 360)",
+          url: "https://www.york360.co.uk/movies/york-minster-interior.htm" },
+        { kind: "Overview & 360° photo", title: "Notre-Dame de Paris (Cultural Heritage Online)",
+          url: "https://culturalheritageonline.com/places/cathedrale-notre-dame-de-paris/" }
+      ]
     },
     {
       slug: "exploration-cartography",
