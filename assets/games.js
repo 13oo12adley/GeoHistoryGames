@@ -73,11 +73,12 @@ window.GHG = {
     {
       slug: "medieval-guild",
       title: "Medieval Guild",
-      era: "medieval", start: 1250, end: 1450, guess: true,
-      place: "A guild town in medieval Europe",
+      era: "medieval", start: 1350, end: 1400,
+      place: "A walled craft town in 14th-century Europe",
       regions: ["europe"],
-      hook: "Work your way from apprentice to master craftsman, under guild rules that set your prices and your quality.",
-      manage: ["Skill", "Coins", "Guild standing"],
+      hook: "Rise from apprentice to master armorer and glazier, in a guild that fixes every price, rations every bar of iron, and inspects every piece.",
+      manage: ["Iron, glass & lead", "Fixed prices & quotas", "Guild standing"],
+      ready: true,
       books: []
     },
     {
