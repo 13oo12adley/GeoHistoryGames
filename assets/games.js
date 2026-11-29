@@ -88,6 +88,26 @@ window.GHG = {
       books: []
     },
     {
+      slug: "cathedral-builder",
+      title: "Stones & Charters: Building a Gothic Cathedral",
+      era: "medieval", start: 1194, end: 1260,
+      place: "A cathedral town in northern France, after the fire of 1194",
+      regions: ["europe"],
+      hook: "Be the master builder of a Gothic cathedral. Hire masons, carpenters and glaziers, haul stone through the mud, and raise vaults and flying buttresses that won't fall down.",
+      manage: ["Stone, timber & glass", "Masons, carpenters & glaziers", "Structure & money"],
+      ready: true,
+      books: [],
+      // Field trips: free 360-degree tours, shown under "Listen & watch" (opened in a new tab).
+      references: [
+        { kind: "360° tour", title: "Chartres Cathedral: panoramic views (by Andrew Tallon)",
+          url: "https://www.cathedrale-chartres.org/en/cathedrale/monument/panoramic-views/" },
+        { kind: "360° tour", title: "Inside York Minster (York 360)",
+          url: "https://www.york360.co.uk/movies/york-minster-interior.htm" },
+        { kind: "Overview & 360° photo", title: "Notre-Dame de Paris (Cultural Heritage Online)",
+          url: "https://culturalheritageonline.com/places/cathedrale-notre-dame-de-paris/" }
+      ]
+    },
+    {
       slug: "exploration-cartography",
       title: "Age of Exploration Cartography",
       era: "exploration", start: 1480, end: 1600, guess: true,
