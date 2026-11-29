@@ -109,6 +109,88 @@
       ]
     }
   ];
+  // "Learn more" pages shown after a round: historical maps and photos (all public domain or
+  // openly licensed, from Wikimedia Commons; see img/CREDITS.md) and a few more facts.
+  // `src` is the in-game picture, `full` the larger copy that "Full size" opens.
+  var LEARN = {
+    1: {
+      images: [
+        { src: "l1-map.jpg", full: "l1-map-full.jpg", map: true,
+          caption: "Bartholomew's War Map of Central Europe, printed in Britain in 1914 so readers could follow the war.",
+          credit: "John Bartholomew & Son, 1914. National Library of Wales. Public domain.",
+          source: "https://commons.wikimedia.org/wiki/File:Bartholomew%27s_war_map_of_Central_Europe_1914_(5008447).jpg" },
+        { src: "l1-sarajevo.jpg",
+          caption: "Archduke Franz Ferdinand and his wife Sophie in Sarajevo on June 28, 1914, minutes before they were shot.",
+          credit: "Unknown photographer. Imperial War Museums (Q 91848). Public domain.",
+          source: "https://commons.wikimedia.org/wiki/File:Archduke_Franz_Ferdinand_in_Sarajevo,_June_1914_Q91848.jpg" },
+        { src: "l1-kitchener.jpg",
+          caption: "\u201cYour Country Needs You\u201d: Britain's famous 1914 poster asking men to volunteer for the army.",
+          credit: "Alfred Leete, 1914. Public domain.",
+          source: "https://commons.wikimedia.org/wiki/File:Kitchener_poster_by_Alfred_Leete.jpg" }
+      ],
+      facts: [
+        "In 1914 Europe was split into two armed camps: the Triple Entente (France, Russia and Britain) and the Triple Alliance (Germany, Austria-Hungary and Italy).",
+        "Franz Ferdinand and Sophie were shot in Sarajevo on June 28, 1914, by Gavrilo Princip, a 19-year-old Bosnian Serb.",
+        "In the first week of August 1914, Germany, Russia, France, Britain and Austria-Hungary were all at war.",
+        "King George V of Britain, Kaiser Wilhelm II of Germany and Tsar Nicholas II of Russia were all cousins.",
+        "Many people said the war would be over by Christmas 1914. It lasted more than four years.",
+        "Britain's army in 1914 was small and made up of volunteers. Posters asked men to join."
+      ]
+    },
+    2: {
+      images: [
+        { src: "l2-map.jpg", full: "l2-map-full.jpg", map: true,
+          caption: "Bacon's Standard Map of Europe, 1923, showing the new borders drawn after the war.",
+          credit: "G. W. Bacon & Co. Public domain.",
+          source: "https://commons.wikimedia.org/wiki/File:Europe_in_1923.jpg" },
+        { src: "l2-bigfour.jpg",
+          caption: "The \u201cBig Four\u201d in Paris, May 27, 1919: David Lloyd George (Britain), Vittorio Orlando (Italy), Georges Clemenceau (France) and Woodrow Wilson (United States).",
+          credit: "Edward N. Jackson, U.S. Army Signal Corps. Public domain.",
+          source: "https://commons.wikimedia.org/wiki/File:Big_four.jpg" },
+        { src: "l2-orpen.jpg",
+          caption: "The Signing of Peace in the Hall of Mirrors, Versailles, June 28, 1919, painted by William Orpen.",
+          credit: "William Orpen, 1919. Imperial War Museums, via Google Arts & Culture. Public domain.",
+          source: "https://commons.wikimedia.org/wiki/File:Orpen,_William_(Sir)_(RA)_-_The_Signing_of_Peace_in_the_Hall_of_Mirrors,_Versailles,_28th_June_1919_-_Google_Art_Project.jpg" }
+      ],
+      facts: [
+        "The fighting stopped with an armistice at 11 a.m. on November 11, 1918.",
+        "The Paris Peace Conference opened in January 1919. The leaders of Britain, France, Italy and the United States made the biggest decisions.",
+        "Germany signed the Treaty of Versailles on June 28, 1919, five years to the day after the shots in Sarajevo.",
+        "Four empires were gone: the German, Austro-Hungarian, Russian and Ottoman empires.",
+        "New countries appeared on the map, including Poland, Czechoslovakia, Yugoslavia, Finland, Estonia, Latvia and Lithuania.",
+        "The League of Nations began in 1920 to help countries settle arguments without war. The United States never joined."
+      ]
+    },
+    3: {
+      images: [
+        { src: "l3-westmap.jpg", map: true,
+          caption: "The Western Front in 1915\u20131916. The trench line barely moved for more than three years.",
+          credit: "Department of History, U.S. Military Academy, West Point. Public domain.",
+          source: "https://commons.wikimedia.org/wiki/File:Western_front_1915-16.jpg" },
+        { src: "l3-somme.jpg",
+          caption: "British soldiers of the Cheshire Regiment in a captured German trench near Albert, during the Battle of the Somme, July 1916.",
+          credit: "John Warwick Brooke. Public domain.",
+          source: "https://commons.wikimedia.org/wiki/File:Cheshire_Regiment_trench_Somme_1916.jpg" },
+        { src: "l3-eastmap.jpg", map: true,
+          caption: "The Eastern Front in 1914: East Prussia in the north, Galicia in the south, Russian Poland in between.",
+          credit: "Public domain, via Wikimedia Commons.",
+          source: "https://commons.wikimedia.org/wiki/File:Eastern_Front,_1914.jpg" },
+        { src: "l3-alpini.jpg",
+          caption: "Italian Alpini (mountain troops) keeping watch on Monte Ortigara in the Alps.",
+          credit: "Italian Army photographers, 1915\u20131918. CC BY 2.5.",
+          source: "https://commons.wikimedia.org/wiki/File:WWI_-_Monte_Ortigara_-_Alpini_look_out.jpg" }
+      ],
+      facts: [
+        "The Western Front stretched about 440 miles (700 km), from the coast of Belgium to the border of Switzerland.",
+        "Soldiers lived in trenches behind barbed wire. The ground between the enemy lines was called No Man's Land.",
+        "On July 1, 1916, the first day of the Battle of the Somme, the British Army had about 57,000 casualties, the worst day in its history.",
+        "The Eastern Front was much longer than the Western Front, and armies there moved hundreds of miles back and forth.",
+        "On the Italian Front, soldiers fought high in the Alps, cutting paths and tunnels into rock and ice.",
+        "The United States joined the war in April 1917. Fresh American troops helped the Allies win in 1918."
+      ]
+    }
+  };
+
   var PANEL_TITLES = { west: "Western Front", east: "Eastern Front", italy: "Italian Front" };
   var LEFT_LABELS = { "Caporetto": 1, "Trieste": 1, "Lemberg": 0 };
   var AREA_NAMES = { "Somme": 1, "Marne": 1, "Masurian Lakes": 1, "Carpathians": 1, "Piave": 1 };
@@ -294,6 +376,7 @@
       this.mapG = null;
       this.box(0, 0, this.W, this.H, C.parchment);
       if (this.mode === "menu") return this.drawMenu();
+      if (this.mode === "learn") return this.drawLearn();
       this.layoutPlay();
       this.drawHUD();
       this.drawBoard();
@@ -817,7 +900,7 @@
       var best = BEST[L.n], rowH = P ? 36 : 32, bh = P ? 56 : 48;
       var nRows = 3 + (best && !run.newBest ? 1 : 0);
       var hgt = 24 + (P ? 58 : 52) + (run.newBest ? (P ? 44 : 40) : 6) + nRows * rowH + (run.cleared ? 0 : (P ? 50 : 44)) +
-        (P ? 44 : 38) + bh + 22;
+        (P ? 44 : 38) + bh + 22 + bh + 12;
       var c = this.card(P ? 540 : 520, hgt);
       var cx = c.x + c.w / 2, y = c.y + 24;
       this.T(cx, y, run.cleared ? (L.panels ? "Fronts Secured!" : "Map Complete!") : "Time Expired!", P ? 40 : 36,
@@ -844,6 +927,9 @@
           { origin: [0.5, 0], align: "center", wrap: c.w - 40, depth: D });
       }
       var gap = 12, bw = (c.w - 40 - gap * 2) / 3, by = c.y + c.h - bh - 20;
+      this.btn(c.x + 20, by, c.w - 40, bh, "Learn more: maps, photos & facts", function () { self.openLearn(); },
+        { fill: C.allied, size: P ? 20 : 18, depth: D });
+      by -= bh + 12;
       var last = this.levelIdx === LEVELS.length - 1;
       this.btn(c.x + 20, by, bw, bh, "Retry Level", function () { self.startLevel(self.levelIdx, true); },
         { fill: C.ink, size: P ? 19 : 17, depth: D });
@@ -876,6 +962,93 @@
         });
       });
     }
+    // ---------------------------------------------------------------- learn more
+    openLearn() {
+      var self = this, L = this.level(), info = LEARN[L.n];
+      this.mode = "learn";
+      this.learnIdx = this.learnIdx && this.learnLevel === L.n ? this.learnIdx : 0;
+      this.learnLevel = L.n;
+      var missing = info.images.filter(function (im) { return !self.textures.exists("wwi-" + im.src); });
+      if (!missing.length) { this.render(); return; }
+      missing.forEach(function (im) { self.load.image("wwi-" + im.src, BASE + "img/" + im.src); });
+      this.load.once("complete", function () { if (self.mode === "learn") self.render(); });
+      this.load.start();
+      this.render(); // shows "Loading" until the pictures arrive
+    }
+    drawLearn() {
+      var L = this.level(), info = LEARN[L.n], P = this.portrait, W = this.W, H = this.H, self = this;
+      var n = info.images.length, i = Math.max(0, Math.min(n - 1, this.learnIdx || 0)), im = info.images[i];
+      var hud = P ? 64 : 58;
+      this.box(0, 0, W, hud, C.ink);
+      this.fitText(this.T(14, hud / 2, "Learn more  ·  " + L.banner, P ? 22 : 22, CSS.light, { display: true, bold: true, origin: [0, 0.5] }),
+        W - (P ? 170 : 200), 14);
+      this.btn(W - (P ? 146 : 176), (hud - (P ? 44 : 38)) / 2, P ? 136 : 166, P ? 44 : 38, "Back to results", function () {
+        self.mode = "done"; self.render();
+      }, { fill: 0x4a4038, size: P ? 17 : 16 });
+
+      // picture
+      var box = P ? { x: 14, y: hud + 12, w: W - 28, h: 360 } : { x: 14, y: hud + 12, w: 592, h: 380 };
+      this.box(box.x, box.y, box.w, box.h, 0x2e2925);
+      var key = "wwi-" + im.src;
+      if (this.textures.exists(key)) {
+        var img = this.add_(this.add.image(box.x + box.w / 2, box.y + box.h / 2, key));
+        var k = Math.min((box.w - 8) / img.width, (box.h - 8) / img.height);
+        img.setScale(k);
+        img.setInteractive({ useHandCursor: true });
+        img.on("pointerup", function () { self.openFull(im); });
+      } else {
+        this.T(box.x + box.w / 2, box.y + box.h / 2, "Loading picture…", 18, CSS.light, { origin: [0.5, 0.5] });
+      }
+      var y = box.y + box.h + 8;
+      var cap = this.T(box.x, y, im.caption, P ? 17 : 15, CSS.ink, { wrap: box.w });
+      this.shrinkToHeight(cap, P ? 64 : 58);
+      y += Math.max(cap.height, 20) + 4;
+      var cr = this.T(box.x, y, im.credit, P ? 13 : 12, CSS.muted, { style: "italic", wrap: box.w });
+      this.shrinkToHeight(cr, 32);
+      // picture buttons
+      var by = P ? box.y + box.h + 112 : H - 52, bh = P ? 46 : 40;
+      var nb = [
+        ["‹ Prev", function () { self.learnIdx = (i + n - 1) % n; self.render(); }, 0x4a4038, P ? 96 : 92],
+        [(i + 1) + " of " + n, null, null, P ? 70 : 64],
+        ["Next ›", function () { self.learnIdx = (i + 1) % n; self.render(); }, 0x4a4038, P ? 96 : 92],
+        [im.map ? "Full-size map" : "Full size", function () { self.openFull(im); }, C.gold, P ? 150 : 140],
+        ["Source", function () { self.openUrl(im.source); }, 0x4a4038, P ? 100 : 92]
+      ];
+      var x = box.x;
+      nb.forEach(function (b) {
+        if (!b[1]) {
+          self.T(x + b[3] / 2, by + bh / 2, b[0], P ? 17 : 15, CSS.ink, { bold: true, origin: [0.5, 0.5] });
+        } else {
+          self.btn(x, by, b[3], bh, b[0], b[1], { fill: b[2], color: b[2] === C.gold ? CSS.ink : CSS.light, size: P ? 17 : 15 });
+        }
+        x += b[3] + 8;
+      });
+      // facts
+      var fx = P ? 14 : 628, fy = P ? by + bh + 16 : hud + 12, fw = P ? W - 28 : W - 642, fh = H - fy - 12;
+      this.box(fx, fy, fw, fh, C.card, 1, C.ink);
+      this.T(fx + 14, fy + 12, "Did you know?", P ? 22 : 21, CSS.ink, { display: true, bold: true });
+      var size = P ? 17 : 15, list;
+      for (;;) {
+        var ty = fy + (P ? 46 : 44);
+        list = info.facts.map(function (f) {
+          var t = self.T(fx + 28, ty, f, size, CSS.ink, { wrap: fw - 42 });
+          var dot = self.add_(self.add.circle(fx + 17, ty + size * 0.62, 3, C.central));
+          ty += t.height + (P ? 10 : 8);
+          return [t, dot];
+        });
+        if (ty <= fy + fh - 6 || size <= 11) break;
+        list.forEach(function (o) { o[0].destroy(); o[1].destroy(); });
+        size -= 1;
+      }
+    }
+    openUrl(url) {
+      try { window.open(url, "_blank", "noopener"); } catch (e) {}
+    }
+    openFull(im) {
+      // Pictures live next to this file: games/wwi-geography-sprint/img/
+      this.openUrl(new URL("img/" + (im.full || im.src), BASE).href);
+    }
+
     finishCampaign() {
       var total = 0, max = 0;
       LEVELS.forEach(function (L) { max += L.tokens.length; if (BEST[L.n]) total += BEST[L.n].placed; });
