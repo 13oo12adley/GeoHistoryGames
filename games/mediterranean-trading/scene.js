@@ -206,7 +206,20 @@
     s.darkOrder = [greek[0], greek[1], "ugarit", greek[2]];
     addShip(s, "ugarit");
     rollNoise(s, rng);
+    s.ledger = {};
+    notePrices(s);
     return s;
+  }
+
+  // The house scribe writes down the prices at every port where one of your ships is docked.
+  function notePrices(s) {
+    s.fleet.forEach(function (sh) {
+      var p = sh.at && PORT[sh.at];
+      if (!p || !p.price) return;
+      var row = { turn: s.turn, price: {} };
+      GOODS.forEach(function (g) { row.price[g.id] = price(s, p.id, g.id); });
+      s.ledger[p.id] = row;
+    });
   }
 
   function rollNoise(s, rng) {
@@ -439,6 +452,7 @@
     });
 
     rollNoise(s, rng);
+    notePrices(s);
     s.report = { turn: s.turn, lines: lines, decisions: decisions, results: [] };
     return s.report;
   }
@@ -547,7 +561,7 @@
     setCourse: setCourse, deposit: deposit, unload: unload, buildShip: buildShip, canBuildShip: canBuildShip,
     price: price, canBuyHere: canBuyHere, travel: travel, capacity: capacity, used: used, free: free,
     goals: goals, rescuedCount: rescuedCount, redoubtDone: redoubtDone, has: has, seasonName: seasonName,
-    omen: omen, bestBronzePort: bestBronzePort, shipById: shipById, cargoCount: cargoCount
+    omen: omen, bestBronzePort: bestBronzePort, notePrices: notePrices, shipById: shipById, cargoCount: cargoCount
   };
 
   if (typeof module !== "undefined" && module.exports) module.exports = Rules;
@@ -647,7 +661,7 @@
     setTab(t) {
       if (this.tab === t) return;
       this.tab = t; this.flash = "";
-      if (!this.seen[t]) this.showFirstLook(t);
+      if ((t === "home" || t === "sea") && !this.seen[t]) this.showFirstLook(t);
       this.refresh();
     }
 
@@ -655,10 +669,10 @@
       this.seen[t] = true;
       if (t === "home") {
         this.modal = { kind: "note", title: "Your Redoubt", text:
-          "High above the crashing surf sits your family's cliffside estate. Here your silver, stone and timber are safely tucked away from the trouble below, and the Specialists you rescue gather to plan your survival.\n\nFill all four parts of the Redoubt before the old world falls: silver in the vault, stone and timber for the walls, grain for the hungry years, and at least 4 Specialists.\n\nYour ship waits in Ugarit. Tap Sea Lanes at the top to trade and send it sailing." };
+          "High above the crashing surf sits your family's cliffside estate. Here your silver, stone and timber are safely tucked away from the trouble below, and the Specialists you rescue gather to plan your survival.\n\nFill all four parts of the Redoubt before the old world falls: silver in the vault, stone and timber for the walls, grain for the hungry years, and at least 4 Specialists.\n\nYou start with " + R.RULES.startSilver + " shekels of silver (the gold box at the top). Spend it on goods, sell them for more, and lock the profit in your vault.\n\nYour ship waits in Ugarit. Tap Sea Lanes at the top to trade and send it sailing." };
       } else {
         this.modal = { kind: "note", title: "The Sea Lanes", text:
-          "Salt spray hits your face as your galley pulls away from the docks of Ugarit. Every port whispers about the \"Sea Peoples\", raiders and refugees nobody can name. Where they came from is still one of history's great puzzles.\n\nEvery season:\n1. Buy and sell in port.\n2. Tap a port on the map to pick where your ship sails next.\n3. Press Advance season.\n\nSmelt copper and tin into bronze at a workshop, and sell it where the palaces pay most." };
+          "Salt spray hits your face as your galley pulls away from the docks of Ugarit. Every port whispers about the \"Sea Peoples\", raiders and refugees nobody can name. Where they came from is still one of history's great puzzles.\n\nEvery season:\n1. Buy and sell in port.\n2. Tap a port on the map to pick where your ship sails next.\n3. Press Advance season.\n\nEvery port pays different prices. Buy where a good is cheap and sell where it's dear. Your scribe writes every price your ships see in the Price Ledger tab." };
       }
     }
 
@@ -725,7 +739,7 @@
 
       if (this.s) {
         this.drawHeader();
-        if (this.tab === "home") this.drawHome(); else this.drawSea();
+        if (this.tab === "home") this.drawHome(); else if (this.tab === "sea") this.drawSea(); else this.drawLedger();
         this.drawFooter();
       } else {
         this.drawTitleBackdrop();
@@ -750,17 +764,20 @@
       var s = this.s, W = this.W, F = this.F, P = this.portrait, self = this;
       this.box(0, 0, W, P ? 112 : 104, C.aegean);
       this.T(20, P ? 12 : 10, "House of " + s.house, F.big, CSS.light, { display: true, bold: true });
-      if (P) {
-        this.T(W - 20, 14, s.silver + " shekels", F.body, "#f2c879", { bold: true, origin: [1, 0] });
-      } else {
-        this.T(W - 20, 12, R.seasonName(s.turn), F.small + 1, CSS.light, { origin: [1, 0] });
-        this.T(W - 20, 38, s.silver + " shekels", F.body, "#f2c879", { bold: true, origin: [1, 0] });
-      }
+      if (!P) this.T(W - 20, 12, R.seasonName(s.turn), F.small + 1, CSS.light, { origin: [1, 0] });
+      // Your silver, big and gold, on every screen.
+      var silverText = this.T(0, 0, s.silver + " shekels of silver", P ? F.small + 1 : F.body, CSS.ink, { bold: true });
+      var pw = silverText.width + 58, ph = P ? 42 : 40;
+      var px = W - 16 - pw, py = P ? 10 : 58;
+      this.box(px, py, pw, ph, 0xf2c879, 1, C.ink);
+      this.add_(this.add.circle(px + 22, py + ph / 2, 11, 0xd6d6d6).setStrokeStyle(2, 0x7d7d7d));
+      this.add_(this.add.circle(px + 22, py + ph / 2, 5, 0xbdbdbd));
+      silverText.setPosition(px + 42, py + ph / 2).setOrigin(0, 0.5).setDepth(1);
       // tabs
       var ty = P ? 62 : 56, th = P ? 50 : 48;
       var idle = this.idleShips().length;
-      var tabs = [["home", "Home: the Redoubt"], ["sea", idle && this.tab !== "sea" ? "Sea Lanes \u25B6" : "Sea Lanes"]];
-      var tw = P ? (W - 40) / 2 : 230;
+      var tabs = [["home", "Home"], ["sea", idle && this.tab !== "sea" ? "Sea Lanes \u25B6" : "Sea Lanes"], ["ledger", "Price Ledger"]];
+      var tw = P ? (W - 40) / 3 : 170;
       tabs.forEach(function (t, i) {
         var x = 20 + i * (tw + (P ? 0 : 8));
         var on = self.tab === t[0];
@@ -948,6 +965,70 @@
       this.modal = null;
       this.tab = "sea";
       if (!this.seen.sea) this.showFirstLook("sea");
+    }
+
+    // ---------- PRICE LEDGER ----------
+    drawLedger() {
+      var s = this.s, W = this.W, H = this.H, F = this.F, P = this.portrait, self = this;
+      var x = 20, y = P ? 124 : 116, w = W - 40;
+      var intro = this.T(x, y, "Your scribe writes down the prices every time one of your ships is in a port. Buy where a price is low and sell where it is high.",
+        F.small, CSS.ink, { wrap: w });
+      y += intro.height + 10;
+      // legend
+      var lg = P ? 34 : 30;
+      this.box(x, y, 26, lg - 8, 0xcfe0f2, 1, C.aegean);
+      var l1 = this.T(x + 34, y + (lg - 8) / 2, "cheapest place to buy", F.small - 3, CSS.ink, { origin: [0, 0.5] });
+      this.box(l1.x + l1.width + 18, y, 26, lg - 8, 0xcfe8cf, 1, C.good);
+      this.T(l1.x + l1.width + 52, y + (lg - 8) / 2, "best place to sell", F.small - 3, CSS.ink, { origin: [0, 0.5] });
+      y += lg;
+
+      var portCol = P ? 150 : 190;
+      var cw = (w - portCol) / R.GOODS.length;
+      var short = { copper: "Copper", tin: "Tin", bronze: "Bronze", timber: P ? "Stone &\ntimber" : "Stone & timber", grain: "Grain" };
+      var hh = P ? 52 : 34;
+      this.box(x, y, w, hh, C.aegean);
+      this.T(x + 10, y + hh / 2, "Port", F.small - 1, CSS.light, { bold: true, origin: [0, 0.5] });
+      R.GOODS.forEach(function (gd, i) {
+        self.T(x + portCol + cw * i + cw / 2, y + hh / 2, short[gd.id], F.small - 2, CSS.light, { bold: true, origin: [0.5, 0.5], align: "center" });
+      });
+      y += hh;
+
+      // best buy (among ports that sell it) and best sell, from what the scribe has seen
+      var best = {};
+      R.GOODS.forEach(function (gd) {
+        var lo = null, hi = null;
+        R.PORTS.forEach(function (p) {
+          var row = s.ledger[p.id];
+          if (!row || s.dark[p.id]) return;
+          var v = row.price[gd.id];
+          if (R.canBuyHere(p.id, gd.id) && (lo === null || v < s.ledger[lo].price[gd.id])) lo = p.id;
+          if (hi === null || v > s.ledger[hi].price[gd.id]) hi = p.id;
+        });
+        best[gd.id] = { lo: lo, hi: hi };
+      });
+
+      var rh = P ? 64 : 46;
+      var here = s.fleet.filter(function (sh) { return sh.at; }).map(function (sh) { return sh.at; });
+      R.PORTS.forEach(function (p, ri) {
+        if (!p.price) return;
+        var row = s.ledger[p.id], dark = s.dark[p.id];
+        self.box(x, y, w, rh, ri % 2 ? C.parchment : C.parchmentDark, 0.7);
+        self.T(x + 10, y + 6, p.name + (here.indexOf(p.id) >= 0 ? " \u2693" : ""), F.small, dark ? CSS.muted : CSS.ink, { bold: true });
+        var note = dark ? "gone dark" : row ? (row.turn === s.turn ? "prices today" : "seen " + R.seasonName(row.turn).replace(" BC", "")) : "not visited yet";
+        self.T(x + 10, y + rh - 8, note, F.small - 5, CSS.muted, { origin: [0, 1] });
+        R.GOODS.forEach(function (gd, i) {
+          var cx = x + portCol + cw * i;
+          if (!row) { self.T(cx + cw / 2, y + rh / 2, "?", F.small, CSS.muted, { origin: [0.5, 0.5] }); return; }
+          var isLo = !dark && best[gd.id].lo === p.id, isHi = !dark && best[gd.id].hi === p.id && !isLo;
+          if (isLo) self.box(cx + 4, y + 5, cw - 8, rh - 10, 0xcfe0f2, 1, C.aegean);
+          if (isHi) self.box(cx + 4, y + 5, cw - 8, rh - 10, 0xcfe8cf, 1, C.good);
+          var buyable = R.canBuyHere(p.id, gd.id);
+          self.T(cx + cw / 2, y + rh / 2 - (P ? 8 : 6), String(row.price[gd.id]), F.small + 1, dark ? CSS.muted : CSS.ink, { bold: true, origin: [0.5, 0.5] });
+          self.T(cx + cw / 2, y + rh / 2 + (P ? 14 : 11), buyable ? "buy or sell" : "sell only", F.small - 7, CSS.muted, { origin: [0.5, 0.5] });
+        });
+        y += rh;
+      });
+      this.T(x, y + 8, "\u2693 = one of your ships is there now. A \"?\" means no ship of yours has docked there yet.", F.small - 3, CSS.muted, { wrap: w });
     }
 
     // ---------- SEA ----------
@@ -1149,6 +1230,7 @@
       this.T(x, y, where, F.body, CSS.ink, { bold: true, wrap: w });
       y += P ? 30 : 28;
       this.T(x, y, "Hold " + R.used(ship) + "/" + R.capacity(s) + " · Hull " + ship.hull + "%", F.small, ship.hull < 50 ? CSS.terracotta : CSS.muted, { wrap: w });
+      this.T(x + w, y, "Silver: " + s.silver, F.small, CSS.ink, { bold: true, origin: [1, 0] });
       y += P ? 30 : 28;
 
       var trading = ship.at && ship.at !== "home";
@@ -1170,7 +1252,14 @@
           self.btn(x + w - bw * 2 - 6, y + 2, bw, rh - 8, "Sell", function () { self.say(R.sell(s, ship, gd.id, 1)); },
             { dim: ship.cargo[gd.id] === 0, fill: C.bronze, size: F.small - 1 });
           if (buyable) {
-            self.btn(x + w - bw, y + 2, bw, rh - 8, "Buy", function () { self.say(R.buy(s, ship, gd.id, 1)); },
+            self.btn(x + w - bw, y + 2, bw, rh - 8, "Buy", function () {
+              var err = R.buy(s, ship, gd.id, 1);
+              self.say(err);
+              if (!err && !self.hintedBuy) {
+                self.hintedBuy = true;
+                self.flash = "Bought 1 " + gd.name.toLowerCase() + " for " + pr + " shekels. Other ports pay different prices: sell where it's worth more. The Price Ledger tab keeps every price your ships have seen.";
+              }
+            },
               { dim: s.silver < pr || R.free(s, ship) < 1, fill: C.terracotta, size: F.small - 1 });
           } else {
             self.btn(x + w - bw, y + 2, bw, rh - 8, "Not sold", function () { self.say(R.buy(s, ship, gd.id, 1)); },
