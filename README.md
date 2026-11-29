@@ -21,6 +21,8 @@ assets/site.css                 All styles (light and dark)
 assets/vendor/phaser-3.80.1.min.js  Phaser, served with the site
 assets/*-template.*             Templates the hub, redirect and scene files were generated from
 tools/wwi-maps/build_maps.py    Rebuilds the WWI game's maps (games/wwi-geography-sprint/map-data.js) from Natural Earth
+tools/portolan-maps/build_maps.py  Rebuilds Padrão & Portolan's coastlines (games/exploration-cartography/map-data.js) from Natural Earth
+tools/portolan-maps/sim.js      Balance test for Padrão & Portolan: plays many games with simple bots (node tools/portolan-maps/sim.js)
 .nojekyll                       Tells GitHub Pages to serve files as-is
 ```
 

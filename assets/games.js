@@ -138,13 +138,28 @@ window.GHG = {
     },
     {
       slug: "exploration-cartography",
-      title: "Age of Exploration Cartography",
-      era: "exploration", start: 1480, end: 1600, guess: true,
-      place: "The world's oceans and coastlines",
-      regions: ["world", "atlantic"],
-      hook: "Start with a blank map. Send out ships and fill it in, one coastline at a time, from what your crews report back.",
-      manage: ["Ships & crew", "Provisions", "Map filled in"],
-      books: []
+      title: "Padrão & Portolan: Age of Exploration Cartography",
+      era: "exploration", start: 1434, end: 1522,
+      place: "The Atlantic coast of Africa, the Caribbean, and around the world with Magellan",
+      regions: ["atlantic", "world"],
+      hook: "Be a royal cosmographer. Send ships to unknown coasts and ink what their pilots measure onto the master chart, mistakes and all. Latitude can be measured; longitude is only a guess.",
+      manage: ["Ships & stores", "Instruments", "Chart accuracy"],
+      ready: true,
+      // Plain library links for now: swap in affiliate links when ready.
+      books: [
+        { title: "Who Was Ferdinand Magellan? (2004)", author: "Sydelle Kramer", note: "Ages 8-12",
+          url: "https://search.worldcat.org/search?q=Who+Was+Ferdinand+Magellan+Kramer" },
+        { title: "Pedro's Journal: A Voyage with Christopher Columbus (1991)", author: "Pam Conrad", note: "Novel, ages 8-12",
+          url: "https://search.worldcat.org/search?q=Pedro%27s+Journal+Pam+Conrad" },
+        { title: "Explorers Who Got Lost (1992)", author: "Diane Sansevere Dreher", note: "Ages 9-13",
+          url: "https://search.worldcat.org/search?q=Explorers+Who+Got+Lost+Dreher" },
+        { title: "Conquerors: How Portugal Forged the First Global Empire (2015)", author: "Roger Crowley", note: "For parents",
+          url: "https://search.worldcat.org/search?q=Conquerors+How+Portugal+Forged+the+First+Global+Empire+Crowley" },
+        { title: "Over the Edge of the World: Magellan's Terrifying Circumnavigation of the Globe (2003)", author: "Laurence Bergreen", note: "For parents",
+          url: "https://search.worldcat.org/search?q=Over+the+Edge+of+the+World+Bergreen" },
+        { title: "Longitude (1995)", author: "Dava Sobel", note: "How the longitude problem was finally solved, 250 years later",
+          url: "https://search.worldcat.org/search?q=Longitude+Dava+Sobel" }
+      ]
     },
     {
       slug: "pony-express",
