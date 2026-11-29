@@ -86,8 +86,10 @@ window.GHG = {
       books: [],
       // Free sources behind the game (not affiliate links). Shown under "Listen & watch".
       references: [
-        { kind: "Podcast", title: "The podcast episode that inspired this game (Spotify)",
-          url: "https://open.spotify.com/episode/59Oszc01hkOSbbToBPwmrG" }
+        { kind: "Podcast", title: "The episode that inspired this game (listen on Spotify)",
+          url: "https://open.spotify.com/episode/59Oszc01hkOSbbToBPwmrG" },
+        { kind: "Podcast", title: "The same episode (watch on YouTube)",
+          url: "https://www.youtube.com/watch?v=qSfFq02pK4s" }
       ]
     },
     {
