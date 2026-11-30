@@ -70,7 +70,7 @@
       desc: "Thirteen books of geometry, written right here in Alexandria. Useful to builders, astronomers and teachers.",
       fate: "Survived. It was taught for over 2,000 years and translated into Arabic and Latin.",
       known: "Medieval Greek manuscripts, Arabic translations, and a few scraps of papyrus." },
-    { id: "plays", name: "The Great Tragedies", short: "Famous tragedies", by: "Aeschylus, Sophocles, Euripides", date: "400s BC", cat: "drama",
+    { id: "plays", name: "The Great Tragedies", short: "the Great Tragedies", by: "Aeschylus, Sophocles, Euripides", date: "400s BC", cat: "drama",
       size: 2, demand: 2, copies: 2, cond: 60, survived: true,
       desc: "The best-loved plays of Athens' three great tragic poets, still performed and read everywhere.",
       fate: "Survived: 7 plays by Aeschylus, 7 by Sophocles and 18 or 19 by Euripides. Teachers picked favorites, and those were copied again and again.",
@@ -90,12 +90,12 @@
       desc: "Aristarchus argued that the Earth goes around the Sun. Almost every astronomer thought he was wrong. Even in his own day, most people heard of it only through others, like Archimedes.",
       fate: "Lost. We know the idea only secondhand: Archimedes summed it up in The Sand Reckoner. It waited 1,800 years for Copernicus.",
       known: "One passage by Archimedes, in The Sand Reckoner, written while Aristarchus was alive." },
-    { id: "cycle", name: "The Epic Cycle", short: "Epic Cycle", by: "Several early poets", date: "c. 600s BC", cat: "epic",
+    { id: "cycle", name: "The Epic Cycle", short: "the Epic Cycle", by: "Several early poets", date: "c. 600s BC", cat: "epic",
       size: 3, demand: 1, copies: 1, cond: 55, survived: false,
       desc: "Poems that tell the rest of the Trojan War story, before the Iliad and after it: the Cypria, the Aethiopis, the Little Iliad and the Sack of Troy.",
       fate: "Lost. Readers preferred Homer. We have only short summaries by a later scholar named Proclus, and a few quotes.",
       known: "A short summary by a later scholar named Proclus, kept in a Byzantine book, and a few quotes." },
-    { id: "lostplays", name: "The Other Plays of Athens", short: "Other plays", by: "Many playwrights", date: "500s to 300s BC", cat: "drama",
+    { id: "lostplays", name: "The Other Plays of Athens", short: "the Other Plays", by: "Many playwrights", date: "500s to 300s BC", cat: "drama",
       size: 4, demand: 1, copies: 1, cond: 45, survived: false,
       desc: "Hundreds more tragedies and comedies. Aeschylus alone wrote about 70 plays, and Menander over 100 comedies.",
       fate: "Lost. Fewer than 1 in 10 Greek plays survived. A few came back from the sands of Egypt: a nearly complete comedy by Menander was found on papyrus in 1958.",
@@ -165,7 +165,7 @@
     { year: 130, patron: "Emperor Hadrian", wants: "poetry", scribes: 5, papyrus: 8, ships: 3, allow: 2, threat: 1, to: "Rome",
       world: { n: 2, text: "News from Rome: in AD 192 a fire burned the library at Rome's Temple of Peace. The doctor Galen wrote that he lost many of his own books in it." },
       news: "Emperor Hadrian visits the Mouseion and argues with the scholars. Places in the Mouseion are now often given as honors to the emperor's friends, who do little copying.",
-      why: "Hadrian writes poems, and loves Greek things.",
+      why: "Hadrian writes poems and loves Greek things.",
       threatText: "No danger, but the scriptorium has fewer real workers." },
     { year: 215, patron: "Emperor Caracalla", wants: null, scribes: 4, papyrus: 4, ships: 2, allow: 0, threat: 3, to: "Rome",
       crisis: "massacre", demand: { lostplays: 0, cycle: 0, sappho: 0, plays: 3 },
@@ -230,6 +230,8 @@
   }
   function clamp(v) { return Math.max(0, Math.min(100, v)); }
   function plural(n, word, irregular) { return n + " " + (n === 1 ? word : irregular || word + "s"); }
+  function cap(str) { return str.charAt(0).toUpperCase() + str.slice(1); }
+  function andList(a) { return a.length > 1 ? a.slice(0, -1).join(", ") + (a.length > 2 ? "," : "") + " and " + a[a.length - 1] : a.join(""); }
   function yearName(y) { return y < 0 ? -y + " BC" : "AD " + y; }
   function shuffle(rng, a) {
     for (var i = a.length - 1; i > 0; i--) { var j = rand(rng, i + 1), t = a[i]; a[i] = a[j]; a[j] = t; }
@@ -442,7 +444,7 @@
       lines.push("Damp sea air: every scroll that was not recopied lost " + (dry ? "a little" : RULES.rotMin + " to " + RULES.rotMax) + " condition.");
       if (brittle.length) warn.push("Now Brittle (copy soon!): " + brittle.join(", ") + ".");
       crumbled.forEach(function (id) {
-        if (hit.indexOf(id) < 0) warn.push(WORK[id].short + " crumbled to dust on the shelf." + (s.works[id].copies ? " Copies still exist in other cities." : ""));
+        if (hit.indexOf(id) < 0) warn.push(cap(WORK[id].short) + " crumbled to dust on the shelf." + (s.works[id].copies === 1 ? " A copy still exists in another city." : s.works[id].copies ? " Copies still exist in other cities." : ""));
       });
     }
 
@@ -486,7 +488,7 @@
     var n2 = era(s);
     if (s.favor < RULES.lowFavor) {
       var took = Math.min(s.papyrus, RULES.confiscate);
-      if (took) warn.push("Your patron does not trust you. His men counted every roll and took " + plural(took, "roll") + " of papyrus.");
+      if (took) warn.push("Your patron does not trust you. The patron's men counted every roll and took " + plural(took, "roll") + " of papyrus.");
       s.papyrus -= took;
     }
     var fresh = Math.round(n2.papyrus * (0.5 + s.favor / 100));
@@ -531,7 +533,7 @@
     favorChange: favorChange, isGone: isGone, needsFetch: needsFetch, recopyCost: recopyCost, shipCost: shipCost,
     whyNotRecopy: whyNotRecopy, whyNotShip: whyNotShip, toggleRecopy: toggleRecopy, toggleShip: toggleShip,
     clearQueue: clearQueue, canDoMore: canDoMore, papyrusForecast: papyrusForecast, favorAfter: favorAfter, spanYears: spanYears,
-    condName: condName, readersName: readersName, yearName: yearName, plural: plural
+    condName: condName, readersName: readersName, yearName: yearName, plural: plural, cap: cap, andList: andList
   };
 
   if (typeof module !== "undefined" && module.exports) module.exports = Rules;
@@ -742,9 +744,9 @@
       var s = this.s, e = R.era(s), ids = R.shelfIds(s);
       if (!s.courtSeen && (s.turn === 1 || e.threat >= 2 || e.crisis)) return { tab: "court", text: e.threat >= 3 ? "Warning! Read the threat at the Patron's Court" : "Read the news at the Patron's Court" };
       var brittle = ids.filter(function (id) { return !R.isGone(s, id) && s.works[id].cond < 25 && !R.isQueued(s, id) && !R.whyNotRecopy(s, id); });
-      if (brittle.length) return { tab: "shelves", text: R.WORK[brittle[0]].short + " is " + R.condName(s.works[brittle[0]].cond).toLowerCase() + ": tap it to save it", act: "open", id: brittle[0] };
+      if (brittle.length) return { tab: "shelves", text: R.cap(R.WORK[brittle[0]].short) + " is " + R.condName(s.works[brittle[0]].cond).toLowerCase() + ": tap it to save it", act: "open", id: brittle[0] };
       var alone = ids.filter(function (id) { return s.works[id].copies === 0 && !R.isQueued(s, id) && !R.whyNotShip(s, id); });
-      if (alone.length) return { tab: "shelves", text: R.WORK[alone[0]].short + " has no copy outside Alexandria: tap it", act: "open", id: alone[0] };
+      if (alone.length) return { tab: "shelves", text: R.cap(R.WORK[alone[0]].short) + " has no copy outside Alexandria: tap it", act: "open", id: alone[0] };
       if (R.canDoMore(s)) return { tab: "shelves", text: "You still have " + R.plural(s.scribes, "scribe") + " free: tap a scroll to put them to work" };
       return { tab: null, text: "Ready: press Seal Scriptorium Ledger" };
     }
@@ -768,7 +770,7 @@
       // resources, always visible
       var chips = [
         ["Scribes free", s.scribes + " of " + e.scribes],
-        ["Papyrus", s.papyrus + " rolls"],
+        ["Papyrus", R.plural(s.papyrus, "roll")],
         ["Ships", s.ships + " of " + e.ships],
         ["Favor", String(s.favor)]
       ];
@@ -845,7 +847,7 @@
         if (!s.courtSeen && (e.threat >= 2 || e.crisis)) reasons.push("You have not read the warning at the Patron's Court. The threat this turn is " + THREAT[e.threat][0].toLowerCase() + ".");
         var ids = R.shelfIds(s);
         var brittle = ids.filter(function (id) { return !R.isGone(s, id) && s.works[id].cond < 25 && !R.isQueued(s, id) && !R.whyNotRecopy(s, id); });
-        if (brittle.length) reasons.push(brittle.map(function (id) { return R.WORK[id].short; }).join(", ") + (brittle.length === 1 ? " is" : " are") + " brittle and may crumble this turn.");
+        if (brittle.length) reasons.push(R.cap(R.andList(brittle.map(function (id) { return R.WORK[id].short; }))) + (brittle.length === 1 ? " is" : " are") + " brittle and may crumble this turn.");
         if (R.canDoMore(s)) reasons.push("You still have " + R.plural(s.scribes, "scribe") + " free, and there is work they could do.");
         var over = R.overAllowance(s);
         if (over) reasons.push("You plan " + R.plural(R.shipsQueued(s), "ship") + ", but your patron allows " + e.allow + ". The extra " + over + " × " + R.RULES.favorOverShip + " = " + over * R.RULES.favorOverShip + " favor lost.");
@@ -1069,7 +1071,7 @@
       var bh = P ? 64 : 52;
       if (this.modal.page === 1) {
         var y = this.cardHeading(card, "Scrolls & Ashes", "The Library of Alexandria · 245 BC to AD 391");
-        this.T(card.x, y, "Alexandria, Egypt. In the Mouseion, the \"house of the Muses\", stands the greatest library of the ancient world: hundreds of thousands of papyrus scrolls of poems, plays, science and history.\n\nBut papyrus rots in the damp sea air. Kings and emperors come and go, and money runs short. Wars reach the palace quarter. The Library will not burn in a single night: it will fade, slowly, over six hundred years.\n\nThis is a what-if game. In real life, which books survived depended on thousands of readers and copyists over many centuries. Here you can ask: what if one scriptorium had made different choices?",
+        this.T(card.x, y, "Alexandria, Egypt. In the Mouseion, the \"house of the Muses,\" stands the greatest library of the ancient world: hundreds of thousands of papyrus scrolls of poems, plays, science and history.\n\nBut papyrus rots in the damp sea air. Kings and emperors come and go, and money runs short. Wars reach the palace quarter. The Library will not burn in a single night: it will fade, slowly, over six hundred years.\n\nThis is a what-if game. In real life, which books survived depended on thousands of readers and copyists over many centuries. Here you can ask: what if one scriptorium had made different choices?",
           F.body, CSS.ink, { wrap: card.w, lineSpacing: 6 });
         this.btn(card.x + card.w - 220, card.bottom - bh, 220, bh, "Next  ▶", function () { self.modal.page = 2; }, { fill: C.lapis });
         this.removeNameInput();
@@ -1184,9 +1186,9 @@
         var fav = R.wanted(s, id) ? " · favor +" + R.RULES.favorWanted : "";
         var overNext = !q.ship && R.shipsQueued(s) >= e.allow;
         var opts = [
-          { on: !!q.recopy, label: (q.recopy ? "✓ " : "") + (fetch ? "Fetch & recopy" : "Recopy"), sub: rc.scribes + " scribes, " + rc.papyrus + " papyrus" + (fetch ? ", 1 ship" : "") + fav,
+          { on: !!q.recopy, label: (q.recopy ? "✓ " : "") + (fetch ? "Fetch & recopy" : "Recopy"), sub: R.plural(rc.scribes, "scribe") + ", " + rc.papyrus + " papyrus" + (fetch ? ", 1 ship" : "") + fav,
             why: whyR, run: function () { return R.toggleRecopy(s, id); } },
-          { on: !!q.ship, label: (q.ship ? "✓ " : "") + "Ship copy", sub: "To " + e.to + "\n" + sc.scribes + " scribes, " + sc.papyrus + " papyrus, 1 ship" + (overNext ? " · favor −" + R.RULES.favorOverShip : ""),
+          { on: !!q.ship, label: (q.ship ? "✓ " : "") + "Ship copy", sub: "To " + e.to + "\n" + R.plural(sc.scribes, "scribe") + ", " + sc.papyrus + " papyrus, 1 ship" + (overNext ? " · favor −" + R.RULES.favorOverShip : ""),
             why: whyS, run: function () { return R.toggleShip(s, id); } },
           { on: !R.isQueued(s, id), label: (!R.isQueued(s, id) ? "✓ " : "") + "Leave on shelf", sub: "Costs nothing. Risky.", why: null,
             run: function () { return { ok: true, msg: R.clearQueue(s, id) || "It stays on the shelf." }; } }
@@ -1280,7 +1282,7 @@
       var rk = R.reckoning(s);
       var bh = P ? 60 : 50;
       var limit = card.bottom - bh - 14;
-      var names = function (ids) { return ids.length ? ids.map(function (id) { return R.WORK[id].short; }).join(", ") : "None"; };
+      var names = function (ids) { return ids.length ? R.cap(ids.map(function (id) { return R.WORK[id].short; }).join(", ")) : "None"; };
       m.hist = m.hist || [];
       var go = function (page, from) { m.hist.push({ page: m.page, from: m.from || 0 }); m.page = page; m.from = from || 0; };
       var back = function () { var h = m.hist.pop(); m.page = h.page; m.from = h.from; };

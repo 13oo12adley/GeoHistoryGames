@@ -706,7 +706,7 @@
       this.selected = c;
       c.bg.setStrokeStyle(4, C.gold, 1);
       c.setScale(1.04);
-      this.setFact("Now tap where " + c.tk.label + " belongs" + (this.level().panels ? " on the battle maps." : " on the map."), CSS.ink);
+      this.setFact("Now tap where " + this.theName(c.tk.label) + " belongs" + (this.level().panels ? " on the battle maps." : " on the map."), CSS.ink);
     }
     unselect() {
       if (!this.selected) return;
@@ -751,12 +751,12 @@
         if (reg.id === tk.id || !reg.n) continue;
         if (inRegion(reg, mx, my)) {
           if (run.placed[reg.id]) return { ok: false, msg: "That's " + self.theName(reg.n) + ". Try again." };
-          return { ok: false, msg: "Not there. " + tk.label + " doesn't go there. Try again." };
+          return { ok: false, msg: "Not there. " + self.theName(tk.label).replace(/^t/, "T") + " doesn't go there. Try again." };
         }
       }
       return null;
     }
-    theName(n) { return /^(United|Irish|Russian|German|Ottoman|Soviet|Free)/.test(n) ? "the " + n : n; }
+    theName(n) { return /^(United|Irish|Russian|German|Ottoman|British|French|Austro-Hungarian|Royal)\b/.test(n) ? "the " + n : n; }
 
     tryPlace(c, x, y) {
       var tk = c.tk, res = this.judge(tk, x, y);

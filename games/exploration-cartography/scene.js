@@ -128,11 +128,11 @@
         fact: "Cabo Branco means 'White Cape', for its pale sand cliffs. Nuno Tristão reached it in 1441. Around the same years, Portuguese crews began seizing African captives on this coast: the start of a slave trade that grew into one of history's great crimes." },
       { id: "arguin", name: "Arguin Island", prev: "capeblanc", lon: -16.45, lat: 20.6, w: 1, kind: "port", run: "africa", year: 1443, who: "Nuno Tristão", hostile: 0.1, post: true, trade: 2,
         fact: "Arguin Island, in a shallow bay south of Cape Blanc, became Portugal's first trading post in Africa, around 1448. Caravans from across the Sahara brought gold and gum arabic there, to swap for cloth, horses and wheat." },
-      { id: "senegal", name: "Senegal River", prev: "arguin", lon: -16.5, lat: 15.9, w: 1, kind: "river", run: "africa", ocean: true, year: 1445, who: "Portuguese captains", hostile: 0.3, trade: 1.5,
+      { id: "senegal", name: "Senegal River", ref: "the Senegal River", prev: "arguin", lon: -16.5, lat: 15.9, w: 1, kind: "river", run: "africa", ocean: true, year: 1445, who: "Portuguese captains", hostile: 0.3, trade: 1.5,
         fact: "Where the Senegal River meets the sea, the Sahara ends and green country begins. Sailors were amazed at the sudden change: trees, cattle and the villages of the Wolof kingdoms." },
       { id: "capeverde", name: "Cape Verde", prev: "senegal", lon: -17.53, lat: 14.72, w: 2, kind: "cape", run: "africa", year: 1444, who: "Dinis Dias", hostile: 0.25,
         fact: "Dinis Dias named Cabo Verde, the 'Green Cape', in 1444, for its palm trees. It is the westernmost point of mainland Africa. Today the city of Dakar, in Senegal, stands there." },
-      { id: "cvislands", name: "Cape Verde Islands", prev: "capeverde", lon: -23.6, lat: 15.0, w: 1, kind: "isle", isle: true, oceanOnly: true, year: 1456, who: "Alvise Cadamosto, Diogo Gomes", hostile: 0, post: true,
+      { id: "cvislands", name: "Cape Verde Islands", ref: "the Cape Verde Islands", prev: "capeverde", lon: -23.6, lat: 15.0, w: 1, kind: "isle", isle: true, oceanOnly: true, year: 1456, who: "Alvise Cadamosto, Diogo Gomes", hostile: 0, post: true,
         fact: "The Cape Verde Islands lie about 500 km out to sea. Nobody lived on them when Portuguese and Italian captains found them, between about 1456 and 1460. Later fleets stopped there for water before long voyages south." },
       { id: "sierraleone", name: "Sierra Leone", prev: "capeverde", lon: -13.23, lat: 8.48, w: 1, kind: "cape", run: "africa", ocean: true, year: 1462, who: "Pedro de Sintra", hostile: 0.2,
         fact: "Pedro de Sintra named the mountains here Serra Leoa, 'Lion Mountains', around 1462. One story says the thunder rolling around the hills sounded like roaring lions." },
@@ -140,7 +140,7 @@
         fact: "On the coast of modern Ghana, Portuguese captains found people trading gold dust from inland mines. In 1482 Portugal built the fort of São Jorge da Mina here, from stones cut in Portugal and carried out by ship." },
       { id: "lopez", name: "Cape Lopez (the equator)", prev: "elmina", lon: 8.7, lat: -0.63, w: 1, kind: "cape", run: "africa", ocean: true, year: 1474, who: "Lopo Gonçalves", hostile: 0.15,
         fact: "Lopo Gonçalves was the first European known to sail across the equator, around 1474. South of it, the Pole Star that sailors had steered by for centuries sinks out of sight." },
-      { id: "congo", name: "Congo River", prev: "lopez", lon: 12.3, lat: -6.0, w: 2, kind: "river", run: "africa", year: 1482, who: "Diogo Cão", hostile: 0.1,
+      { id: "congo", name: "Congo River", ref: "the Congo River", prev: "lopez", lon: 12.3, lat: -6.0, w: 2, kind: "river", run: "africa", year: 1482, who: "Diogo Cão", hostile: 0.1,
         fact: "Diogo Cão found a river so huge it pushed fresh water far out to sea: the Congo. He set up a padrão there, a stone pillar topped with a cross, and met envoys of the powerful Kingdom of Kongo." },
       { id: "stamaria", name: "Cape Santa Maria", prev: "congo", lon: 12.55, lat: -13.4, w: 1, kind: "cape", run: "africa", ocean: true, year: 1482, who: "Diogo Cão", hostile: 0.1,
         fact: "Diogo Cão's ships carried stone padrões to mark how far Portugal had reached. One stood on Cape Santa Maria, in modern Angola. Pieces of his pillars survive in museums today." },
@@ -157,7 +157,7 @@
       "Without a log line (not invented until the 1570s), a pilot judged the ship's speed by eye: watching foam and bits of weed slide past the hull.",
       "Portugal's kings kept their charts secret. Pilots swore oaths, and selling a chart to a foreigner could be punished by death.",
       "Ptolemy's Geography, written around AD 150, was translated into Latin around 1406. Its maps showed the Indian Ocean as a closed lake, with Africa joined to Asia by an unknown southern land.",
-      "Caravels carried no fresh fruit on purpose: nobody yet knew what caused scurvy. Fresh food from shore stops helped, though no one knew why. The cure (vitamin C) was not understood until the 1700s and later.",
+      "Caravels carried no fresh fruit, because nobody yet knew what caused scurvy. Fresh food from shore stops helped, though no one knew why. The cure (vitamin C) was not understood until the 1700s and later.",
       "Early in the 1400s Portuguese explorers sailed small open-decked barcas. The caravel, with its triangular lateen sails, became their favourite ship in the 1440s."
     ]
   };
@@ -197,7 +197,7 @@
         fact: "Columbus reached Jamaica, Xaymaca to the Taíno, in May 1494. On his fourth voyage, his ships eaten through by shipworm, he was stranded here for a whole year, from 1503 to 1504." },
       { id: "trinidad", name: "Trinidad", prev: "canaries", lon: -61.3, lat: 10.45, w: 2, kind: "isle", isle: true, oceanOnly: true, year: 1498, who: "Christopher Columbus", hostile: 0.15,
         fact: "On his third voyage Columbus sailed far south and lay becalmed for eight days of terrible heat near the equator. On 31 July 1498 a sailor saw three hills on the horizon, so Columbus named the island Trinidad, for the Holy Trinity." },
-      { id: "paria", name: "Gulf of Paria (Tierra Firme)", prev: "trinidad", lon: -62.3, lat: 10.62, w: 3, kind: "river", run: "paria", year: 1498, who: "Christopher Columbus", hostile: 0.15,
+      { id: "paria", name: "Gulf of Paria (Tierra Firme)", ref: "the Gulf of Paria", prev: "trinidad", lon: -62.3, lat: 10.62, w: 3, kind: "river", run: "paria", year: 1498, who: "Christopher Columbus", hostile: 0.15,
         fact: "In the Gulf of Paria the sea was fresh enough to drink, pushed out by the mighty Orinoco River. Columbus reasoned that only a huge land could feed such a river, and wrote that it might be 'another world'. He had reached the mainland of South America." },
       { id: "margarita", name: "Margarita", prev: "paria", lon: -64.0, lat: 11.0, w: 1, kind: "isle", isle: true, year: 1498, who: "Christopher Columbus", hostile: 0.1,
         fact: "Columbus named Margarita, from the Latin word for 'pearl', after seeing people wearing strings of pearls. Within a few years Spanish pearl hunters were forcing local divers to work the oyster beds here." },
@@ -242,17 +242,17 @@
     ],
     landmarks: [
       { id: "canaries", name: "Tenerife", lon: -16.5, lat: 28.3, known: true, w: 0, kind: "isle", post: true, oceanOnly: true },
-      { id: "rio", name: "Bay of Rio de Janeiro", prev: "canaries", lon: -43.2, lat: -22.9, w: 2, kind: "port", run: "patagonia", oceanOnly: true, year: 1519, who: "Fernão de Magalhães (Magellan)", hostile: 0.05, market: true, stay: 13,
+      { id: "rio", name: "Bay of Rio de Janeiro", ref: "the Bay of Rio de Janeiro", prev: "canaries", lon: -43.2, lat: -22.9, w: 2, kind: "port", run: "patagonia", oceanOnly: true, year: 1519, who: "Fernão de Magalhães (Magellan)", hostile: 0.05, market: true, stay: 13,
         fact: "The fleet anchored in the bay of Rio de Janeiro on 13 December 1519. Antonio Pigafetta, who kept a diary of the whole voyage, wrote that the Tupi people traded five chickens for one playing card, a king of diamonds." },
-      { id: "plata", name: "Río de la Plata", prev: "rio", lon: -56.2, lat: -34.9, w: 1, kind: "river", run: "patagonia", ocean: true, year: 1520, who: "Magellan", hostile: 0.25, stay: 20, forage: 2,
+      { id: "plata", name: "Río de la Plata", ref: "the Río de la Plata", prev: "rio", lon: -56.2, lat: -34.9, w: 1, kind: "river", run: "patagonia", ocean: true, year: 1520, who: "Magellan", hostile: 0.25, stay: 20, forage: 2,
         fact: "This muddy estuary is so wide that Magellan hoped it was the strait to the other ocean. He spent weeks exploring it before the water turned fresh: a river, not a strait. Here, in 1516, the explorer Juan Díaz de Solís had been killed." },
       { id: "sanjulian", name: "Port San Julián", prev: "plata", lon: -67.7, lat: -49.3, w: 2, kind: "port", run: "patagonia", ocean: true, year: 1520, who: "Magellan", hostile: 0.1, stay: 145, forage: 6,
         fact: "The fleet spent the southern winter of 1520 at Port San Julián. Pigafetta described the local people as giants, and Magellan called them 'Patagones'. The name Patagonia comes from that." },
-      { id: "virgins", name: "Cape of the Virgins (strait mouth)", prev: "sanjulian", lon: -68.35, lat: -52.33, w: 2, kind: "cape", run: "patagonia", year: 1520, who: "Magellan", hostile: 0, forage: 1,
+      { id: "virgins", name: "Cape of the Virgins (strait mouth)", ref: "the Cape of the Virgins", prev: "sanjulian", lon: -68.35, lat: -52.33, w: 2, kind: "cape", run: "patagonia", year: 1520, who: "Magellan", hostile: 0, forage: 1,
         fact: "On 21 October 1520, the feast of Saint Ursula and her 11,000 virgins, the fleet found the mouth of the strait at last. At night the crews saw fires burning on the southern shore, so it was called Tierra del Fuego, 'land of fire'." },
       { id: "deseado", name: "Cape Deseado (the Pacific)", prev: "virgins", lon: -74.6, lat: -52.7, w: 3, kind: "strait", run: "patagonia", year: 1520, who: "Magellan", hostile: 0, days: 38, forage: 2,
         fact: "After 38 days winding through the strait, the ships came out into a calm ocean on 28 November 1520. Magellan called it the Mar Pacífico, the 'peaceful sea', and named the last cape Cabo Deseado, the 'longed-for cape'." },
-      { id: "sanpablo", name: "The Unfortunate Isles", prev: "deseado", lon: -138.8, lat: -14.8, w: 1, kind: "isle", isle: true, oceanOnly: true, year: 1521, who: "Magellan", hostile: 0, nofood: true,
+      { id: "sanpablo", name: "The Unfortunate Isles", ref: "the Unfortunate Isles", prev: "deseado", lon: -138.8, lat: -14.8, w: 1, kind: "isle", isle: true, oceanOnly: true, year: 1521, who: "Magellan", hostile: 0, nofood: true,
         fact: "After two months on the open Pacific, the fleet found a small island with no water and no food, and later another. Magellan called them the Unfortunate Isles. The first was probably Puka-Puka, in French Polynesia." },
       { id: "guam", name: "Guam", prev: "sanpablo", lon: 144.8, lat: 13.45, w: 3, kind: "isle", isle: true, oceanOnly: true, year: 1521, who: "Magellan", hostile: 0.3, market: true, stay: 3,
         fact: "Crossing the Pacific took 98 days. The starving crews ate crumbs of biscuit full of worms, leather from the rigging, sawdust and rats. At Guam, the Chamorro people paddled out in sailing canoes: the fastest boats the Europeans had ever seen." },
@@ -264,7 +264,7 @@
         fact: "In July 1521 the survivors visited the rich city of Brunei, on the island of Borneo. Pigafetta rode to the sultan's palace on an elephant, and described a city of houses on stilts over the water." },
       { id: "tidore", name: "Tidore (Spice Islands)", prev: "brunei", lon: 127.4, lat: 0.68, w: 3, kind: "port", isle: true, ocean: true, year: 1521, who: "the surviving captains", hostile: 0, market: true, stay: 45, days: 60,
         fact: "On 8 November 1521, two ships reached Tidore in the Moluccas, the Spice Islands, where cloves grow. Portugal already traded on Ternate, the next island. A sack of cloves bought here was worth a fortune in Europe." },
-      { id: "home", name: "Home to Spain", prev: "tidore", lon: -6.35, lat: 36.78, w: 0, kind: "home", final: true, oceanOnly: true, year: 1522, who: "Juan Sebastián Elcano",
+      { id: "home", name: "Home to Spain", ref: "Spain", prev: "tidore", lon: -6.35, lat: 36.78, w: 0, kind: "home", final: true, oceanOnly: true, year: 1522, who: "Juan Sebastián Elcano",
         via: [[124, -9], [20, -36], [-23, 15]],
         fact: "Juan Sebastián Elcano took the Victoria home across the Indian Ocean and around Africa, avoiding Portuguese ports. On 6 September 1522 she reached Spain with 18 men, out of about 240 who had sailed three years before. She was the first ship to sail all the way around the world." }
     ],
@@ -302,6 +302,11 @@
   function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
   function gauss(rng) { var u = 1 - rng(), v = rng(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); }
   function plural(n, word, many) { return n + " " + (n === 1 ? word : (many || word + "s")); }
+  // "a 75%" but "an 80%", "an 8%", "an 11%", "an 18%"
+  function aPct(n) { var t = String(n); return (/^8/.test(t) || /^1[18]$/.test(t) ? "an " : "a ") + t + "%"; }
+  // A landmark's name as it reads inside a sentence ("the Senegal River").
+  function ref(l) { return l.ref || l.name; }
+  function capFirst(t) { return t.charAt(0).toUpperCase() + t.slice(1); }
   function nm(a, b) { // sea miles between two {lon,lat}
     var r = Math.PI / 180, la1 = a.lat * r, la2 = b.lat * r, dl = (b.lon - a.lon) * r;
     var c = Math.sin(la1) * Math.sin(la2) + Math.cos(la1) * Math.cos(la2) * Math.cos(dl);
@@ -313,6 +318,13 @@
   }
   function ew(d) { return Math.abs(d) < 0.05 ? "" : (d > 0 ? " east" : " west"); }
   function ns(d) { return Math.abs(d) < 0.05 ? "" : (d > 0 ? " north" : " south"); }
+  // "2° west and 1° north of where it really is", leaving out any part too small to show.
+  function offsetText(lon, lat) {
+    var parts = [];
+    if (Math.abs(lon) >= 0.05) parts.push(fmtDeg(lon) + ew(lon));
+    if (Math.abs(lat) >= 0.05) parts.push(fmtDeg(lat) + ns(lat));
+    return parts.length ? parts.join(" and ") + " of where it really is" : "almost exactly where it really is";
+  }
   var MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 
   // ---------------------------------------------------------------------
@@ -750,7 +762,7 @@
       if ((v.stores * 7) < home + g.days * 0.7 && v.found.length + v.better.length > 0 || (v.stores * 7) < home + 3) {
         v.purserWarned = true;
         v.seg = null;
-        v.pending = card("purser", "The purser counts the casks", "Only " + plural(Math.max(0, Math.round(v.stores)), "week") + " of food and water are left. The voyage home from here takes about " + plural(Math.round(home / 7), "week") + ", and " + L(s, g.to).name + " is " + plural(Math.round(g.days), "day") + " further on.",
+        v.pending = card("purser", "The purser counts the casks", "Only " + plural(Math.max(0, Math.round(v.stores)), "week") + " of food and water " + (Math.max(0, Math.round(v.stores)) === 1 ? "is" : "are") + " left. The voyage home from here takes about " + plural(Math.round(home / 7), "week") + ", and " + ref(L(s, g.to)) + " is " + plural(Math.round(g.days), "day") + " further on.",
           [{ id: "turn", label: "Turn for home now", sub: "keep everything charted so far" }, { id: "press", label: "Press on", sub: "the crew may starve on the way home" }],
           { fact: pick(s, ["A ship's biscuit was baked twice so it would keep for months. Sailors knocked it on the table first, to shake out the weevils.", "Water was stored in wooden casks. After a few weeks it turned green and slimy, so crews also drank wine, which kept better."]) });
         return { hold: true, from: { lon: v.pos.lon, lat: v.pos.lat }, to: { lon: v.pos.lon, lat: v.pos.lat }, efrom: { lon: v.pos.lon + v.err, lat: v.pos.lat }, eto: { lon: v.pos.lon + v.err, lat: v.pos.lat }, days: 0 };
@@ -860,7 +872,7 @@
     var choices = [{ id: "press", label: "Press on", sub: "the crew will sicken every week from now" }];
     if (!s.th.fleet && v.found.length) choices.push({ id: "turn", label: "Turn for home now", sub: "keep what you have charted" });
     return card("scurvy", "Weeks without fresh food", "It has been " + Math.round(v.fresh) + " days since the crew ate anything fresh. Gums are starting to bleed: the first signs of scurvy. " +
-      (left > 1 ? "There are " + left + " legs still to sail to " + target.name + "." : target.name + " is the next landfall."), choices, { fact: pick(s, SCURVY_FACTS) });
+      (left > 1 ? "There are " + left + " legs still to sail to " + ref(target) + "." : capFirst(ref(target)) + " is the next landfall."), choices, { fact: pick(s, SCURVY_FACTS) });
   }
   function hazardCard(s, v, l) {
     var e = lonErr(s, l.id), la = s.lm[l.id].lat, days = Math.max(1, Math.round(Math.abs(e) * 60 / 60));
@@ -868,12 +880,12 @@
     var hit = s.rng() < 0.6;
     var dmg = hit ? 18 + Math.round(s.rng() * 14) : 0;
     v.hull -= dmg;
-    return card("hazard", "Breakers ahead! A false cape", "The master chart shows " + l.name + " " + fmtDeg(e) + ew(e) + " and " + fmtDeg(la) + ns(la) + " of where it really is. The lookout sees surf on rocks " + early + ". " +
+    return card("hazard", "Breakers ahead! A false cape", "The master chart shows " + ref(l) + " " + offsetText(e, la) + ". The lookout sees surf on rocks " + early + ". " +
       (hit ? "The ship strikes before she can turn: hull −" + dmg + "." : "The helmsman swings her away just in time."),
       null, { fact: "A mistake on a chart did not stay on paper. Every fleet that trusted it sailed into the same danger, until someone measured the coast again." });
   }
   function shoreCard(s, v, l) {
-    var place = l && l.id !== s.th.home.id ? "near " + l.name : "on an unknown shore";
+    var place = l && l.id !== s.th.home.id ? "near " + ref(l) : "on an unknown shore";
     return card("shore", "A river mouth " + place, "The lookout spots a river mouth and a beach. Send the boats ashore for fresh water and food" + (v.timber ? ", and careen the hull (haul the ship over on the sand to scrape off worms and patch her)" : "") + "?",
       [{ id: "land", label: "Go ashore", sub: "fresh food, water" + (v.timber ? ", repair the hull" : "") + "; some risk" },
        { id: "sail", label: "Keep sailing", sub: "no risk, no time lost" }],
@@ -1021,7 +1033,7 @@
     switch (id) {
       case "wide": v.err += 0.4; return "Out at sea the shoals are easy to pass. Beyond the cape the water is calm and blue. The legend was wrong!";
       case "hug": v.hull -= 18; addDays(s, v, 6, false); return "The ships pick their way through shoals and breaking surf. They scrape past at last (hull −18, +6 days).";
-      case "push": v.health -= 8; s.favor = Math.min(100, s.favor + 3); return "You win three more days along the coast, then the crew will go no further. You raise a padrão and turn for home.";
+      case "push": v.health -= 8; s.favor = Math.min(100, s.favor + 3); return "You win three more days along the coast, and then the crew will go no further. You raise a padrão and turn for home.";
       case "home": turnBackAfter(s, v); return "On the way home the great cape rises out of the sea. The pilot sketches it carefully.";
       case "on": return "Before dawn on the third day a lookout cries out: a white cliff in the moonlight!";
       case "reward": s.treasury -= 10; v.health = Math.min(100, v.health + 4); return "Every sailor scans the horizon. The cry of 'Tierra!' comes at 2 in the morning.";
@@ -1086,7 +1098,7 @@
           v.found.push(l.id);
           v.fix = l.id; v.err = 0;
           res.charted = l.id;
-        } else res.notes.push("Far offshore, the fleet passes " + l.name + " without sighting it.");
+        } else res.notes.push("Far offshore, the fleet passes " + ref(l) + " without sighting it.");
       } else {
         // a charted landmark: a fix, and maybe a better survey
         var seen = !g.ocean || isTarget || l.isle;
@@ -1106,14 +1118,14 @@
         if (seen) { v.fix = l.id; v.err = 0; }
       }
       // friendly harbor: top up
-      if (l.post && charted(s, l.id) && !th.fleet && !(res.charted === l.id)) { v.stores = Math.max(v.stores, hold(v)); v.fresh = 0; res.notes.push("At " + l.name + " the fleet takes on fresh food and water."); }
+      if (l.post && charted(s, l.id) && !th.fleet && !(res.charted === l.id)) { v.stores = Math.max(v.stores, hold(v)); v.fresh = 0; res.notes.push("At " + ref(l) + " the fleet takes on fresh food and water."); }
       // Elmina's gold, Arguin's trade
-      if (res.charted && l.trade && v.goods) { var t = Math.round(RULES.goodsCost * l.trade); v.trade += t; v.goods = false; res.notes.push("Trading at " + l.name + ": +" + t + " " + th.coin + "."); }
+      if (res.charted && l.trade && v.goods) { var t = Math.round(RULES.goodsCost * l.trade); v.trade += t; v.goods = false; res.notes.push("Trading at " + ref(l) + ": +" + t + " " + th.coin + "."); }
       if (res.charted && l.id === "elmina") { v.trade += 60; res.notes.push("Gold dust from Mina! (+60 " + th.coin + ")"); }
       if (th.fleet) {
         s.fleet.at = l.id;
         if (!l.nofood && (seenNow || isTarget)) { v.fresh = 0; v.health = Math.min(100, v.health + (l.market ? 14 : 8)); }
-        if (l.forage && (seenNow || isTarget)) { v.stores = Math.min(hold(v), v.stores + l.forage); res.notes.push("Fishing and hunting ashore: +" + l.forage + " weeks of food."); }
+        if (l.forage && (seenNow || isTarget)) { v.stores = Math.min(hold(v), v.stores + l.forage); res.notes.push("Fishing and hunting ashore: +" + plural(l.forage, "week") + " of food."); }
         if (l.stay) s.days += l.stay;
         s.careened = false;
       }
@@ -1312,7 +1324,7 @@
     whyNotInst: whyNotInst, buyInst: buyInst, instAvailable: instAvailable, whyNotHull: whyNotHull, buyHull: buyHull,
     fleetMarket: fleetMarket, whyNotBuyStores: whyNotBuyStores, buyStores: buyStores, whyNotCareen: whyNotCareen, careen: careen, defaultPlan: defaultPlan,
     launch: launch, sail: sail, choose: choose, arrive: arrive, reckon: reckon, latSd: latSd,
-    plural: plural, fmtDeg: fmtDeg, ew: ew, ns: ns, nm: nm, startId: startId, addLedger: addLedger, homeRoute: homeRoute
+    plural: plural, aPct: aPct, ref: ref, capFirst: capFirst, offsetText: offsetText, fmtDeg: fmtDeg, ew: ew, ns: ns, nm: nm, startId: startId, addLedger: addLedger, homeRoute: homeRoute
   };
 
   if (typeof module !== "undefined" && module.exports) module.exports = Rules;
@@ -1617,16 +1629,16 @@
       var est = R.estimate(s), need = R.storesNeeded(s), cap = R.capacity(s, p);
       if (th.fleet) {
         var f = s.fleet, capF = R.capacity(s, p);
-        if (!R.whyNotBuyStores(s) && f.stores < Math.min(capF, need + 1)) return { view: "yard", text: "Trade for food before you sail: " + Math.floor(f.stores) + " weeks aboard, about " + need + " needed" };
+        if (!R.whyNotBuyStores(s) && f.stores < Math.min(capF, need + 1)) return { view: "yard", text: "Trade for food before you sail: " + R.plural(Math.floor(f.stores), "week") + " aboard, about " + need + " needed" };
         if (f.hull < 70 && !R.whyNotCareen(s)) return { view: "yard", text: "The hulls are leaking (" + Math.round(f.hull) + "%): careen the ships first" };
-        if (f.stores < need) return { view: null, warn: true, text: "Warning: " + Math.floor(f.stores) + " weeks of food for about " + need + " weeks at sea. Pick a closer target?" };
+        if (f.stores < need) return { view: null, warn: true, text: "Warning: " + R.plural(Math.floor(f.stores), "week") + " of food for about " + need + " weeks at sea. Pick a closer target?" };
         return { view: null, text: "Ready: Weigh Anchor & Log Course" };
       }
       if (p.caravel + p.nao < 1) return { view: "yard", text: "Choose the ships for this voyage in the Shipyard" };
       var cheapInst = R.INSTRUMENTS.filter(function (i) { return !R.whyNotInst(s, i); })[0];
       if (cheapInst && this.yardSeen !== s.cycle) return { view: "yard", text: "The court offers you a new instrument (" + cheapInst.name + "): visit the Shipyard" };
       if (need > cap) return { view: "yard", text: "These ships can't hold enough food (" + cap + " of " + need + " weeks). Take a nao, or pick a closer target" };
-      if (p.stores < need) return { view: "yard", text: "Stores are short: " + p.stores + " weeks loaded, about " + need + " needed. Load more in the Shipyard" };
+      if (p.stores < need) return { view: "yard", text: "Stores are short: " + R.plural(p.stores, "week") + " loaded, about " + need + " needed. Load more in the Shipyard" };
       if (R.planCost(s) > s.treasury) return { view: "yard", text: "This fleet costs " + R.planCost(s) + " " + th.coin + ": too much. Cut ships or stores" };
       return { view: null, text: "Ready: Weigh Anchor & Log Course" };
     }
@@ -1641,7 +1653,7 @@
       this.T(W - 60, 6, R.dateLabel(s) + " · voyage " + cyc + " of " + R.maxCycles(s), F.tiny, CSS.light, { bold: true, origin: [1, 0] });
       this.btn(W - 50, 4, 40, P ? 30 : 22, soundOn ? "♪" : "–", function () { soundOn = !soundOn; }, { size: F.tiny, fill: C.indigoDark, stroke: C.brass, strokeW: 1 });
       var rel = R.reliability(s);
-      var ships = th.fleet ? R.plural(s.fleet.ships.length, "ship") : (s.hulls.caravel + " caravel" + (s.hulls.caravel === 1 ? "" : "s") + (s.hulls.nao ? " · " + s.hulls.nao + " nao" : ""));
+      var ships = th.fleet ? R.plural(s.fleet.ships.length, "ship") : (s.hulls.caravel + " caravel" + (s.hulls.caravel === 1 ? "" : "s") + (s.hulls.nao ? " · " + R.plural(s.hulls.nao, "nao") : ""));
       var chips = [
         { k: "Chart reliability", v: rel + "%", frac: rel / 100, mark: th.goal / 100, color: C.green, sub: "goal " + th.goal + "%" },
         { k: th.rival + " progress", v: Math.round(s.rival) + "%", frac: s.rival / 100, color: C.crimson, bad: s.rival >= 75 },
@@ -1671,7 +1683,7 @@
     drawVoyageBar() {
       var L = this.layout(), W = this.W, s = this.s, v = s.voyage;
       var text = s.over ? (s.over.won ? "The campaign is over: your chart is laid before the court." : "The campaign is over.")
-        : "At sea: " + (v.phase === "out" ? "bound for " + R.L(s, v.target).name : "homeward bound") + " · day " + Math.round(v.day);
+        : "At sea: " + (v.phase === "out" ? "bound for " + R.ref(R.L(s, v.target)) : "homeward bound") + " · day " + Math.round(v.day);
       this.box(12, L.step.y, W - 24, L.step.h, C.sepia, 1);
       this.T(W / 2, L.step.y + L.step.h / 2, text, this.F.small, CSS.light, { bold: true, origin: [0.5, 0.5] });
     }
@@ -2035,7 +2047,7 @@
       var est = R.estimate(s);
       var canOcean = est && est.segs.some(function (g) { return R.L(s, g.to).ocean && !R.L(s, g.to).oceanOnly; });
       var dw = (w - 8) / 2, dh = P ? 66 : 54;
-      this.btn(x, y, dw, dh, "Coastal hugging", function () { p.doctrine = "coast"; self.autoStores(); }, { on: p.doctrine === "coast", sub: "slow; re-surveys", size: F.small, subSize: F.tiny - 1 });
+      this.btn(x, y, dw, dh, "Coastal hugging", function () { p.doctrine = "coast"; self.autoStores(); }, { on: p.doctrine === "coast", sub: "slow; resurveys", size: F.small, subSize: F.tiny - 1 });
       this.btn(x + dw + 8, y, dw, dh, "Open sea", function () { p.doctrine = "ocean"; self.autoStores(); },
         { on: p.doctrine === "ocean", sub: "fast; drifts more", size: F.small, subSize: F.tiny - 1, enabled: !!canOcean,
           why: "On this route every leg must follow the coast (or is already open sea)." });
@@ -2211,7 +2223,7 @@
       this.T(x, y, v.ships.map(function (sh) { return "⛵ " + sh.name; }).join("\n") || "No ships left", F.small, CSS.sepia, { bold: true, lineSpacing: 3 });
       y += v.ships.length * (F.small + 4) + 12;
       var holdW = Math.max(1, v.ships.length ? v.ships.reduce(function (a, x2) { return a + RULES.cap[x2.type]; }, 0) / v.ships.length : 1);
-      [["Food & water", Math.max(0, Math.floor(v.stores)) + " weeks", v.stores / holdW, C.brass, v.stores < 3],
+      [["Food & water", R.plural(Math.max(0, Math.floor(v.stores)), "week"), v.stores / holdW, C.brass, v.stores < 3],
        ["Crew health", Math.round(v.health) + "%", v.health / 100, C.green, v.health < 50],
        ["Hull", Math.round(v.hull) + "%", v.hull / 100, C.indigo, v.hull < 45],
        ["Days since fresh food", String(Math.round(v.fresh)), v.fresh / 90, C.crimson, v.fresh > RULES.scurvyDays]
@@ -2443,14 +2455,14 @@
       var lo = R.lonErr(s, id);
       this.cardHeading(card, "Landfall: " + l.name, "REACHED IN HISTORY BY " + l.who.toUpperCase() + ", " + l.year);
       this.factBox(card, l.fact);
-      this.para(card, "The truth, which nobody aboard can know: your chart puts it " + R.fmtDeg(lo) + R.ew(lo) + " and " + R.fmtDeg(e.lat) + R.ns(e.lat) + " of where it really is.", F.small, CSS.sepia);
+      this.para(card, "The truth, which nobody aboard can know: your chart puts it " + R.offsetText(lo, e.lat) + ".", F.small, CSS.sepia);
       this.para(card, "On the chart: " + GRADE[gr].word.toUpperCase() + " (" + GRADE[gr].what + ").", F.body, GRADE[gr].color, { bold: true });
       this.cardButtons(card, [{ label: "Sail on  ▶", on: function () { self.modal = null; self.refresh(); self.time.delayedCall(300, function () { self.stepVoyage(); }); }, fill: C.crimson }]);
     }
     drawCourt(card) {
       var s = this.s, th = s.th, rep = this.modal.rep, F = this.F, self = this, P = this.portrait;
-      var where = th.fleet ? (s.fleet.at === "home" ? "home in Spain" : "at " + R.L(s, s.fleet.at).name) : "in Lisbon";
-      this.cardHeading(card, th.fleet ? "The captains' council, " + where : "The " + th.courtWord + ", " + R.dateLabel(s), "THE VOYAGE IS OVER · " + (th.fleet ? "" : "THE RUTTER IS COPIED ONTO THE MASTER CHART"));
+      var where = th.fleet ? (s.fleet.at === "home" ? "home in Spain" : "at " + R.ref(R.L(s, s.fleet.at))) : "in Lisbon";
+      this.cardHeading(card, th.fleet ? "The captains' council, " + where : "The " + th.courtWord + ", " + R.dateLabel(s), "THE VOYAGE IS OVER" + (th.fleet ? "" : " · THE RUTTER IS COPIED ONTO THE MASTER CHART"));
       if (this.modal.page === 0) {
         rep.lines.forEach(function (ln) { if (/never came home|made it home early/.test(ln)) self.para(card, ln, F.body, CSS.crimson, { bold: true }); });
         if (rep.found.length) {
@@ -2479,12 +2491,12 @@
     }
     summary() {
       var s = this.s, o = s.over || {};
-      return s.th.title + ": " + (o.won ? "won" : "ended") + " with a " + R.reliability(s) + "% reliable chart after " + R.plural(s.stats.voyages, "voyage") + ".";
+      return s.th.title + ": " + (o.won ? "won" : "ended") + " with " + R.aPct(R.reliability(s)) + " reliable chart after " + R.plural(s.stats.voyages, "voyage") + ".";
     }
     drawEnd(card) {
       var s = this.s, th = s.th, o = s.over, F = this.F, self = this, st = s.stats;
       var heads = {
-        chart: ["The Padrão Real is judged", "Laid before the " + th.courtWord + " and foreign envoys, your master chart turns rumor and Ptolemaic guesswork into a sea road. Though ships were battered and leagues misjudged along the way, your corrected latitudes and coastal soundings secure your crown's claim on the Ocean Sea."],
+        chart: [th.id === "portugal" ? "The Padrão Real is judged" : "The Carta Real is judged", "Laid before the " + th.courtWord + " and foreign envoys, your master chart turns rumor and Ptolemaic guesswork into a sea road. Though ships were battered and leagues misjudged along the way, your corrected latitudes and coastal soundings secure your crown's claim on the Ocean Sea."],
         home: ["Around the world", "The battered Victoria limps up the river to Seville. Your rutter proves the strait, the true size of the Pacific, and the road to the Spice Islands. The world is round, and far bigger than anyone thought."],
         homePoor: ["Home, but doubted", "You sailed all the way around the world! But the Casa de Contratación does not trust your rutter: too many of its landmarks are misplaced. The next fleets will have to chart the route again."],
         rival: ["The rival gets there first", th.rival + "'s pilots have charted the route before you. Your chart is still full of blank vellum and guesses."],

@@ -97,19 +97,22 @@
 
   // The great powers. tribute: what they ask when an army comes.
   var COURTS = {
-    antigonids: { name: "Antigonus the One-Eyed", short: "Antigonids", army: 45, tribute: 60, gift: 20,
+    antigonids: { name: "Antigonus the One-Eyed", short: "Antigonids", ref: "the Antigonids", pl: true, army: 45, tribute: 60, gift: 20,
       who: "A general of Alexander the Great who wants all of Alexander's empire." },
-    ptolemies: { name: "The Ptolemies of Egypt", short: "Ptolemies", army: 50, tribute: 80, gift: 20, egypt: true,
+    ptolemies: { name: "The Ptolemies of Egypt", short: "Ptolemies", ref: "the Ptolemies", pl: true, army: 50, tribute: 80, gift: 20, egypt: true,
       who: "Greek kings of Egypt. Their Red Sea ports compete with your road." },
-    seleucids: { name: "The Seleucid kings", short: "Seleucids", army: 55, tribute: 100, gift: 25,
+    seleucids: { name: "The Seleucid kings", short: "Seleucids", ref: "the Seleucids", pl: true, army: 55, tribute: 100, gift: 25,
       who: "Greek kings who rule Syria from Antioch." },
-    hasmoneans: { name: "The Hasmonean kings", short: "Hasmoneans", army: 45, tribute: 90, gift: 25, marry: true,
+    hasmoneans: { name: "The Hasmonean kings", short: "Hasmoneans", ref: "the Hasmoneans", pl: true, army: 45, tribute: 90, gift: 25, marry: true,
       who: "Jewish kings of Judea, your neighbors to the north-west." },
-    herodians: { name: "King Herod's family", short: "Herodians", army: 55, tribute: 120, gift: 30, marry: true,
+    herodians: { name: "King Herod's family", short: "Herodians", ref: "the Herodians", pl: true, army: 55, tribute: 120, gift: 30, marry: true,
       who: "Kings of Judea under Rome. Herod's own mother was a Nabataean." },
-    rome: { name: "Rome", short: "Rome", army: 80, tribute: 300, gift: 40,
+    rome: { name: "Rome", short: "Rome", ref: "Rome", pl: false, army: 80, tribute: 300, gift: 40,
       who: "The Republic, then the Empire, that is swallowing the whole Mediterranean." }
   };
+  // ref: how a sentence names the court ("the Ptolemies", "Rome"). pl: takes a plural verb.
+  function courtRef(k, cap) { var r = COURTS[k].ref; return cap ? r.charAt(0).toUpperCase() + r.slice(1) : r; }
+  function courtVerb(k, plural, singular) { return COURTS[k].pl ? plural : singular; }
   function courtsAt(year) {
     if (year >= 106) return [];
     if (year < -301) return ["antigonids"];
@@ -282,7 +285,7 @@
       courtsAt(s.year).forEach(function (k) { s.rel[k] = clamp(s.rel[k] + 6); });
       return { ok: true, msg: "Your stonecutters " + name.replace(/^Carve /, "carve ") + " into the rose-red cliff (-" + c + " talents). Merchants and kings hear of it." };
     }
-    return { ok: true, msg: name + " is built (-" + c + " talents)." };
+    return { ok: true, msg: "Built: " + name + " (-" + c + " talents)." };
   }
 
   function setRiders(s, i, n) {
@@ -329,7 +332,7 @@
     var c = COURTS[k];
     if (a === "gift") {
       s.treasury -= giftCost(k); s.rel[k] = clamp(s.rel[k] + 15);
-      return "Camels loaded with frankincense and silver reach " + c.short + " (-" + giftCost(k) + " talents, relations +15).";
+      return "Camels loaded with frankincense and silver reach " + courtRef(k) + " (-" + giftCost(k) + " talents, relations +15).";
     }
     if (a === "marry") {
       s.married[k] = true; s.rel[k] = clamp(s.rel[k] + 25);
@@ -337,7 +340,7 @@
     }
     s.treasury -= 15; s.rel[k] = clamp(s.rel[k] + 12);
     if (k === "rome") s.lentRome = true;
-    return "Your camel riders ride with the " + c.short + " (-15 talents, relations +12).";
+    return "Your camel riders ride with " + courtRef(k) + " (-15 talents, relations +12).";
   }
 
   // ---------- armies and history events ----------
@@ -350,7 +353,7 @@
 
   function armyPending(s, k, why) {
     var c = COURTS[k];
-    return { kind: "army", court: k, title: c.short + " march on Petra", text: why,
+    return { kind: "army", court: k, title: courtRef(k, true) + courtVerb(k, " march", " marches") + " on Petra", text: why,
       options: [
         { id: "hide", label: "Quiet defiance: vanish into the desert", note: "Take the people, herds and silver to hidden cisterns and wait for the army to go thirsty." },
         { id: "pay", label: "Pay " + tributeOf(k) + " talents of tribute", note: "Buy peace and friendship." }
@@ -392,7 +395,7 @@
       var k = courts[i];
       var p = s.rel[k] < 40 ? (40 - s.rel[k]) / 100 : 0;
       if (s.openness === "open" && s.treasury > 300) p += 0.06;
-      if (p > 0 && rng() < p) return armyPending(s, k, "The " + COURTS[k].short + " think you have grown rich and rude. Relations are " + s.rel[k] + ". An army is coming down the King's Highway toward Petra.");
+      if (p > 0 && rng() < p) return armyPending(s, k, courtRef(k, true) + courtVerb(k, " think", " thinks") + " you have grown rich and rude. Relations are " + s.rel[k] + ". An army is coming down the King's Highway toward Petra.");
     }
     return null;
   }
@@ -522,7 +525,7 @@
         var t = tributeOf(k);
         if (s.treasury < t) return "You need " + t + " talents. You have " + s.treasury + ".";
         s.treasury -= t; s.rel[k] = clamp(s.rel[k] + 10); s.stats.paid += t;
-        out = "You paid " + t + " talents. The " + c.short + " march home, friendlier than before (relations +10).";
+        out = "You paid " + t + " talents. " + courtRef(k, true) + courtVerb(k, " march", " marches") + " home, friendlier than before (relations +10).";
       } else {
         var ch = hideChance(s, k);
         if (rng() < ch) {
@@ -594,7 +597,7 @@
     RULES: RULES, YEARS: YEARS, LONG_YEARS: LONG_YEARS, OPENNESS: OPENNESS, TARIFFS: TARIFFS, PROJECTS: PROJECTS,
     PROJECT: PROJECT, MONUMENTS: MONUMENTS, LEGS: LEGS, COURTS: COURTS, ACTIONS: ACTIONS, FACTS: FACTS,
     makeRng: makeRng, newGame: newGame, advance: advance, decide: decide, checkEnd: checkEnd, goLong: goLong,
-    courtsAt: courtsAt, tradeAt: tradeAt, seaPressure: seaPressure, capacity: capacity, catchNormal: catchNormal,
+    courtsAt: courtsAt, courtRef: courtRef, courtVerb: courtVerb, tradeAt: tradeAt, seaPressure: seaPressure, capacity: capacity, catchNormal: catchNormal,
     spring: spring, evapRate: evapRate, leakRate: leakRate, resilience: resilience, carrying: carrying,
     legSafety: legSafety, safety: safety, upkeep: upkeep, caravanVolume: caravanVolume, tollIncome: tollIncome,
     craftIncome: craftIncome, waterUse: waterUse, shareChange: shareChange, forecast: forecast,
@@ -861,7 +864,7 @@
       }
       for (var i = 0; i < 3; i++) if (R.legSafety(s, i) < 0.8) return { view: "road", leg: i, text: "The " + R.LEGS[i].name.toLowerCase() + " needs more guards: add a rider" };
       var low = R.courtsAt(s.year).filter(function (k) { return s.rel[k] < 40; })[0];
-      if (low && !s.courtDone) return { view: "road", text: "The " + R.COURTS[low].short + " are unfriendly: visit their court" };
+      if (low && !s.courtDone) return { view: "road", text: R.courtRef(low, true) + R.courtVerb(low, " are unfriendly: visit their court", " is unfriendly: visit its court") };
       return { view: null, text: "Ready: Seal the Royal Ledger" };
     }
 
@@ -1104,7 +1107,7 @@
       this.heading(rx, y, s.courtDone ? "FOREIGN COURTS (ambassadors sent this turn)" : "FOREIGN COURTS (one visit a turn)");
       y += P ? 22 : 20;
       if (!courts.length) {
-        this.T(rx, y, "Since AD 106 Petra belongs to Rome's province of Arabia. The governor in Bostra makes war and peace now. Rome also takes half your tolls.", F.small - 3, CSS.muted, { wrap: rw });
+        this.T(rx, y, "Since AD 106, Petra has belonged to Rome's province of Arabia. The governor in Bostra makes war and peace now. Rome also takes half your tolls.", F.small - 3, CSS.muted, { wrap: rw });
         return;
       }
       var bottom = this.H - (P ? 112 : 66) - 6;
@@ -1385,7 +1388,7 @@
       var p = s.pending;
       if (m.step === "decision" && p) {
         if (p.kind === "quake") { this.drawQuake(card); return; }
-        y = this.cardHeading(card, p.title, p.kind === "army" ? "Relations with the " + R.COURTS[p.court].short + ": " + s.rel[p.court] : "A choice for the " + s.name);
+        y = this.cardHeading(card, p.title, p.kind === "army" ? "Relations with " + R.courtRef(p.court) + ": " + s.rel[p.court] : "A choice for the " + s.name);
         var t = this.T(card.x, y, p.text, F.small, CSS.ink, { wrap: card.w, lineSpacing: 4 });
         y += t.height + 14;
         var obh = P ? 92 : 70;

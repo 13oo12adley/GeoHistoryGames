@@ -134,7 +134,7 @@
     if (state.era) parts.push(eraById[state.era].name);
     if (state.region) parts.push(regionById[state.region].name);
     summary.innerHTML = "Showing <strong>" + shown.length + "</strong> of " + games.length + " journeys" +
-      (parts.length ? " in <strong></strong>" : ", oldest first");
+      (parts.length ? ": <strong></strong>" : ", oldest first");
     if (parts.length) summary.querySelector("strong:last-child").textContent = parts.join(" · ");
     clear.hidden = parts.length === 0;
     var hubLink = document.getElementById("hub-link");

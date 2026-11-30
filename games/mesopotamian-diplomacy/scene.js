@@ -165,10 +165,19 @@
   }
   var PHASE_NAMES = { 1: "Securing the throne & the tribes", 2: "Coalition wars & shifting alliances", 3: "The shadow of Babylon",
     4: "Hammurabi's ultimatum", 5: "The Golden Age of the Euphrates" };
+  // "10 jars of oil", "1 jar of oil", "20 gur of barley" (gur never takes an s).
+  function amountOf(n, g) {
+    var unit = g.id === "grain" || n !== 1 ? g.unit : g.unit.replace(/s$/, "");
+    return n + " " + unit + " of " + (g.id === "grain" ? "barley" : g.id === "oil" ? "oil" : g.name.toLowerCase());
+  }
+  // "a", "a and b", "a, b and c"
+  function andList(arr) { return arr.length < 2 ? arr.join("") : arr.slice(0, -1).join(", ") + " and " + arr[arr.length - 1]; }
+  // A letter's sender in the middle of a sentence: "The headmen..." -> "the headmen...", "Your scribe" -> "your scribe".
+  function midSentence(f) { return f.replace(/^(The|Your) /, function (w) { return w.toLowerCase(); }); }
   function goodsList(m) {
     var out = [];
-    GOODS.forEach(function (g) { if (m && m[g.id]) out.push(m[g.id] + " " + (g.id === "grain" ? "gur of barley" : g.id === "oil" ? "jars of oil" : g.unit + " of " + g.name.toLowerCase())); });
-    return out.join(", ");
+    GOODS.forEach(function (g) { if (m && m[g.id]) out.push(amountOf(m[g.id], g)); });
+    return andList(out);
   }
   function goodsValue(m) { var v = 0; GOODS.forEach(function (g) { v += (m[g.id] || 0) * g.value; }); return v; }
   function troopsAway(s) {
@@ -247,10 +256,10 @@
     var missing = [];
     GOODS.forEach(function (g) {
       var want = (c.asked[g.id] || 0) - c.load[g.id];
-      if (want > 0) { var n = Math.min(want, s[g.id]); s[g.id] -= n; c.load[g.id] += n; if (n < want) missing.push((want - n) + " " + g.unit + " of " + g.name.toLowerCase()); }
+      if (want > 0) { var n = Math.min(want, s[g.id]); s[g.id] -= n; c.load[g.id] += n; if (n < want) missing.push(amountOf(want - n, g)); }
       else if (want < 0 && false) { /* extra stays */ }
     });
-    return missing.length ? "Your storehouses are short of " + missing.join(" and ") + ". Sending less than asked will insult them." : "Loaded exactly what " + KING[k].ruler + " asked for.";
+    return missing.length ? "Your storehouses are short of " + missing.join(" and ") + ". Sending less than asked will insult them." : "Loaded exactly what " + kingRuler(s, k) + " asked for.";
   }
   function setEscort(s, k, n) {
     var c = caravan(s, k);
@@ -286,7 +295,7 @@
     s.archive++;
     var sh = shortBy(c);
     return "The caravan to " + KING[k].name + " left Mari" + (c.escort ? " with " + plural(c.escort, "escort squad") : ", unescorted") + "." +
-      (sh ? " Careful: it carries less than " + KING[k].ruler + " asked for." : "");
+      (sh ? " Careful: it carries less than " + kingRuler(s, k) + " asked for." : "");
   }
 
   // ---------- palace actions ----------
@@ -749,7 +758,7 @@
           run: function (s) { ask(s, "babylon", { oil: 20 }, "Congratulations on Larsa"); return "Load the gift for Babylon on the Euphrates Map."; } },
         { label: "Do nothing", cost: "nothing", run: function () { return "You wait and watch."; } }
       ] },
-    eshnunna_falls: { from: "Envoy of Eshnunna (in secret)", key: "eshnunna",
+    eshnunna_falls: { from: "The envoy of Eshnunna (in secret)", key: "eshnunna",
       greet: "Thus says the envoy of Eshnunna, who came at night.",
       body: "Hammurabi has crushed Eshnunna's army. Next he will come for Mari. Join our last soldiers against him! Send 20 silver for weapons, in secret, and when Babylon marches, we will march too.",
       note: "A secret caravan again. If it arrives, Eshnunna's soldiers help you at the end (+15 strength). If Babylonian spies catch it, Hammurabi will be furious.",
@@ -794,7 +803,7 @@
       ] },
     lion: { from: "Yaqqim-Addu, Governor of Saggaratum", key: "palace",
       greet: "Say to my lord: thus says Yaqqim-Addu, your servant.",
-      body: "A lion got into a barn in one of our villages and we trapped it there. Should I kill it, or send it to my lord?",
+      body: "A lion got into a barn in one of our villages, and we trapped it there. Should I kill it, or send it to my lord?",
       note: "This letter really exists! The governor put the lion in a wooden cage and sent it to the king by boat.",
       options: [
         { label: "Send the lion to Mari in a cage", cost: "-5 barley to feed it · legitimacy +3",
@@ -904,7 +913,8 @@
       var o = d.options[i];
       if (o.ok && !o.ok(s)) return;
       L.answered = i; L.result = o.run(s, L);
-      rep.warn.push("You never answered " + d.from + ". (" + (typeof o.cost === "function" ? o.cost(s) : o.cost) + ")");
+      var cost = typeof o.cost === "function" ? o.cost(s) : o.cost;
+      rep.warn.push("You never answered " + midSentence(d.from) + "." + (cost && cost !== "nothing" ? " (" + cost + ")" : ""));
     });
     s.inbox.forEach(function (L) { var d = letterDef(s, L); if (d.after) d.after(s); });
     // 2. caravans
@@ -926,8 +936,8 @@
       if (s.rng() < r) {
         s.stats.captured++;
         s.rel[k.id] = clamp(s.rel[k.id] + RULES.lost);
-        var who2 = k.id === "yamhad" || k.id === "assyria" ? "Benjaminite raiders" : k.id === "eshnunna" ? "steppe patrols" : "river bandits";
-        var t = "Captured! " + who2 + " seized the caravan to " + k.name + " and its " + goodsList(c.load) + ". (" + k.name + " " + RULES.lost + ")";
+        var who2 = k.id === "yamhad" || k.id === "assyria" ? "Benjaminite raiders" : k.id === "eshnunna" ? "Steppe patrols" : "River bandits";
+        var t = "Captured! " + who2 + " seized the caravan to " + k.name + " with its " + goodsList(c.load) + ". (" + k.name + " " + RULES.lost + ")";
         if (c.secret) {
           s.rel.babylon = clamp(s.rel.babylon + RULES.secretCaught); s.power += RULES.secretPower;
           t += " Worse, the secret tablet was sold to Babylonian spies. Hammurabi knows! (Babylon " + RULES.secretCaught + ", Babylon's army grows)";
@@ -1062,7 +1072,7 @@
     hireGuards: hireGuards, whyNotGuards: whyNotGuards, buyTin: buyTin, whyNotTin: whyNotTin, tribeAct: tribeAct, whyNotTribe: whyNotTribe,
     letterDef: letterDef, answer: answer, whyNotOption: whyNotOption, unanswered: unanswered, unread: unread, kingRuler: kingRuler,
     strength: strength, babylonArmy: babylonArmy, treatyOk: treatyOk, knowsBabylon: knowsBabylon,
-    harvest: harvest, grainUse: grainUse, tolls: tolls, tinIncome: tinIncome, goodsList: goodsList, goodsValue: goodsValue, plural: plural, clamp: clamp
+    harvest: harvest, grainUse: grainUse, tolls: tolls, tinIncome: tinIncome, goodsList: goodsList, goodsValue: goodsValue, midSentence: midSentence, plural: plural, clamp: clamp
   };
 
   if (typeof module !== "undefined" && module.exports) module.exports = Rules;
@@ -1329,7 +1339,7 @@
       if (s.noOracle >= 2 && !s.oracleDone) return { text: "The temples feel ignored: visit the Oracle desk", act: "palace" };
       return { text: "Ready: seal the tablets & end the year", act: "ready" };
     }
-    shortFrom(f) { return f.split(",")[0].replace(/^The /, "the "); }
+    shortFrom(f) { return R.midSentence(f.split(",")[0]); }
     doStep(step) {
       if (step.act === "read" && step.L) this.openTablet(step.L);
       else if (step.act === "map") { this.sel = step.k; this.setTab("map"); }
@@ -1717,7 +1727,7 @@
         return;
       }
       var short = R.shortBy(c);
-      if (short) this.T(x, bottom - bh - 4, "Short by " + R.goodsList(short) + ": " + k.ruler.split(" ")[0] + " will be insulted!", F.small - 5, CSS.crimson, { bold: true, wrap: w, origin: [0, 1] });
+      if (short) this.T(x, bottom - bh - 4, "Short by " + R.goodsList(short) + ": " + R.kingRuler(s, k.id).split(" ")[0] + " will be insulted!", F.small - 5, CSS.crimson, { bold: true, wrap: w, origin: [0, 1] });
       var half = (w - 10) / 2;
       var needLoad = c.asked && short;
       var lb = this.btn(x, bottom - bh, half, bh, "Load what they asked", function () { self.flash = R.loadAsked(s, k.id); },
@@ -1813,7 +1823,7 @@
       var F = this.F, self = this, P = this.portrait, bh = P ? 64 : 50;
       if (this.modal.page === 1) {
         var y = this.cardHeading(card, "Tablets of Mari", "Zimri-Lim and the Age of Hammurabi · 1775 BC");
-        var t = this.T(card.x, y, "Mari is a rich city on the Euphrates River, halfway between Aleppo in the west and Babylon in the south. Every boat of tin, grain and timber that passes pays a toll.\n\nYou are Zimri-Lim. You have just won back your family's throne. Your queen, Shibtu, is the daughter of the great King of Yamhad. Around you are proud tribes, rival kings, and one very clever king in Babylon: Hammurabi.",
+        var t = this.T(card.x, y, "Mari is a rich city on the Euphrates River, halfway between Aleppo in the west and Babylon in the south. Every boat of tin, grain and timber that passes pays a toll.\n\nYou are Zimri-Lim. You have just won back your family's throne. Your queen, Shibtu, is the daughter of the great king of Yamhad. Around you are proud tribes, rival kings, and one very clever king in Babylon: Hammurabi.",
           F.body, CSS.ink, { wrap: card.w, lineSpacing: 6 });
         var artH = Math.min(P ? 220 : 150, card.bottom - bh - 30 - (y + t.height + 16));
         if (artH > 80) this.drawPalaceArt(card.x + (P ? 10 : 60), y + t.height + 16, card.w - (P ? 20 : 120), artH);

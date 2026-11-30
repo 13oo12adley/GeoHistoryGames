@@ -282,7 +282,8 @@
       var where = sellersOf(s, good);
       var why = PORT[ship.at].name + " buys " + goodName(good).toLowerCase() + " but doesn't sell it.";
       if (good === "bronze") return why + " Smelt your own at a workshop" + (where.length ? ", or buy it in " + where.join(" or ") : "") + ".";
-      return why + (where.length ? " Buy it in " + where.join(", ") + "." : " No open port sells it now.");
+      var list = where.length > 1 ? where.slice(0, -1).join(", ") + (where.length > 2 ? "," : "") + " or " + where[where.length - 1] : where[0];
+      return why + (where.length ? " Buy it in " + list + "." : " No open port sells it now.");
     }
     var p = price(s, ship.at, good);
     if (free(s, ship) < n) return "The hold is full. Sell something or unload at home first.";
@@ -311,7 +312,8 @@
       if (!ship.at || !PORT[ship.at].workshop) return "Smelting needs a workshop: Ugarit or Alashiya.";
       if (ship.cargo.tin < RULES.recipe.tin || ship.cargo.copper < RULES.recipe.copper)
         return "A batch needs 1 tin and 9 copper. You have " + ship.cargo.tin + " tin and " + ship.cargo.copper + " copper.";
-      return "No room for the new ingots. Free up " + (smeltYield(s) - RULES.recipe.tin - RULES.recipe.copper - free(s, ship)) + " space in the hold.";
+      var need = smeltYield(s) - RULES.recipe.tin - RULES.recipe.copper - free(s, ship);
+      return "No room for the new ingots. Free up " + need + (need === 1 ? " space" : " spaces") + " in the hold.";
     }
     ship.cargo.tin -= RULES.recipe.tin; ship.cargo.copper -= RULES.recipe.copper;
     ship.cargo.bronze += smeltYield(s); s.stats.bronzeMade += smeltYield(s);
@@ -467,7 +469,7 @@
       var esc = Math.round((scribe ? RULES.escapeScribe : RULES.escape) * 100);
       var heavy = sh.cargo.copper + sh.cargo.timber;
       var dumpText = cargoCount(sh) === 0 ? "Show them your empty hold. They let you go."
-        : heavy > 0 ? "Throw all copper and stone & timber overboard (" + heavy + " loads). Safe escape."
+        : heavy > 0 ? "Throw all copper and stone & timber overboard (" + heavy + (heavy === 1 ? " load" : " loads") + "). Safe escape."
         : "Throw half of every cargo overboard. Safe escape.";
       return [
         { key: "pay", label: "Pay tribute: " + tribute + " shekels", detail: "Safe passage.", ok: s.silver >= tribute },
@@ -669,10 +671,10 @@
       this.seen[t] = true;
       if (t === "home") {
         this.modal = { kind: "note", title: "Your Redoubt", text:
-          "High above the crashing surf sits your family's cliffside estate. Here your silver, stone and timber are safely tucked away from the trouble below, and the Specialists you rescue gather to plan your survival.\n\nFill all four parts of the Redoubt before the old world falls: silver in the vault, stone and timber for the walls, grain for the hungry years, and at least 4 Specialists.\n\nYou start with " + R.RULES.startSilver + " shekels of silver (the gold box at the top). Spend it on goods, sell them for more, and lock the profit in your vault.\n\nYour ship waits in Ugarit. Tap Sea Lanes at the top to trade and send it sailing." };
+          "High above the crashing surf sits your family's cliffside estate. Here your silver, stone and timber are safely tucked away from the trouble below, and the specialists you rescue gather to plan your survival.\n\nFill all four parts of the Redoubt before the old world falls: silver in the vault, stone and timber for the walls, grain for the hungry years, and at least 4 specialists.\n\nYou start with " + R.RULES.startSilver + " shekels of silver (the gold box at the top). Spend it on goods, sell them for more, and lock the profit in your vault.\n\nYour ship waits in Ugarit. Tap Sea Lanes at the top to trade and send it sailing." };
       } else {
         this.modal = { kind: "note", title: "The Sea Lanes", text:
-          "Salt spray hits your face as your galley pulls away from the docks of Ugarit. Every port whispers about the \"Sea Peoples\", raiders and refugees nobody can name. Where they came from is still one of history's great puzzles.\n\nEvery season:\n1. Buy and sell in port.\n2. Tap a port on the map to pick where your ship sails next.\n3. Press Advance season.\n\nEvery port pays different prices. Buy where a good is cheap and sell where it's dear. Your scribe writes every price your ships see in the Price Ledger tab." };
+          "Salt spray hits your face as your galley pulls away from the docks of Ugarit. Every port whispers about the \"Sea Peoples,\" raiders and refugees nobody can name. Where they came from is still one of history's great puzzles.\n\nEvery season:\n1. Buy and sell in port.\n2. Tap a port on the map to pick where your ship sails next.\n3. Press Advance season.\n\nEvery port pays different prices. Buy where a good is cheap and sell where it's dear. Your scribe writes every price your ships see in the Price Ledger tab." };
       }
     }
 

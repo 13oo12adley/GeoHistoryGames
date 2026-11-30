@@ -312,8 +312,12 @@
   function whyNotEscorts(s, c, d) {
     if (d > 0) {
       if (c.escorts >= RULES.maxEscorts) return "4 escorts is the most one convoy can use.";
-      if (freeEscorts(s) <= 0) return "All " + plural(available(s), "ready escort") + " are already guarding convoys" +
-        (s.repair.length ? " (" + s.repair.length + " in repair)" : "") + ". Take one from another convoy, or ask for more in the Admiralty Office.";
+      if (freeEscorts(s) <= 0) {
+        var av = available(s);
+        return (av === 0 ? "You have no ready escorts" : av === 1 ? "Your only ready escort is already guarding a convoy" : "All " + av + " ready escorts are already guarding convoys") +
+          (s.repair.length ? " (" + s.repair.length + " in repair)" : "") +
+          (av === 0 ? ". Ask for more in the Admiralty Office." : ". Take one from another convoy, or ask for more in the Admiralty Office.");
+      }
     } else if (c.escorts <= 0) return "This convoy has no escorts.";
     return null;
   }
@@ -368,7 +372,7 @@
   function whyNotDoc(s, d) {
     if (docDone(s, d)) return d.id === "petition" ? "The Grand Fleet cannot spare any more destroyers." : "Already done.";
     if (d.from && s.week < d.from) return d.id === "depth"
-      ? "Factories are still making enough depth charges. Ready from " + dateLabel(d.from) + " (week " + d.from + ")."
+      ? "Factories are not yet making enough depth charges. Ready from " + dateLabel(d.from) + " (week " + d.from + ")."
       : "Not invented yet. Ready from " + dateLabel(d.from) + " (week " + d.from + ").";
     if (d.id === "approval" && s.stats.goodConvoys < 2)
       return "The Sea Lords want proof first: bring in 2 convoys that lose almost no ships (so far: " + s.stats.goodConvoys + ").";
@@ -650,7 +654,7 @@
     jellicoe: { file: "jellicoe.jpg", caption: "Admiral Sir John Jellicoe, First Sea Lord, 1916. (James Russell and Sons)" },
     queenstown: { file: "melville.jpg", caption: "The US Navy's USS Melville with American destroyers at Queenstown, Ireland. (US Navy)" },
     destroyer: { file: "smoke.jpg", caption: "The destroyer HMS Henderson lays a smoke screen to hide a convoy, May 1918. (IWM Q 23359)" },
-    troops: { file: "troops.jpg", caption: "An American troopship in dazzle paint, 1917-1918. (US Air Force photo)" },
+    troops: { file: "troops.jpg", caption: "An American troopship in dazzle paint, 1917–1918. (US Air Force photo)" },
     dazzle: { file: "convoy.jpg", caption: "Dazzle paint did not hide ships. Its jumbled stripes made it hard for a U-boat to judge a ship's speed and course. (Norman Wilkinson, IWM)" },
     passchendaele: { file: "passchendaele.jpg", caption: "Australian soldiers cross the shattered Chateau Wood near Ypres, October 1917. (Frank Hurley)" },
     landarmy: { file: "landarmy.jpg", caption: "Women of the Women's Land Army on a British farm. (Horace Nicholls, IWM Q 30679)" },
@@ -1114,7 +1118,7 @@
       // ships
       row("Ships");
       var d = P ? 2 : 2;
-      step(c.ships, (R.isLarge(c) ? "Large & slow: 8 knots" : "Small & fast: 11 knots") + "\n" + alone + (P ? " other ships sail alone" : " sail alone"),
+      step(c.ships, (R.isLarge(c) ? "Large & slow: 8 knots" : "Small & fast: 11 knots") + "\n" + (P ? R.plural(alone, "other ship") : alone) + (alone === 1 ? " sails alone" : " sail alone"),
         function () { self.explain(R.setShips(s, c, -d)); }, function () { self.explain(R.setShips(s, c, d)); },
         R.whyNotShips(s, c, -d), R.whyNotShips(s, c, Math.min(d, Math.max(1, alone))));
       y += rh + gap;
@@ -1490,7 +1494,7 @@
         if (!r.attacked && !lost) txt += "all " + r.sailed + " ships arrived safely.";
         else {
           if (r.attacked) txt += (r.attacked === 1 ? "a U-boat attacked. " : "U-boats attacked " + r.attacked + " times. ");
-          txt += lost ? R.plural(lost, "ship") + " of " + r.sailed + " sunk" + (r.stragLost ? " (" + r.stragLost + " fell behind in a gale)" : "") + "." : "The escorts drove them off. No ships lost.";
+          txt += lost ? R.plural(lost, "ship") + " of " + r.sailed + " sunk" + (r.stragLost ? " (" + r.stragLost + " fell behind in a gale)" : "") + "." : "The escorts drove " + (r.attacked === 1 ? "it" : "them") + " off. No ships lost.";
         }
         if (r.uboat) txt += " Your escorts damaged a U-boat!";
         if (r.damaged) txt += " " + R.plural(r.damaged, "escort") + " damaged.";

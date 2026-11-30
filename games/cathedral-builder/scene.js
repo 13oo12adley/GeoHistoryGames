@@ -132,7 +132,7 @@
   COMMISSIONS.forEach(function (c) { COMM[c.id] = c; });
 
   var FACTS = [
-    "Chartres Cathedral burned on 10 June 1194. Its holiest relic, a tunic said to be worn by the Virgin Mary, survived in the crypt, and the people took that as a sign to rebuild. Most of the new cathedral stood by about 1220.",
+    "Chartres Cathedral burned on 10 June 1194. Its holiest relic, a tunic said to have been worn by the Virgin Mary, survived in the crypt, and the people took that as a sign to rebuild. Most of the new cathedral stood by about 1220.",
     "A pointed arch pushes down more steeply than a round one, so Gothic builders could make walls taller and thinner, with room for huge windows.",
     "A vault pushes outward on the walls under it. Flying buttresses are stone arms on the outside that catch that push and carry it down to the ground.",
     "Medieval lime mortar sets slowly, over weeks and months. Builders often stopped laying stone in winter and covered the tops of walls with straw to keep the frost out.",
@@ -300,7 +300,7 @@
   function matList(m) {
     var out = [];
     MATERIALS.forEach(function (x) { if (m[x.id]) out.push(m[x.id] + " " + x.short.toLowerCase()); });
-    return out.join(", ");
+    return out.length > 1 ? out.slice(0, -1).join(", ") + " and " + out[out.length - 1] : out.join("");
   }
 
   function newGame(name, rng) {
@@ -407,7 +407,7 @@
   }
   function whyNotDismiss(s, id) {
     if (s.crew[id] <= 0) return "You have no " + CREW[id].name.toLowerCase() + " to send home.";
-    if (s.crew[id] - 1 < lent(s, id)) return "Those " + CREW[id].name.toLowerCase() + " are lent out on a commission this season. Cancel it first.";
+    if (s.crew[id] - 1 < lent(s, id)) return (lent(s, id) === 1 ? "That " + CREW[id].one + " is" : "Those " + CREW[id].name.toLowerCase() + " are") + " lent out on a commission this season. Cancel it first.";
     return null;
   }
   function dismiss(s, id) {
@@ -730,7 +730,7 @@
       if (t === "works") {
         this.modal = { kind: "note", title: "The Cathedral Works", text:
           "This is your building site. The drawing shows a slice through the cathedral, and it grows as you build.\n\n" +
-          "Every season:\n1. Hire the crew this phase needs. Each crew row says what they do.\n2. Buy the stone, timber, glass and lead they will use in the Quarry & Market.\n3. Choose a pace: Rush, Steady or Repair.\n4. Press Close the Season. The Clerk of the Works reports what happened.\n\n" +
+          "Every season:\n1. Hire the crew this phase needs. Each crew row says what they do.\n2. In the Quarry & Market, buy the stone, timber, glass and lead they will use.\n3. Choose a pace: Rush, Steady or Repair.\n4. Press Close the Season. The Clerk of the Works reports what happened.\n\n" +
           "The gold button at the " + (P ? "top" : "top right") + " always shows your next step." };
       } else {
         this.modal = { kind: "note", title: "The Quarry & Market", text:
@@ -1109,7 +1109,7 @@
         });
         ["mason", "carpenter", "glazier"].forEach(function (id) {
           var idle = s.crew[id] - R.lent(s, id);
-          if (idle > 0 && (s.done ? !(id === "mason" && s.pace === "repair") : !ph.jobs[id])) reasons.push("You are paying " + R.plural(idle, R.CREW[id].one) + " who have no work " + (s.done ? "left" : "in this phase") + ".");
+          if (idle > 0 && (s.done ? !(id === "mason" && s.pace === "repair") : !ph.jobs[id])) reasons.push("You are paying " + R.plural(idle, R.CREW[id].one) + " who " + (idle === 1 ? "has" : "have") + " no work " +(s.done ? "left" : "in this phase") + ".");
         });
         var after = s.florins + R.netForecast(s);
         if (after < 0) reasons.push("After wages you will be " + (-after) + " florins in debt. Two seasons in debt and the works stop. Send some crew home, or take a commission.");
@@ -1235,7 +1235,7 @@
         var task;
         if (!job) task = s.done ? "Nothing left to build" : "No work in this phase";
         else task = job.task + " · " + R.matList(job.use) + " each";
-        if (R.lent(s, c.id)) task = R.lent(s, c.id) + " lent out. " + task;
+        if (R.lent(s, c.id)) task = R.lent(s, c.id) + " lent out. " + task.charAt(0).toUpperCase() + task.slice(1);
         self.T(tx, y + (rh - 6) / 2, task, F.small - 4, job ? CSS.ink : CSS.muted, { origin: [0, 0.5], wrap: tw });
         y += rh;
       });
@@ -1301,7 +1301,7 @@
         var price = R.RULES.price[m.id], lf = R.left(s, m.id);
         self.box(lx, y, lw, rh - 6, C.white, 0.5, C.rule, 1);
         self.T(lx + 10, y + 4, m.name + " · " + price + " fl", F.small, CSS.ink, { bold: true });
-        self.T(lx + 10, y + rh - 10, "in stores " + s.store[m.id] + " · " + lf + " more loads this season", F.small - 4, lf ? CSS.muted : CSS.crimson, { origin: [0, 1], bold: !lf });
+        self.T(lx + 10, y + rh - 10, "in stores " + s.store[m.id] + " · " + R.plural(lf, "more load") + " this season", F.small - 4, lf ? CSS.muted : CSS.crimson, { origin: [0, 1], bold: !lf });
         var why = R.whyNotBuy(s, m.id);
         self.btn(lx + lw - bw * 2 - 12, y + 5, bw, rh - 16, "Buy 1", function () { self.flash = R.buy(s, m.id, 1); },
           { fill: C.cobalt, size: F.small - 1, enabled: !why, why: why });
@@ -1319,7 +1319,7 @@
       if (need && R.canBuyNeeded(s)) this.pulse(nb);
       y += bh + 10;
       var se = R.season(s);
-      var note = se === "Spring" && !s.road ? "Spring mud: " + R.RULES.springMud + " fewer stone loads." : se === "Autumn" ? "Harvest: carters are in the fields, " + R.RULES.harvestHaul + " fewer stone loads." :
+      var note = se === "Spring" && !s.road ? "Spring mud: " + R.RULES.springMud + " fewer stone loads." : se === "Autumn" ? "Harvest: the carters are in the fields, so there are " + R.RULES.harvestHaul + " fewer stone loads." :
         se === "Winter" ? "Winter: oaks are felled now, so there is more timber." : s.road ? "Your timber road brings " + R.RULES.roadBonus + " extra stone loads." : "";
       if (note) { var nt = this.T(lx, y, note, F.small - 3, CSS.cobalt, { bold: true, wrap: lw }); y += nt.height + 8; }
 
@@ -1341,7 +1341,7 @@
         ["Bishop & Chapter's grant", "+" + R.grant(s)],
         ["Pilgrims' offerings", "+" + R.pilgrims(s)],
         ["Commission", R.commissionPay(s) ? "+" + R.commissionPay(s) : "0"],
-        ["Wages (" + (s.crew.mason + s.crew.carpenter + s.crew.glazier) + " workers)", "−" + R.wages(s)]
+        ["Wages (" + R.plural(s.crew.mason + s.crew.carpenter + s.crew.glazier, "worker") + ")","−" + R.wages(s)]
       ];
       var lh = P ? 28 : 23;
       rows.forEach(function (r) {
@@ -1556,7 +1556,7 @@
     drawEnd(card) {
       var s = this.s, F = this.F, self = this, P = this.portrait, m = this.modal;
       var years = Math.floor(s.q / 4), qs = s.q % 4;
-      var took = R.plural(years, "year") + (qs ? ", " + R.plural(qs, "season") : "");
+      var took = years ? R.plural(years, "year") + (qs ? ", " + R.plural(qs, "season") : "") : R.plural(qs, "season");
       var titles = {
         consecrated: "The cathedral is consecrated!",
         collapse: "The vault has fallen",

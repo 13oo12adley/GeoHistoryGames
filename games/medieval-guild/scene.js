@@ -116,7 +116,7 @@
   var METHODS = [
     { id: "standard", name: "Standard", desc: "The guild's rules, exactly." },
     { id: "fine", name: "Fine work", desc: "1 extra material. Double mastery, +1 standing. Same price." },
-    { id: "rushed", name: "Rushed", desc: "1 less material. No mastery. Wardens fine you if they find it." }
+    { id: "rushed", name: "Rushed", desc: "1 fewer material. No mastery. Wardens fine you if they find it." }
   ];
 
   // Edicts last 2 weeks. A new one may be posted every 3 weeks from week 3.
@@ -128,7 +128,7 @@
     { id: "glass", name: "Glass Carts Late",
       text: "Mud on the forest roads has slowed the glass carts. Colored glass costs 2 more florins at the depot." },
     { id: "feast", name: "Feast of Corpus Christi",
-      text: "Holy days: the guild forbids work. You have 1 less bench this week, but your guild performs its play on a wagon in the street (+3 standing)." },
+      text: "Holy days: the guild forbids work. You have 1 fewer bench this week, but your guild performs its play on a wagon in the street (+3 standing)." },
     { id: "drive", name: "The Wardens' Walk",
       text: "The Wardens are walking the streets with their scales and stamps. Inspections are much more likely." },
     { id: "chapel", name: "The Abbey's New Chapel",
@@ -294,13 +294,13 @@
       if (mpOnBench(s)) return "Your masterpiece is already on the bench. One stage a week.";
       if (method !== "standard") return "A masterpiece is judged by the whole guild: no shortcuts, and it is fine work already. Pick Standard.";
       var mm = missing(s, mpNeeds(s));
-      if (mm) return "You need " + matList(mm) + " more in your storeroom. Buy it in the Town Square.";
+      if (mm) return "You need " + matList(mm) + " more in your storeroom. Buy what you need in the Town Square.";
       return null;
     }
     var bp = BP[bpId];
     if (bp.rank === "journeyman" && !isJourneyman(s)) return "Only a Journeyman may make the " + bp.name + ". Take the Journeyman's Oath first.";
     var m = missing(s, needsFor(bpId, method));
-    if (m) return "You need " + matList(m) + " more in your storeroom. Buy it in the Town Square.";
+    if (m) return "You need " + matList(m) + " more in your storeroom. Buy what you need in the Town Square.";
     return null;
   }
   function freeSlot(s) {
@@ -314,7 +314,7 @@
     var needs = bpId === "masterpiece" ? mpNeeds(s) : needsFor(bpId, method);
     Object.keys(needs).forEach(function (k) { s.store[k] -= needs[k]; });
     s.bench[i] = { bp: bpId, method: method, used: needs };
-    return { ok: true, msg: (bpId === "masterpiece" ? "Masterpiece stage " + (s.mpStages + 1) : BP[bpId].name) + " is on bench " + (i + 1) + "." };
+    return { ok: true, msg: (bpId === "masterpiece" ? "Masterpiece stage " + (s.mpStages + 1) : BP[bpId].name) + " set on bench " + (i + 1) + "." };
   }
   function clearBench(s, i) {
     var b = s.bench[i];
@@ -342,11 +342,11 @@
       return "You have bought your " + plural(quota(s, id), "load") + " of " + m.short.toLowerCase() + " this week. That is your rank's quota.";
     }
     var p = matPrice(s, id);
-    if (s.florins < p) return "You need " + p + " florins to buy " + m.short.toLowerCase() + ". You have " + s.florins + ".";
+    if (s.florins < p) return "You need " + plural(p, "florin") + " to buy " + m.short.toLowerCase() + ". You have " + s.florins + ".";
     s.florins -= p;
     s.store[id] += 1;
     s.bought[id] = boughtOf(s, id) + 1;
-    return "Bought 1 " + m.short.toLowerCase() + " for " + p + " florins.";
+    return "Bought 1 " + m.short.toLowerCase() + " for " + plural(p, "florin") + ".";
   }
   function alleyBuy(s, id) {
     var m = MAT[id];
@@ -387,7 +387,7 @@
     takeFromShelf(s, bpId);
     s.florins += bp.price; s.stats.earned += bp.price;
     s.sold[bp.buyer] = (s.sold[bp.buyer] || 0) + 1;
-    var msg = "Sold 1 " + bp.name + " to " + b.short + " for " + bp.price + " florins, the assize price.";
+    var msg = "Sold 1 \u00D7 " + bp.name + " to " + b.short + " for " + bp.price + " florins, the assize price.";
     if (s.saleStanding < RULES.saleStandingMax) {
       s.saleStanding++; s.standing = clamp(s.standing + RULES.saleStanding);
       msg += " Standing +1.";
@@ -402,7 +402,7 @@
     var p = alleyPrice(s, bpId);
     s.florins += p; s.stats.earned += p;
     s.alleyDeals++; s.suspicion++; s.stats.alley++;
-    return "Sold 1 " + bp.name + " in the Whispering Alley for " + p + " florins. Suspicion +1.";
+    return "Sold 1 \u00D7 " + bp.name + " in the Whispering Alley for " + p + " florins. Suspicion +1.";
   }
 
   function oathReady(s) {
@@ -482,7 +482,7 @@
       made.push((item.fine ? "fine " : item.rushed ? "rushed " : "") + bp.name + (mg ? " (+" + mg + " mastery" + (item.fine ? ", +1 standing" : "") + ")" : " (no mastery)"));
     }
     s.bench = [];
-    if (made.length) lines.push("Made this week: " + made.join(", ") + ". They are on your shelf, ready to sell.");
+    if (made.length) lines.push("Made this week: " + made.join(", ") + ". " + (made.length === 1 ? "It is" : "They are") + " on your shelf, ready to sell.");
     else if (!mpWorked) {
       // An idle week isn't wasted: you hire out for day wages (the "journée" in journeyman).
       var wage = RULES.dayWage[s.rank] || 0;
@@ -566,7 +566,7 @@
       if (e.id === "embargo") {
         var took = Math.floor(s.store.iron / 2);
         s.store.iron -= took;
-        if (took) news.push("The Watch took " + plural(took, "iron") + " from your storeroom.");
+        if (took) news.push("The Watch took " + took + " iron from your storeroom.");
       }
       if (e.id === "feast") s.standing = clamp(s.standing + 3);
     }
@@ -709,7 +709,7 @@
           "Every week:\n1. Tap an empty bench and choose what to make.\n2. Need more materials? Buy them in the Town Square.\n3. Press Close Shop & Submit Ledger. Your work is finished overnight.\n4. Next week, sell what you made in the Town Square.\n\nYou start with a little iron, charcoal, glass and lead: enough to fill both benches now." };
       } else {
         this.modal = { kind: "note", title: "The Town Square & Guildhall", text:
-          "Beyond your workshop shutters lies the crowded market square, and the looming stone front of the Guildhall. Under the town charter, you cannot simply shout a price and sell to whoever passes by. Suppliers only sell you the material quota your rank allows, and buyers may only pay the official Assize price. If you want better margins, you must either earn a higher rank, or risk the shadowy alleys behind the wool market.\n\n" +
+          "Beyond your workshop shutters lies the crowded market square, and the looming stone front of the Guildhall. Under the town charter, you cannot simply shout a price and sell to whoever passes by. Suppliers only sell you the material quota your rank allows, and buyers may only pay the official assize price. If you want better margins, you must either earn a higher rank, or risk the shadowy alleys behind the wool market.\n\n" +
           (this.portrait ? "At the top" : "On the left") + ", buy materials. " + (this.portrait ? "Below" : "On the right") + ", sell finished goods to the guild's buyers, or in the Whispering Alley." };
       }
     }
@@ -1091,7 +1091,7 @@
         } else {
           self.btn(bx, by, bw, bh, got >= q ? "Quota used" : "Buy 1", function () { self.flash = R.buy(s, m.id); },
             { fill: C.cobalt, size: F.small - 1, enabled: got < q && s.florins >= price,
-              why: got >= q ? "You have bought your quota of silver this week." : "You need " + price + " florins. You have " + s.florins + "." });
+              why: got >= q ? "You have bought your quota of silver this week." : "You need " + R.plural(price, "florin") + ". You have " + s.florins + "." });
         }
         y += rh;
       });
@@ -1150,7 +1150,7 @@
       }
       if (!P) {
         y += 6;
-        this.T(rx, y, "THE WHISPERING ALLEY pays more and buys " + R.alleyLeft(s) + " more pieces this week. Every alley deal adds suspicion, and suspicion brings the Wardens.",
+        this.T(rx, y, "THE WHISPERING ALLEY pays more and buys " + R.alleyLeft(s) + " more piece" + (R.alleyLeft(s) === 1 ? "" : "s") + " this week. Every alley deal adds suspicion, and suspicion brings the Wardens.",
           F.small - 3, CSS.crimson, { wrap: rw });
       }
     }
@@ -1198,7 +1198,7 @@
       var bh = P ? 64 : 52;
       if (this.modal.page === 1) {
         var y = this.cardHeading(card, "The Guild's Seal: Craft & Charter", "The 1380s · A walled craft town in Europe");
-        this.T(card.x, y, "In the bustling walled towns of 14th-century Europe, skill alone cannot buy your bread. Every hammer blow, furnace fire, and pane of colored glass is watched over by the Guild. They set the price of a loaf, ration the iron in your forge, and forbid an armorer from selling a single buckle without the Warden's mark.",
+        this.T(card.x, y, "In the bustling walled towns of 14th-century Europe, skill alone cannot buy your bread. Every hammer blow, furnace fire, and pane of colored glass is watched over by the Guild. It sets the price of a loaf, rations the iron in your forge, and forbids an armorer from selling a single buckle without the Warden's mark.",
           F.body, CSS.ink, { wrap: card.w, lineSpacing: 6 });
         this.btn(card.x + card.w - 220, card.bottom - bh, 220, bh, "Next  ▶", function () { self.modal.page = 2; }, { fill: C.cobalt });
         this.removeNameInput();
@@ -1440,7 +1440,7 @@
         ? "The lead seal of the Guild is pressed into warm wax beside your name. From sweeping cinders beside the forge to sitting on the high council as Master of the Sign of the " + s.name + ", you have mastered both hammer and charter, proving that true skill thrives even within the tightest walls."
         : m.reason === "time"
           ? "A year has passed and the Council has not called your name. Like many real journeymen, you will work for day wages in another master's shop for the rest of your life. In most towns, only a few journeymen ever became masters."
-          : "The Guild Warden breaks your workshop sign over his knee in the town square. Struck from the rolls, your tools are seized to pay your debts: a grim reminder that in a chartered town, no one trades outside the Guild's seal." +
+          : "The Guild Warden breaks your workshop sign over his knee in the town square. You are struck from the rolls, and your tools are seized to pay your debts: a grim reminder that in a chartered town, no one trades outside the Guild's seal." +
             (m.reason === "bankrupt" ? " (You missed your dues twice in a row.)" : " (Your guild standing fell to zero.)");
       var t = this.T(card.x, y, text, F.small + 1, CSS.ink, { wrap: card.w, lineSpacing: 4 });
       y += t.height + 12;
