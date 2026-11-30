@@ -24,6 +24,7 @@ assets/*-template.*             Templates the hub, redirect and scene files were
 tools/wwi-maps/build_maps.py    Rebuilds the WWI game's maps (games/wwi-geography-sprint/map-data.js) from Natural Earth
 tools/portolan-maps/build_maps.py  Rebuilds Padrão & Portolan's coastlines (games/exploration-cartography/map-data.js) from Natural Earth
 tools/portolan-maps/sim.js      Balance test for Padrão & Portolan: plays many games with simple bots (node tools/portolan-maps/sim.js)
+tools/golden-spike/sim.js       Balance test for Golden Spike (railroad-building): win rate of each three-turn plan
 .nojekyll                       Tells GitHub Pages to serve files as-is
 ```
 
@@ -61,7 +62,7 @@ All links are relative, so it works under any repository name.
 
 ## Add a game
 
-1. Add an entry to `games` in `assets/games.js` (slug, title, era, start/end years, place, regions, hook, manage).
+1. Add an entry to `games` in `assets/games.js` (slug, title, era, start/end years, place, regions, hook, manage). Add `ages: { min, max }` when a game is written for a particular age group (Golden Spike is 8–10).
 2. Copy any folder in `games/` to `games/<new-slug>/` and change the slug in both files.
 3. Don't add feedback buttons inside the game: the thumbs up / down bar comes with the hub (and with `play.html`, see Player feedback).
 
