@@ -26,6 +26,7 @@ assets/*-template.*             Templates the hub, redirect and scene files were
 tools/wwi-maps/build_maps.py    Rebuilds the WWI game's maps (games/wwi-geography-sprint/map-data.js) from Natural Earth
 tools/portolan-maps/build_maps.py  Rebuilds Padrão & Portolan's coastlines (games/exploration-cartography/map-data.js) from Natural Earth
 tools/portolan-maps/sim.js      Balance test for Padrão & Portolan: plays many games with simple bots (node tools/portolan-maps/sim.js)
+tools/red-blue-stamps/sim.js    Balance test for Red & Blue Stamps: plays many months with a random shopper and a careful planner
 tools/golden-spike/sim.js       Balance test for Golden Spike (railroad-building): win rate of each three-turn plan
 .nojekyll                       Tells GitHub Pages to serve files as-is
 ```

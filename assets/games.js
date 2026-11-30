@@ -275,14 +275,32 @@ window.GHG = {
     },
     {
       slug: "home-front-rationing",
-      title: "Home Front Rationing",
-      era: "modern", start: 1942, end: 1945, guess: true,
-      place: "An American town during World War II",
+      title: "Red & Blue Stamps: The 1943 Home Front Shopping Game",
+      era: "modern", start: 1943, end: 1943,
+      place: "A corner market in an American town, April 1943",
       regions: ["north-america"],
-      ages: { min: 9 },
-      hook: "Feed your family with a ration book. Spend your points wisely, and decide whether a black-market trade is worth the risk.",
-      manage: ["Ration points", "Family meals", "Risk"],
-      books: []
+      ages: { min: 8, max: 11 },
+      hook: "Shop for your family with War Ration Book Two. Every food has two prices, money and red or blue points. Feed everyone for four weeks of April 1943.",
+      manage: ["Red & blue points", "Grocery money", "Family dinners"],
+      ready: true,
+      books: [],
+      // Sources for the game's facts and numbers. The game's "About this game" screen lists them too.
+      references: [
+        { kind: "Website", title: "Food Rationing on the World War II Home Front (National Park Service)",
+          url: "https://www.nps.gov/articles/000/food-rationing-on-the-world-war-ii-home-front.htm" },
+        { kind: "Website", title: "Meat Rationing on the World War II Home Front (National Park Service)",
+          url: "https://www.nps.gov/articles/000/meat-rationing-on-the-world-war-ii-home-front.htm" },
+        { kind: "Website", title: "Sugar: The First and Last Food Rationed on the World War II Home Front (National Park Service)",
+          url: "https://www.nps.gov/articles/000/sugar-the-first-and-last-food-rationed-on-the-world-war-ii-home-front.htm" },
+        { kind: "Primary source", title: "Victory Bulletin, March 17, 1943: meat, fats and cheese rationing begins March 29 (Office of War Information)",
+          url: "https://www.govinfo.gov/content/pkg/GOVPUB-PR32_5000-190bce9ba6453f23ac7e1f57f16c031a/html/GOVPUB-PR32_5000-190bce9ba6453f23ac7e1f57f16c031a.htm" },
+        { kind: "Article", title: "Make It Do: Rationing of Canned Goods in World War II", by: "Sarah Sundin",
+          url: "https://www.sarahsundin.com/make-it-do-rationing-of-canned-goods-in-world-war-ii-2/" },
+        { kind: "Article", title: "Make It Do: Meat and Cheese Rationing in World War II", by: "Sarah Sundin",
+          url: "https://www.sarahsundin.com/make-it-do-meat-and-cheese-rationing-in-world-war-ii-2/" },
+        { kind: "Primary source", title: "\"Budget your ration points\": A&P ad with 1943 point values and prices, Mount Clemens, Michigan, newspaper, April 1, 1943, page 12 (Library of Congress)",
+          url: "https://tile.loc.gov/storage-services/service/ndnp/mimtptc/batch_mimtptc_alma_ver01/data/sn96077289/00414187584/1943040101/0012.pdf" }
+      ]
     },
     {
       slug: "d-day-planning",
