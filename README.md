@@ -27,6 +27,7 @@ tools/wwi-maps/build_maps.py    Rebuilds the WWI game's maps (games/wwi-geograph
 tools/portolan-maps/build_maps.py  Rebuilds Padrão & Portolan's coastlines (games/exploration-cartography/map-data.js) from Natural Earth
 tools/portolan-maps/sim.js      Balance test for Padrão & Portolan: plays many games with simple bots (node tools/portolan-maps/sim.js)
 tools/red-blue-stamps/sim.js    Balance test for Red & Blue Stamps: plays many months with a random shopper and a careful planner
+tools/golden-spike/sim.js       Balance test for Golden Spike (railroad-building): win rate of each three-turn plan
 .nojekyll                       Tells GitHub Pages to serve files as-is
 ```
 
@@ -43,7 +44,7 @@ GHG.registerScene("<slug>", class extends Phaser.Scene {
 });
 ```
 
-The canvas is 960 x 600 and scales to fit. A scene that needs a different shape (for example a tall layout on phones held upright) calls `GHG.setStageSize(this, w, h)`; the hub goes back to 960 x 600 when the scene ends. Mediterranean Trading, Medieval Guild, Stones & Charters and Convoy Escort do this, and each also has a standalone page (`games/<slug>/play.html`) that runs the scene without the hub. `GHG.color("era-medieval")`, `GHG.button(...)` and the font constants in `scene-kit.js` keep games looking like the site. A game hosted in its own repo sets `sceneUrl` in `games.js` to its published `scene.js`, and the hub loads that instead (Castle Defense does this). A game can load its own images or sounds from `games/<slug>/` (paths relative to the hub page are `../../games/<slug>/...`).
+The canvas is 960 x 600 and scales to fit. A scene that needs a different shape (for example a tall layout on phones held upright) calls `GHG.setStageSize(this, w, h)`; the hub goes back to 960 x 600 when the scene ends. Mediterranean Trading, Medieval Guild, Stones & Charters, Convoy Escort and Fast Mail West do this, and each also has a standalone page (`games/<slug>/play.html`) that runs the scene without the hub. `GHG.color("era-medieval")`, `GHG.button(...)` and the font constants in `scene-kit.js` keep games looking like the site. A game hosted in its own repo sets `sceneUrl` in `games.js` to its published `scene.js`, and the hub loads that instead (Castle Defense does this). A game can load its own images or sounds from `games/<slug>/` (paths relative to the hub page are `../../games/<slug>/...`).
 
 ## Player feedback (every game gets it)
 
@@ -64,7 +65,7 @@ All links are relative, so it works under any repository name.
 
 ## Add a game
 
-1. Add an entry to `games` in `assets/games.js` (slug, title, era, start/end years, place, regions, hook, manage).
+1. Add an entry to `games` in `assets/games.js` (slug, title, era, start/end years, place, regions, ages, hook, manage). `ages: { min, max }` drives the landing-page age filter; leave out `max` when older kids and adults will enjoy it too.
 2. Copy any folder in `games/` to `games/<new-slug>/` and change the slug in both files.
 3. Don't add feedback buttons inside the game: the thumbs up / down bar comes with the hub (and with `play.html`, see Player feedback).
 
