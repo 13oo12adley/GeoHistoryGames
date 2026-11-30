@@ -11,7 +11,7 @@ function randomShopper(s, rng) {
 }
 
 // Planner: a careful kid. Ticks off Mom's note with the cheapest swaps (margarine, eggs, beans),
-// then adds dinners: pot roast, hamburger, the two-food suppers, then chicken.
+// then adds dinners: pot roast, pork chops, the two-food suppers, then chicken.
 function planner(s) {
   var needs = { breakfast: ["eggs", "bacon"], spread: ["marg", "butter"], biscuits: ["marg", "butter"],
     veg: ["fresh", "beans", "tomatoes"], baby: ["baby"], sunday: ["roast", "chicken"], dessert: ["peaches"],
@@ -24,7 +24,7 @@ function planner(s) {
       return ok;
     });
   });
-  var dinnerPlan = [["roast"], ["burger"], ["cheese", "potatoes"], ["soup", "bread"], ["burger"], ["cheese", "potatoes"], ["chicken"], ["soup", "bread"], ["chicken"]];
+  var dinnerPlan = [["roast"], ["chops"], ["cheese", "potatoes"], ["soup", "bread"], ["chops"], ["cheese", "potatoes"], ["chicken"], ["soup", "bread"], ["chicken"]];
   dinnerPlan.forEach(function (opt) {
     if (R.dinners(s.basket).total >= R.RULES.dinners) return;
     var ok = opt.every(function (id) { return R.add(s, id); });

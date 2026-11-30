@@ -45,23 +45,25 @@
     denoms: [8, 5, 2, 1]
   };
 
-  // Prices are rounded and close to 1943 grocery prices. Points follow spring 1943 OPA charts
-  // where we could find them, and are rounded where we could not (see "About this game").
+  // Points and prices come from an A&P ad, "Budget your ration points," in a Mount Clemens,
+  // Michigan, newspaper on April 1, 1943 (page 12, Library of Congress). The pot roast is priced
+  // like the ad's round steak (8 points, 35 cents a pound). Chicken, potatoes, bread and fresh
+  // vegetables weren't in that ad, so their prices are rounded 1943 prices.
   // dinners: how many family dinners it makes on its own. tags: what it counts as on Mom's note.
   var ITEMS = [
-    { id: "roast",    name: "Pot roast",        size: "3 lb beef chuck",  price: 90,  red: 24, dinners: 2, tags: ["sunday"], icon: "roast" },
-    { id: "burger",   name: "Hamburger",        size: "2 lb",             price: 60,  red: 12, dinners: 1, tags: [],         icon: "burger" },
-    { id: "bacon",    name: "Bacon",            size: "1 lb, sliced",     price: 45,  red: 7,  tags: ["breakfast"], icon: "bacon" },
-    { id: "butter",   name: "Butter",           size: "1 lb",             price: 50,  red: 8,  tags: ["spread"], icon: "butter" },
-    { id: "marg",     name: "Margarine",        size: "1 lb, color it yourself", price: 23, red: 4, tags: ["spread"], icon: "marg" },
-    { id: "cheese",   name: "Cheddar cheese",   size: "1 lb",             price: 38,  red: 8,  tags: [], icon: "cheese" },
-    { id: "peaches",  name: "Canned peaches",   size: "1 lb can",         price: 22,  blue: 13, tags: ["dessert"], icon: "can", can: 0xf2a541, can2: 0xffd27a },
-    { id: "tomatoes", name: "Canned tomatoes",  size: "1 lb can",         price: 12,  blue: 13, tags: ["veg"], icon: "can", can: 0xc8372d, can2: 0xff7a63 },
-    { id: "beans",    name: "Green beans",      size: "1 lb can",         price: 13,  blue: 11, tags: ["veg"], icon: "can", can: 0x4f8a3c, can2: 0x9fd17f },
-    { id: "soup",     name: "Canned soup",      size: "2 cans",           price: 20,  blue: 16, tags: [], icon: "soup" },
-    { id: "baby",     name: "Baby food",        size: "2 jars",           price: 15,  blue: 4,  tags: ["baby"], icon: "baby" },
+    { id: "roast",    name: "Pot roast",        size: "3 lb beef round",  price: 105, red: 24, dinners: 2, tags: ["sunday"], icon: "roast" },
+    { id: "chops",    name: "Pork chops",       size: "2 lb, center cut", price: 80,  red: 16, dinners: 1, tags: [],         icon: "chops" },
+    { id: "bacon",    name: "Bacon",            size: "1 lb, sliced",     price: 45,  red: 8,  tags: ["breakfast"], icon: "bacon" },
+    { id: "butter",   name: "Butter",           size: "1 lb",             price: 52,  red: 8,  tags: ["spread"], icon: "butter" },
+    { id: "marg",     name: "Margarine",        size: "1 lb, color it yourself", price: 22, red: 5, tags: ["spread"], icon: "marg" },
+    { id: "cheese",   name: "Cheddar cheese",   size: "1 lb",             price: 34,  red: 8,  tags: [], icon: "cheese" },
+    { id: "peaches",  name: "Canned peaches",   size: "big can, 1 lb 13 oz", price: 19, blue: 16, tags: ["dessert"], icon: "can", can: 0xf2a541, can2: 0xffd27a },
+    { id: "tomatoes", name: "Canned tomatoes",  size: "1 lb 4 oz can",    price: 10,  blue: 16, tags: ["veg"], icon: "can", can: 0xc8372d, can2: 0xff7a63 },
+    { id: "beans",    name: "Green beans",      size: "1 lb 4 oz can",    price: 13,  blue: 14, tags: ["veg"], icon: "can", can: 0x4f8a3c, can2: 0x9fd17f },
+    { id: "soup",     name: "Tomato soup",      size: "2 cans",           price: 13,  blue: 12, tags: [], icon: "soup" },
+    { id: "baby",     name: "Baby food",        size: "4 cans",           price: 25,  blue: 4,  tags: ["baby"], icon: "baby" },
     { id: "chicken",  name: "Stewing chicken",  size: "about 3 lb",       price: 115, dinners: 1, tags: ["sunday"], icon: "chicken" },
-    { id: "eggs",     name: "Eggs",             size: "1 dozen",          price: 48,  tags: ["breakfast"], icon: "eggs" },
+    { id: "eggs",     name: "Eggs",             size: "1 dozen",          price: 47,  tags: ["breakfast"], icon: "eggs" },
     { id: "potatoes", name: "Potatoes",         size: "10 lb sack",       price: 45,  tags: [], icon: "potatoes" },
     { id: "bread",    name: "Bread",            size: "2 loaves",         price: 20,  tags: [], icon: "bread" },
     { id: "fresh",    name: "Carrots & cabbage", size: "fresh",           price: 25,  tags: ["veg"], icon: "fresh" }
@@ -94,9 +96,9 @@
       lesson: "Red points pay for meat, butter, margarine and cheese. Blue points pay for canned food. Chicken, eggs, bread and fresh vegetables cost no points!" },
     { date: "Week of April 11, 1943", letter: "C", fixed: ["sunday", "biscuits", "dessert", "veg"], extra: [], pick: 0,
       note: "Grandma is coming for Sunday dinner! Try for a roast or a chicken, butter for biscuits and canned peaches, or find smart swaps.",
-      lesson: "Margarine costs half the red points of butter. A chicken costs no points at all, but more money." },
+      lesson: "Margarine costs fewer red points than butter (5 instead of 8). A chicken costs no points at all, but more money." },
     { date: "Week of April 18, 1943", letter: "D", fixed: ["breakfast", "meatless"], extra: ["veg", "baby", "spread"], pick: 2,
-      soldOut: ["roast", "burger", "peaches"],
+      soldOut: ["roast", "chops", "peaches"],
       note: "The beef and the canned peaches didn't come in. The trains are busy carrying soldiers and supplies. Make do with what's on the shelf!",
       lesson: "Even with plenty of stamps, families couldn't always get what they wanted. The store had to have it, too." },
     { date: "Week of April 25, 1943", letter: "E", fixed: ["veg", "breakfast"], extra: ["dessert", "spread", "baby", "meatless"], pick: 2,
@@ -269,6 +271,10 @@
     cream: "#faf4e6", ink: "#231f1c", muted: "#5d544a", red: "#b8332a", blue: "#24558a", green: "#3b6e4c",
     white: "#ffffff", gold: "#d99b26", kraft: "#7d5a35"
   };
+  // The real 1943 ad lives next to this file, in img/. Credit: img/CREDITS.md.
+  var BASE = (document.currentScript && document.currentScript.src)
+    ? document.currentScript.src.replace(/[^\/?#]*([?#].*)?$/, "") : "../../games/" + SLUG + "/";
+  var AD_URL = BASE + "img/ap-ad-1943.jpg";
   var DISPLAY = GHG.FONT_DISPLAY, BODY = GHG.FONT_BODY, MONO = GHG.FONT_MONO;
   function money(c) { return "$" + (c / 100).toFixed(2); }
   function cents(c) { return c < 100 ? c + "¢" : money(c); }
@@ -310,6 +316,9 @@
   };
 
   class RedBlueStamps extends Phaser.Scene {
+    preload() {
+      if (!this.textures.exists("rbs-ad")) this.load.image("rbs-ad", AD_URL);
+    }
     create(data) {
       this.gameEntry = data && data.game;
       this.objs = [];
@@ -420,11 +429,12 @@
           g.lineStyle(2 * s, 0xf5efe0, 1);
           [-12, 0, 12].forEach(function (v) { g.lineBetween(X(v), Y(-11), X(v + 2), Y(19)); });
           break;
-        case "burger":
-          g.fillStyle(0xf5efe0, 1); g.fillRect(X(-22), Y(-4), 44 * s, 24 * s);
-          g.fillStyle(0xc65c5c, 1); g.fillEllipse(X(0), Y(4), 38 * s, 22 * s);
-          g.fillStyle(0xe58b8b, 1);
-          for (var i = 0; i < 7; i++) g.fillCircle(X(-12 + i * 4), Y(i % 2 ? 0 : 6), 2.4 * s);
+        case "chops":
+          [[-10, -4], [10, 6]].forEach(function (c) {
+            g.fillStyle(0xf3d9c4, 1); g.fillEllipse(X(c[0]), Y(c[1]), 26 * s, 20 * s);
+            g.fillStyle(0xe7a49a, 1); g.fillEllipse(X(c[0] + 2), Y(c[1] + 1), 18 * s, 13 * s);
+            g.fillStyle(0xfbf5ea, 1); g.fillRect(X(c[0] - 13), Y(c[1] - 2), 8 * s, 4 * s);
+          });
           break;
         case "bacon":
           [[-14, 0xd65a4a], [0, 0xc0453a], [14, 0xd65a4a]].forEach(function (b) {
@@ -508,6 +518,7 @@
       else if (this.phase === "dinner") this.drawDinner(animate);
       else if (this.phase === "summary") this.drawSummary(animate);
       else if (this.phase === "timeline") this.drawTimeline();
+      else if (this.phase === "ad") this.drawAd();
       this.drawSoundToggle();
     }
 
@@ -563,8 +574,8 @@
       var body = "In 1943 American families shopped with two kinds of money: cash and ration points. Each person, even a baby, had a War Ration Book Two. " +
         "Red stamps (16 points a person each week) paid for meat, butter, margarine and cheese. Blue stamps (48 points a person each month) paid for canned and processed foods. " +
         "Stamps came in 8, 5, 2 and 1 points, with a letter that said when they were good. Chicken, eggs, bread and fresh vegetables needed no points.\n\n" +
-        "Simplified for play: prices are rounded and close to 1943 prices. Point values follow 1943 charts where we found them (butter 8 a pound, bacon 7, hamburger 6) " +
-        "and are rounded for the rest. Real point values changed every month.";
+        "Where the numbers come from: the points and prices on the shelf match an A&P grocery ad from a Mount Clemens, Michigan, newspaper on April 1, 1943. " +
+        "Chicken, potatoes, bread and fresh vegetables weren't in that ad, so their prices are rounded 1943 prices. Real point values changed every month.";
       var t = this.T(30, 74, body, P ? F.small : F.small - 1, CSS.ink, { wrap: W - 60, lineSpacing: 4 });
       var y = t.y + t.height + 16;
       this.T(30, y, "SOURCES (TAP TO OPEN)", 13, CSS.red, { bold: true, mono: true });
@@ -576,7 +587,43 @@
         line.on("pointerup", function () { window.open(r.url, "_blank", "noopener"); });
         y += line.height + 5;
       });
-      this.btn(30, H - 70, P ? W - 60 : 220, 48, "Back", function () { self.phase = "title"; self.render(); }, { fill: C.ink });
+      this.btn(30, H - 70, P ? (W - 76) / 2 : 220, 48, "Back", function () { self.phase = "title"; self.render(); }, { fill: C.ink });
+      this.btn(P ? 46 + (W - 76) / 2 : 266, H - 70, P ? (W - 76) / 2 : 320, 48, "See a real 1943 grocery ad", function () {
+        self.adBack = "about"; self.phase = "ad"; self.render();
+      }, { fill: C.red, size: F.small });
+    }
+
+    // ---------- a real ad from April 1, 1943 ----------
+    drawAd() {
+      var W = this.W, H = this.H, P = this.portrait, F = this.F, self = this;
+      this.box(0, 0, W, H, 0xe6dcc3);
+      var ih = H - 24, iw = 0;
+      if (this.textures.exists("rbs-ad")) {
+        var img = this.add_(this.add.image(12, 12, "rbs-ad").setOrigin(0));
+        var k = Math.min(ih / img.height, (P ? 290 : 300) / img.width);
+        img.setScale(k); iw = img.width * k; ih = img.height * k;
+        this.box(11, 11, iw + 2, ih + 2, 0, 0, C.ink, 2);
+        img.setInteractive({ useHandCursor: true });
+        img.on("pointerup", function () { window.open(AD_URL, "_blank", "noopener"); });
+      }
+      var x = iw + 32, w = W - x - 20;
+      var hd = this.T(x, 18, "A REAL AD FROM APRIL 1, 1943", 13, CSS.red, { bold: true, mono: true, wrap: w });
+      var t = this.T(x, hd.y + hd.height + 6, "Budget your ration points", P ? 26 : 30, CSS.ink, { display: true, bold: true, wrap: w });
+      var y = t.y + t.height + 10;
+      var lines = [
+        "This A&P grocery ad ran in a Mount Clemens, Michigan, newspaper. The game's points and prices come from it.",
+        "Every food has a point cost and a price, just like the game's shelf.",
+        "Find the bacon: 8 red points and 45¢ a pound.",
+        "Baby food was only 1 blue point a can.",
+        "Eggs say \"None\": no points needed!",
+        "Coffee and sugar still used War Ration Book One."
+      ];
+      lines.forEach(function (ln, i) {
+        var tt = self.T(x, y, (i ? "• " : "") + ln, P ? F.small - 3 : F.small - 1, CSS.ink, { wrap: w, lineSpacing: 3 });
+        y += tt.height + (i ? 6 : 12);
+      });
+      this.T(x, y + 6, "Tap the ad to open it full size. Library of Congress, Chronicling America.", 13, CSS.muted, { wrap: w });
+      this.btn(x, H - 66, Math.min(w, 220), 48, "Back", function () { self.phase = self.adBack || "title"; self.render(); }, { fill: C.ink });
     }
 
     // ---------- the store ----------
@@ -949,7 +996,10 @@
         self.T(lineX + 22, yy, ev[0], F.small - 1, ev[2] === "you" ? CSS.kraft : CSS.ink, { bold: true });
         self.T(P ? lineX + 22 : lineX + 230, P ? yy + 24 : yy + 1, ev[1], F.small - 2, CSS.ink, { wrap: P ? W - lineX - 50 : W - lineX - 270 });
       });
-      this.btn(24, H - 66, P ? W - 48 : 240, 50, "Back", function () { self.phase = "summary"; self.render(); }, { fill: C.ink });
+      this.btn(24, H - 66, P ? (W - 64) / 2 : 240, 50, "Back", function () { self.phase = "summary"; self.render(); }, { fill: C.ink });
+      this.btn(P ? 40 + (W - 64) / 2 : 280, H - 66, P ? (W - 64) / 2 : 320, 50, "See a real 1943 grocery ad", function () {
+        self.adBack = "timeline"; self.phase = "ad"; self.render();
+      }, { fill: C.red, size: F.small });
     }
   }
 

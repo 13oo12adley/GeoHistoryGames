@@ -261,8 +261,8 @@ window.GHG = {
           url: "https://www.sarahsundin.com/make-it-do-rationing-of-canned-goods-in-world-war-ii-2/" },
         { kind: "Article", title: "Make It Do: Meat and Cheese Rationing in World War II", by: "Sarah Sundin",
           url: "https://www.sarahsundin.com/make-it-do-meat-and-cheese-rationing-in-world-war-ii-2/" },
-        { kind: "Activity", title: "World War II Rationing, with a 1943 point chart (Historical Society of Princeton)",
-          url: "https://princetonhistory.org/wp-content/uploads/2020/04/HSP_WWIIRationing_RemoteLearningActivity_1.pdf" }
+        { kind: "Primary source", title: "\"Budget your ration points\": A&P ad with 1943 point values and prices, Mount Clemens, Michigan, newspaper, April 1, 1943, page 12 (Library of Congress)",
+          url: "https://tile.loc.gov/storage-services/service/ndnp/mimtptc/batch_mimtptc_alma_ver01/data/sn96077289/00414187584/1943040101/0012.pdf" }
       ]
     },
     {
