@@ -42,7 +42,7 @@ GHG.registerScene("<slug>", class extends Phaser.Scene {
 });
 ```
 
-The canvas is 960 x 600 and scales to fit. A scene that needs a different shape (for example a tall layout on phones held upright) calls `GHG.setStageSize(this, w, h)`; the hub goes back to 960 x 600 when the scene ends. Mediterranean Trading, Medieval Guild, Stones & Charters and Convoy Escort do this, and each also has a standalone page (`games/<slug>/play.html`) that runs the scene without the hub. `GHG.color("era-medieval")`, `GHG.button(...)` and the font constants in `scene-kit.js` keep games looking like the site. A game hosted in its own repo sets `sceneUrl` in `games.js` to its published `scene.js`, and the hub loads that instead (Castle Defense does this). A game can load its own images or sounds from `games/<slug>/` (paths relative to the hub page are `../../games/<slug>/...`).
+The canvas is 960 x 600 and scales to fit. A scene that needs a different shape (for example a tall layout on phones held upright) calls `GHG.setStageSize(this, w, h)`; the hub goes back to 960 x 600 when the scene ends. Mediterranean Trading, Medieval Guild, Stones & Charters, Convoy Escort and Fast Mail West do this, and each also has a standalone page (`games/<slug>/play.html`) that runs the scene without the hub. `GHG.color("era-medieval")`, `GHG.button(...)` and the font constants in `scene-kit.js` keep games looking like the site. A game hosted in its own repo sets `sceneUrl` in `games.js` to its published `scene.js`, and the hub loads that instead (Castle Defense does this). A game can load its own images or sounds from `games/<slug>/` (paths relative to the hub page are `../../games/<slug>/...`).
 
 ## Player feedback (every game gets it)
 
