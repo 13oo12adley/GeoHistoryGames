@@ -1,7 +1,7 @@
 /*
   Era hub: lists the games in one era and launches each as a Phaser scene in one shared canvas.
   Expects <body data-era="..."> and a <div id="game"> stage. Load order:
-  phaser -> games.js -> scene-kit.js -> feedback.js -> hub.js
+  phaser -> games.js -> sources.js -> scene-kit.js -> feedback.js -> hub.js
 */
 (function () {
   var D = window.GHG;
@@ -186,6 +186,36 @@
         ul.appendChild(li);
       });
       refs.appendChild(h); refs.appendChild(ul);
+    }
+
+    // Sources behind the game (assets/sources.js): primary sources, then later histories.
+    var srcBox = document.getElementById("sources");
+    if (!srcBox) {
+      srcBox = document.createElement("div");
+      srcBox.id = "sources";
+      refs.parentNode.insertBefore(srcBox, refs.nextSibling);
+    }
+    srcBox.innerHTML = "";
+    var srcs = (D.sources && D.sources[g.slug]) || [];
+    if (srcs.length) {
+      var sh = document.createElement("p"); sh.className = "filter-label"; sh.textContent = "Sources behind this game";
+      var sul = document.createElement("ul"); sul.className = "refs";
+      [["primary", "Primary source"], ["history", "History"]].forEach(function (k) {
+        srcs.filter(function (s) { return s.kind === k[0]; }).forEach(function (s) {
+          var li = document.createElement("li");
+          var tag = document.createElement("span"); tag.className = "ref-kind"; tag.textContent = k[1]; li.appendChild(tag);
+          if (s.url) {
+            var a = document.createElement("a");
+            a.href = s.url; a.rel = "noopener"; a.target = "_blank"; a.textContent = s.cite;
+            li.appendChild(a);
+          } else {
+            li.appendChild(document.createTextNode(s.cite));
+          }
+          if (s.note) li.appendChild(document.createTextNode(" (" + s.note + ")"));
+          sul.appendChild(li);
+        });
+      });
+      srcBox.appendChild(sh); srcBox.appendChild(sul);
     }
   }
 

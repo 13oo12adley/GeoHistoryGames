@@ -16,6 +16,7 @@ eras/<era>/index.html           Era hub: list of journeys + the Phaser stage + D
 games/<slug>/scene.js           One self-contained Phaser scene per game
 games/<slug>/index.html         Old link, redirects to the game in its era hub
 assets/games.js                 The catalog. Every game, era and region lives here.
+assets/sources.js               Primary sources and histories behind each game (shown under Dig deeper)
 assets/scene-kit.js             Shared helpers and the scene contract (read this before writing a game)
 assets/hub.js                   Hub page logic: loads a game's scene.js and runs it
 assets/feedback.js              Thumbs up / down shown under every game (see Player feedback)
@@ -90,6 +91,12 @@ Free sources a game draws on (podcasts, videos, sites) go in `references` and sh
 ```js
 references: [{ kind: "Podcast", title: "Episode title", by: "Host", url: "https://..." }]
 ```
+
+## Sources behind each game
+
+`assets/sources.js` lists the primary sources and histories each game draws on, keyed by slug. The hub shows them under Dig deeper as "Sources behind this game". Each entry is `{ kind: "primary" | "history", cite, url, note }`; `url` and `note` are optional. These are free texts and library links, not affiliate links, and a title already in the game's `books` is not repeated there.
+
+Games that aren't built yet (Homestead Farming, D-Day Planning) already have their sources in this file. Start a new game's research there.
 
 ## Sharing a filtered view
 
