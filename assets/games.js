@@ -181,14 +181,34 @@ window.GHG = {
     },
     {
       slug: "pony-express",
-      title: "Pony Express",
+      title: "Fast Mail West: The Pony Express",
+      ready: true,
       era: "frontier", start: 1860, end: 1861,
       place: "St. Joseph, Missouri, to Sacramento, California",
       regions: ["north-america"],
-      ages: { min: 8 },
-      hook: "Rush the mail west by horse relay, station to station, in a race against the telegraph wire going up beside you.",
-      manage: ["Horses", "Riders", "Days to deliver"],
-      books: []
+      ages: { min: 8, max: 12 },
+      hook: "Carry the mochila nearly 2,000 miles from Missouri to California. Pace your horse, beat the trail and switch horses fast to deliver the mail in 10 days.",
+      manage: ["Horse energy", "The mochila", "Days to deliver"],
+      books: [
+        { title: "They're Off! The Story of the Pony Express", author: "Cheryl Harness",
+          url: "https://search.worldcat.org/search?q=They%27re+Off+Story+of+the+Pony+Express+Harness" },
+        { title: "Orphans Preferred: The Twisted Truth and Lasting Legend of the Pony Express", author: "Christopher Corbett", note: "For parents",
+          url: "https://search.worldcat.org/search?q=Orphans+Preferred+Corbett" }
+      ],
+      references: [
+        { kind: "Website", title: "Moving the Mail: The Pony Express", by: "Smithsonian National Postal Museum",
+          url: "https://postalmuseum.si.edu/moving-the-mail-the-pony-express" },
+        { kind: "Website", title: "Today in History: October 24 (the telegraph ends the Pony Express)", by: "Library of Congress",
+          url: "https://www.loc.gov/item/today-in-history/october-24/" },
+        { kind: "Article", title: "Pony Express", by: "Encyclopedia of the Great Plains",
+          url: "https://plainshumanities.unl.edu/encyclopedia/doc/egp.tra.024.html" },
+        { kind: "Article", title: "The Pony Express: Across Nebraska from St. Joseph to Fort Laramie (PDF)", by: "Merrill J. Mattes and Paul Henderson, Nebraska History (1960)",
+          url: "https://history.nebraska.gov/wp-content/uploads/2017/12/doc_publications_NH1960PonyExpress.pdf" },
+        { kind: "Article", title: "The Pony Express: History and Myth", by: "New York Public Library",
+          url: "https://www.nypl.org/blog/2010/02/01/pony-express-history-and-myth" },
+        { kind: "Website", title: "The Pony Express Route", by: "Pony Express National Museum",
+          url: "https://www.ponyexpress.org/pony-express-route" }
+      ]
     },
     {
       slug: "homestead-farming",
