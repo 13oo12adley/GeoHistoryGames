@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Red &amp; Blue Stamps · Geo History Games</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=IBM+Plex+Mono:wght@400;600&family=Zilla+Slab:wght@600;700&display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body class="era-modern">
+<!-- Plays this one game on its own page, without the era hub. -->
+<header class="masthead">
+  <div class="wrap">
+    <a class="crumb" href="../../eras/modern/?game=home-front-rationing">← Modern Era journeys</a>
+    <h1>Red &amp; Blue Stamps: The 1943 Home Front Shopping Game</h1>
+  </div>
+</header>
+<main>
+  <div class="wrap stage-wrap">
+    <div id="game" class="stage live" aria-label="Game"></div>
+  </div>
+  <div class="wrap">
+    <p class="filter-label">Sources</p>
+    <ul class="refs" id="refs"></ul>
+  </div>
+</main>
+<script src="../../assets/vendor/phaser-3.80.1.min.js"></script>
+<script src="../../assets/games.js"></script>
+<script src="../../assets/scene-kit.js"></script>
+<script src="../../assets/feedback.js"></script>
+<script src="scene.js"></script>
+<script>
+(function () {
+  var slug = "home-front-rationing";
+  var entry = GHG.games.filter(function (g) { return g.slug === slug; })[0];
+  var game = new Phaser.Game({
+    type: Phaser.AUTO, parent: "game", width: GHG.WIDTH, height: GHG.HEIGHT,
+    backgroundColor: "#f3ead8",
+    scale: { mode: Phaser.Scale.FIT, autoCenter: Phaser.Scale.CENTER_BOTH }
+  });
+  game.scene.add(slug, GHG.scenes[slug], true, { game: entry });
+  GHG.feedback.show(entry); // thumbs up / down under the game
+  // Field-trip links (plain links, new tab), from the catalog entry.
+  var ul = document.getElementById("refs");
+  (entry.references || []).forEach(function (r) {
+    var li = document.createElement("li");
+    var k = document.createElement("span"); k.className = "ref-kind"; k.textContent = r.kind; li.appendChild(k);
+    var a = document.createElement("a"); a.href = r.url; a.rel = "noopener"; a.target = "_blank"; a.textContent = r.title;
+    li.appendChild(a);
+    if (r.by) li.appendChild(document.createTextNode(" by " + r.by));
+    ul.appendChild(li);
+  });
+  window.ghgGame = game; // handy for testing from the browser console
+  // "Back to the journeys" on this page goes to the era hub.
+  game.events.on("ghg:finish", function () { location.href = "../../eras/modern/?game=" + slug; });
+})();
+</script>
+</body>
+</html>
