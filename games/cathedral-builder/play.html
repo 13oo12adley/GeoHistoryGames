@@ -29,6 +29,7 @@
 <script src="../../assets/vendor/phaser-3.80.1.min.js"></script>
 <script src="../../assets/games.js"></script>
 <script src="../../assets/scene-kit.js"></script>
+<script src="../../assets/feedback.js"></script>
 <script src="scene.js"></script>
 <script>
 (function () {
@@ -40,6 +41,7 @@
     scale: { mode: Phaser.Scale.FIT, autoCenter: Phaser.Scale.CENTER_BOTH }
   });
   game.scene.add(slug, GHG.scenes[slug], true, { game: entry });
+  GHG.feedback.show(entry); // thumbs up / down under the game
   // Field-trip links (plain links, new tab), from the catalog entry.
   var ul = document.getElementById("refs");
   (entry.references || []).forEach(function (r) {

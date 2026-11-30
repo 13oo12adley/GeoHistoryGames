@@ -9,6 +9,8 @@
   - Start, play, finish. When the run is over, the scene calls GHG.finish(this, { won: true|false, summary: "..." }).
     The hub then stops the scene and offers "Play again" or another journey.
     GHG.finish(this, { cancelled: true }) returns to the hub without a "Journey complete" screen.
+  - Every game gets the shared thumbs up / thumbs down bar (assets/feedback.js) under the stage.
+    Scenes don't draw their own; hub.js and play.html pages show it. Just call GHG.finish when done.
   - No accounts, no saving, no streaks. A scene keeps all its state in itself and starts fresh every time.
   - The canvas is 960 x 600; Phaser scales it to fit the page.
 */

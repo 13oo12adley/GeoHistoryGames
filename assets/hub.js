@@ -1,7 +1,7 @@
 /*
   Era hub: lists the games in one era and launches each as a Phaser scene in one shared canvas.
   Expects <body data-era="..."> and a <div id="game"> stage. Load order:
-  phaser -> games.js -> scene-kit.js -> hub.js
+  phaser -> games.js -> scene-kit.js -> feedback.js -> hub.js
 */
 (function () {
   var D = window.GHG;
@@ -80,6 +80,7 @@
   phaser.events.on("ghg:finish", function (key, result) {
     stopCurrent();
     phaser.scene.start("hub-idle", { finished: !(result && result.cancelled), summary: result && result.summary });
+    if (D.feedback && result && !result.cancelled) D.feedback.ask();
     current = null;
     renderList();
   });
@@ -114,6 +115,7 @@
       current = slug;
       renderList();
       renderInfo(g);
+      if (D.feedback) D.feedback.show(g);
       try { history.replaceState(null, "", location.pathname + "?game=" + slug); } catch (e) {}
     });
     document.getElementById("game").scrollIntoView({ behavior: "smooth", block: "nearest" });

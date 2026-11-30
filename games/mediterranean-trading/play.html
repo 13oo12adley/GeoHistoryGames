@@ -25,6 +25,7 @@
 <script src="../../assets/vendor/phaser-3.80.1.min.js"></script>
 <script src="../../assets/games.js"></script>
 <script src="../../assets/scene-kit.js"></script>
+<script src="../../assets/feedback.js"></script>
 <script src="scene.js"></script>
 <script>
 (function () {
@@ -36,6 +37,7 @@
     scale: { mode: Phaser.Scale.FIT, autoCenter: Phaser.Scale.CENTER_BOTH }
   });
   game.scene.add(slug, GHG.scenes[slug], true, { game: entry });
+  GHG.feedback.show(entry); // thumbs up / down under the game
   window.ghgGame = game; // handy for testing from the browser console
   // "Back to the journeys" on this page goes to the era hub.
   game.events.on("ghg:finish", function () { location.href = "../../eras/ancient/?game=" + slug; });
