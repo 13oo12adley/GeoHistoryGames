@@ -6,7 +6,9 @@
   that buys much of its food from overseas, is losing ships faster than it can build them.
   You plan the crossings from the Admiralty's plotting room: which ships sail together in
   convoys, which destroyers guard them, which route they take, and what they carry. Time only
-  moves when you press "Dispatch Convoys & Advance Week".
+  moves when you press Dispatch: each turn sends your plan to sea for a fortnight (two weeks).
+  The campaign runs from 1 February to the end of August 1917: Germany's admirals promised the
+  Kaiser that U-boats would starve Britain out within five months, before the 1917 harvest.
 
   This file has two halves:
     1. The rules (plain JavaScript, no Phaser). They also run in Node for balance tests:
@@ -26,7 +28,8 @@
 
   // Every number a designer might want to tune lives here.
   var RULES = {
-    weeks: 36,                 // 1 Feb 1917 to early October 1917
+    weeks: 30,                 // 1 February to the end of August 1917: Germany's five-month deadline, and Britain's harvest
+    turnWeeks: 2,              // each Dispatch sends the plan to sea for a fortnight
     shipTons: 6000,            // cargo tons carried by one merchant ship
     need: 650000,              // tons Britain needs to bring in each week (see the history notes)
     share: { grain: 0.40, steel: 0.25, oil: 0.15, munitions: 0.20 },
@@ -34,7 +37,7 @@
     startMorale: 70,
     startTrust: 25,
     startEscorts: 6,
-    basePool: 128,             // merchant ships ready to sail each week
+    basePool: 125,             // merchant ships ready to sail each week
     poolLossPerSunk: 0.18,      // each ship sunk shrinks the weekly pool a little, for good
     poolBuildFrom: 14,         // from May, new ships (many built in America) join the pool
     poolBuildPerWeek: 1.0,
@@ -51,6 +54,9 @@
     fogFind: 0.6,
     zigzagHit: 0.7, tightHit: 0.85, dazzleHit: 0.9,
     escortDamage: 0.08, repairWeeks: 3,
+    kiteFind: 0.85,            // kite balloons: convoys are a little harder to surprise
+    qshipHelp: 0.85,           // Q-ships: ships sailing alone a little safer while they hunt
+    harvestFrom: 28, harvestFood: 0.3,
     stragglerRisk: 0.3,
     // independents (ships sailing alone)
     patrolHelp: 0.012, patrolHelpMax: 0.12,
@@ -113,39 +119,114 @@
   var DOC = {};
   DOCTRINE.forEach(function (d) { DOC[d.id] = d; });
 
-  // History, week by week. Shown in the news when that week begins.
+  // History, week by week. Shown in the news at the start of the fortnight that contains that week.
+  // pic: a picture in img/ (see img/CREDITS.md).
   var EVENTS = {
-    1: { title: "Unrestricted submarine warfare", text: "From 1 February 1917, German U-boats may sink any ship near Britain without warning, even ships from neutral countries. Germany's admirals believe they can starve Britain out in about five months." },
-    5: { title: "The French coal convoys", text: "Since February, colliers carrying coal across the Channel to France have sailed in small guarded groups. Very few have been sunk. Some officers start to wonder: would convoys work in the Atlantic too?" },
-    10: { title: "America declares war", text: "On 6 April 1917, the United States declares war on Germany. U-boats sinking American ships was one of the main reasons. American help will take months to arrive." },
-    11: { title: "The worst month", text: "April 1917 is the worst month of the whole war at sea: U-boats sink about 860,000 tons of ships around the world. The Admiralty worries Britain has only about six weeks of wheat left." },
-    12: { title: "The Admiralty's wrong count", text: "Commander Reginald Henderson checks the numbers. The Admiralty said 2,500 ships a week came and went, far too many to escort. But that count included small coastal boats. Only about 120 to 140 ocean-going ships a week arrive. Convoys are possible after all! (Admiralty trust +8)",
+    5: { title: "The French coal convoys", pic: "coal",
+      text: "Since February, colliers carrying coal across the Channel to France have sailed in small guarded groups. Very few have been sunk. Some officers start to wonder: would convoys work in the Atlantic too?" },
+    10: { title: "America declares war", pic: "wilson",
+      text: "On 2 April 1917, President Woodrow Wilson asks Congress to declare war on Germany, and it does so on 6 April. U-boats sinking American ships was one of the main reasons. American help will take months to arrive." },
+    11: { title: "The worst month", pic: "sinking",
+      text: "April 1917 is the worst month of the whole war at sea: U-boats sink about 860,000 tons of ships. The Admiralty fears Britain has only about six weeks of wheat left." },
+    12: { title: "The Admiralty's wrong count", pic: "convoy",
+      text: "Commander Reginald Henderson checks the numbers. The Admiralty said 2,500 ships a week came and went, far too many to escort. But that count included small coastal boats. Only about 120 to 140 ocean-going ships a week arrive. Convoys are possible after all! (Admiralty trust +8)",
       run: function (s) { s.trust += 8; } },
-    13: { title: "Convoy trials approved", text: "On 27 April 1917, the First Sea Lord, Admiral Jellicoe, agrees to try convoys. Three days later Prime Minister Lloyd George visits the Admiralty to push for them. You may now run 2 convoys a week, of up to 24 ships each.",
+    13: { title: "Convoy trials approved", pic: "jellicoe",
+      text: "On 27 April 1917, the First Sea Lord, Admiral Jellicoe, agrees to try convoys. Three days later Prime Minister Lloyd George visits the Admiralty to push for them. You may now run 2 convoys, of up to 24 ships each.",
       run: function (s) { s.approved = true; } },
-    14: { title: "US destroyers reach Queenstown", text: "On 4 May 1917, six American destroyers steam into Queenstown, Ireland, after a stormy crossing. When asked when they can start, their commander, Joseph Taussig, says they will be ready as soon as they have refuelled. (+6 escorts)",
+    14: { title: "US destroyers reach Queenstown", pic: "queenstown",
+      text: "On 4 May 1917, six American destroyers steam into Queenstown, Ireland, after a stormy crossing. When asked when they can start, their commander, Joseph Taussig, says they will be ready as soon as they have refuelled. (+6 escorts)",
       run: function (s) { s.escorts += 6; } },
-    16: { title: "The first ocean convoy arrives", text: "The first test convoy left Gibraltar on 10 May 1917. On 22 May it reaches Britain safely, guarded on the last stretch by escorts and a flying boat." },
-    17: { title: "Convoys from America", text: "On 24 May 1917, the first convoy leaves Hampton Roads, Virginia, for Britain. Every ship arrives except one straggler that fell behind and was torpedoed. Soon convoys also leave from New York, Halifax and Sydney, Nova Scotia." },
-    23: { title: "More American destroyers", text: "Through the summer of 1917, more American destroyers cross the Atlantic to work from Queenstown alongside the Royal Navy. (+4 escorts)",
+    16: { title: "The first ocean convoy arrives", pic: "convoy2",
+      text: "The first test convoy left Gibraltar on 10 May 1917. On 22 May it reaches Britain safely, guarded on the last stretch by escorts and a flying boat." },
+    17: { title: "Convoys from America", pic: "destroyer",
+      text: "On 24 May 1917, the first convoy leaves Hampton Roads, Virginia, for Britain. Every ship arrives except one straggler that fell behind and was torpedoed. Soon convoys also leave from New York, Halifax and Sydney, Nova Scotia." },
+    20: { title: "American soldiers sail for France", pic: "troops",
+      text: "On 14 June 1917, the first troopships carrying American soldiers leave New York, guarded by US warships. They land at Saint-Nazaire, France, on 26 June. Over the next year, about two million more will follow." },
+    23: { title: "More American destroyers", pic: "queenstown",
+      text: "Through the summer of 1917, more American destroyers cross the Atlantic to work from Queenstown alongside the Royal Navy. (+4 escorts)",
       run: function (s) { s.escorts += 4; } },
-    27: { title: "The Battle of Passchendaele", text: "On 31 July 1917, the British army attacks near Ypres in Belgium. The battle will last until November. The army needs huge numbers of shells." },
-    29: { title: "Britain's own harvest", text: "Farmers ploughed up extra fields in the spring to grow more wheat at home. As the harvest comes in, the food reserve gets a boost every week until late September." },
-    33: { title: "Sloops join the escorts", text: "New escort ships built in British yards over the summer join the convoy escorts. (+2 escorts)",
+    25: { title: "Sloops join the escorts", pic: "dazzle",
+      text: "New escort ships built in British yards join the convoy escorts. Some are painted in bold dazzle stripes. (+2 escorts)",
       run: function (s) { s.escorts += 2; } },
-    36: { title: "The last week of the campaign", text: "U-boats are still at sea, and the war will go on until November 1918. But losses each month are now well below the April peak, because most ocean-going ships sail in convoy." }
+    27: { title: "The Battle of Passchendaele", pic: "passchendaele",
+      text: "On 31 July 1917, the British army attacks near Ypres in Belgium. The battle will last until November, in deep mud. The army needs huge numbers of shells." },
+    28: { title: "The harvest comes in", pic: "landarmy",
+      text: "Farmers, and the women of the new Women's Land Army, ploughed extra fields in the spring to grow more food at home. As the harvest comes in, the food reserve gets a boost every week. Germany's admirals promised to starve Britain before this harvest. Hold on to the end of August!" }
   };
 
+  // "From history" facts. Each game shuffles them and shows each one once, never repeated.
   var FACTS = [
-    "In convoy, merchant ships sailed in several side-by-side columns, about 500 meters apart, with escorts around the outside.",
+    "In a convoy, merchant ships sailed in several side-by-side columns, a few hundred metres apart, with escorts around the outside.",
     "A U-boat in 1917 could only travel about 7 knots underwater, and only for a short time before its batteries ran down. It had to get ahead of a convoy and wait.",
     "Room 40 was the Admiralty's secret code-breaking office. It read German naval radio messages, and radio direction-finding stations worked out where U-boats were from their signals.",
-    "Depth charges were drums of explosive that sank and blew up at a set depth. In 1917 British factories made more and more of them each month.",
+    "Depth charges were drums of explosive that sank and blew up at a set depth. Early in 1917 an escort carried only a few. By 1918, escorts carried dozens.",
     "The painter Norman Wilkinson invented dazzle camouflage in 1917. Wild stripes did not hide a ship, but made it hard to tell which way it was heading.",
-    "A U-boat could only carry about 10 to 12 torpedoes, so many attacks on ships sailing alone were made with the U-boat's deck gun.",
-    "Ships in convoy were sometimes lost even with no U-boat near, by colliding in fog or at night with no lights showing.",
-    "The 'bread lines' in Britain grew in 1917. Rationing of sugar, meat and butter began in 1918."
+    "A U-boat carried only a small number of torpedoes, so many attacks on ships sailing alone were made with the U-boat's deck gun instead.",
+    "Ships in convoy were sometimes lost with no U-boat near, by colliding in fog or at night with no lights showing.",
+    "Food got scarce in Britain in 1917, and queues for bread and potatoes grew. Rationing of sugar, meat and butter began in 1918.",
+    "In January 1917 Room 40 decoded the Zimmermann Telegram, a secret German offer to help Mexico win back Texas, New Mexico and Arizona. It helped bring America into the war.",
+    "Q-ships were warships disguised as old merchant ships. When a U-boat surfaced to sink one with its gun, hidden guns appeared and fired back.",
+    "Early hydrophones were simple underwater microphones. To use one, an escort often had to stop its own engines so it could hear.",
+    "In May 1915 a U-boat sank the liner Lusitania. 1,198 people died, 128 of them American, and Americans were furious with Germany.",
+    "Germany had over 100 U-boats in early 1917, but only about a third of them were out hunting at any one time. The rest were travelling or being repaired.",
+    "Some escorts towed kite balloons high above the sea. A lookout in the basket could spot a U-boat or its periscope from much farther away.",
+    "U-boats hated aircraft. Of all the convoy ships sunk by U-boats in the war, only five were lost while an aircraft was helping to guard the convoy.",
+    "Ships trading between Britain and the Netherlands sailed in guarded groups from 1916. In 1,861 crossings after February 1917, only six were lost.",
+    "Convoys between Britain and Norway began in April 1917, carrying coal one way and timber, iron ore and food the other.",
+    "The Women's Land Army was set up in 1917. Thousands of women ploughed, milked and harvested to replace farm workers who had gone to war.",
+    "On 2 May 1917, King George V issued a proclamation asking every family to eat less bread, so the wheat would last.",
+    "A convoy could only go as fast as its slowest ship. Fast ships often sailed alone, because U-boats found it hard to catch them.",
+    "Each convoy had a commodore, often a retired admiral, who sailed on one of the merchant ships and gave the orders to the whole group.",
+    "Ships in convoy kept their radios quiet, because the enemy could find a ship by listening to its signals. They talked with flags and signal lamps instead.",
+    "Coal-burning ships made thick smoke that could be seen from far away. Captains were told to make as little smoke as possible.",
+    "About 15,000 British merchant sailors died in the First World War. Many have no grave but the sea, and are remembered at Tower Hill in London.",
+    "Being on a U-boat was very dangerous too. Germany lost about half of its U-boats in the war, and about 5,000 U-boat sailors died."
   ];
+
+  // Choices that come up every other fortnight. Each comes up once per game.
+  var DECISIONS = [
+    { id: "bread", title: "Eat less bread", pic: "bread", from: 7,
+      text: "The Food Controller wants posters, sermons and a royal proclamation asking families to eat less bread. It would make the wheat last longer, but people are tired and hungry already.",
+      options: [
+        { label: "Back the campaign", run: function (s) { s.food += 0.6; s.morale = clamp(s.morale - 3, 0, 100); return "Families cut back. Food reserve +0.6 weeks, morale -3."; } },
+        { label: "Leave it alone", run: function () { return "No campaign this time."; } }
+      ] },
+    { id: "fleet", title: "The Grand Fleet wants its destroyers", pic: "grandfleet", from: 5,
+      text: "Admiral Beatty fears the German fleet may come out to fight. He asks for 2 of your destroyers back for the next fortnight.",
+      options: [
+        { label: "Send 2 escorts back for a fortnight", run: function (s) { s.away = 2; s.trust += 5; return "2 escorts return to the Grand Fleet for a fortnight. The Sea Lords approve (trust +5)."; } },
+        { label: "Keep them on convoy duty", run: function (s) { s.trust = Math.max(0, s.trust - 5); return "You keep your escorts. Beatty is not pleased (trust -5)."; } }
+      ] },
+    { id: "troops", title: "Troopships for France", pic: "troops", from: 19,
+      text: "American soldiers are crossing to France. The US Navy asks you to lend 2 escorts for the next fortnight to guard their troopships on the last, most dangerous stretch.",
+      options: [
+        { label: "Lend 2 escorts for a fortnight", run: function (s) { s.away = 2; s.trust += 6; s.morale = clamp(s.morale + 4, 0, 100); return "The troopships arrive safely. Trust +6, morale +4."; } },
+        { label: "Say you can't spare them", run: function (s) { s.trust = Math.max(0, s.trust - 4); return "The Americans find other escorts. Trust -4."; } }
+      ] },
+    { id: "neutral", title: "Neutral ships stay in port", pic: "harbour", to: 18,
+      text: "After so many sinkings, captains from neutral countries like Norway and the Netherlands are afraid to sail to Britain. They are waiting in American ports.",
+      options: [
+        { label: "Promise them places in convoys", run: function (s) { s.poolBonus = 10; return "The neutral captains agree to sail. +10 ships ready this fortnight."; } },
+        { label: "Let them wait", run: function (s) { s.poolBonus = -10; return "They stay in port. 10 fewer ships ready this fortnight."; } }
+      ] },
+    { id: "qship", title: "The Q-ship plan", pic: "qship", from: 3,
+      text: "A captain wants to send out Q-ships: warships disguised as old merchant ships, with hidden guns. U-boats would be warier about surfacing near lone ships. It costs 8 Admiralty trust.",
+      options: [
+        { label: "Back the Q-ships (8 trust)", ok: function (s) { return s.trust >= 8; }, why: "You need 8 Admiralty trust.",
+          run: function (s) { s.trust -= 8; s.qship = 3; return "Q-ships sail. For the next 2 fortnights, ships sailing alone are a little safer."; } },
+        { label: "Not worth the risk", run: function () { return "No Q-ships this time."; } }
+      ] },
+    { id: "kite", title: "Kite balloons", pic: "kite", from: 11,
+      text: "An inventor offers kite balloons that escorts can tow high above the sea. A lookout in the basket can spot U-boats from far away. It costs 10 Admiralty trust.",
+      options: [
+        { label: "Buy kite balloons (10 trust)", ok: function (s) { return s.trust >= 10; }, why: "You need 10 Admiralty trust.",
+          run: function (s) { s.trust -= 10; s.kite = true; return "Kite balloons go up. From now on, U-boats find it harder to surprise your convoys."; } },
+        { label: "No thanks", run: function () { return "No balloons."; } }
+      ] }
+  ];
+  var DECISION = {};
+  DECISIONS.forEach(function (d) { DECISION[d.id] = d; });
 
   function rand(rng, n) { return Math.floor(rng() * n); }
   function makeRng(seed) { // small seeded generator, for tests
@@ -169,6 +250,12 @@
   var MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
   function weekDate(w) { return new Date(Date.UTC(1917, 1, 1 + 7 * (w - 1))); }
   function dateLabel(w) { var d = weekDate(w); return d.getUTCDate() + " " + MONTHS[d.getUTCMonth()] + " 1917"; }
+  // "1–14 February 1917", or "22 February – 7 March 1917" for a fortnight starting in week w.
+  function rangeLabel(w, n) {
+    var a = weekDate(w), b = weekDate(w); b.setUTCDate(b.getUTCDate() + 7 * (n || RULES.turnWeeks) - 1);
+    if (a.getUTCMonth() === b.getUTCMonth()) return a.getUTCDate() + "–" + b.getUTCDate() + " " + MONTHS[a.getUTCMonth()] + " 1917";
+    return a.getUTCDate() + " " + MONTHS[a.getUTCMonth()] + " – " + b.getUTCDate() + " " + MONTHS[b.getUTCMonth()] + " 1917";
+  }
   function shortDate(w) { var d = weekDate(w); return d.getUTCDate() + " " + MONTHS[d.getUTCMonth()].slice(0, 3); }
   function threat(w) { return THREAT[weekDate(w).getUTCMonth()] || 0.07; }
   function threatScale(w) { return threat(w) / 0.10; }
@@ -186,9 +273,11 @@
       up: { hydro: false, depth: false, zigdrill: false, station: false, clearance: false, dazzle: false },
       sunkTotal: 0, landed: 0, convoys: [], decrypts: RULES.decrypts, signals: [], weather: {},
       urgent: "grain", report: null, over: null, rng: rng || Math.random, news: [],
+      away: 0, poolBonus: 0, qship: 0, kite: false, decided: [], facts: FACTS.slice(),
       stats: { convoyShips: 0, convoySunk: 0, aloneShips: 0, aloneSunk: 0, attacks: 0, uboats: 0,
         stragglers: 0, stragglersLost: 0, goodConvoys: 0, convoys: 0 }
     };
+    for (var i = s.facts.length - 1; i > 0; i--) { var j = rand(s.rng, i + 1); var t = s.facts[i]; s.facts[i] = s.facts[j]; s.facts[j] = t; }
     setupWeek(s);
     s.convoys.push(newConvoy(s, 0));
     return s;
@@ -199,9 +288,9 @@
   function maxShips(s) { return s.approved ? (s.up.clearance ? 32 : 24) : RULES.smallMax; }
   function pool(s) {
     var p = RULES.basePool - s.sunkTotal * RULES.poolLossPerSunk + Math.max(0, s.week - RULES.poolBuildFrom) * RULES.poolBuildPerWeek;
-    return Math.max(RULES.poolMin, Math.round(p));
+    return Math.max(RULES.poolMin, Math.round(p)) + (s.poolBonus || 0);
   }
-  function available(s) { return Math.max(0, s.escorts - s.repair.length - s.oilShort); }
+  function available(s) { return Math.max(0, s.escorts - s.repair.length - s.oilShort - s.away); }
   function convoyShips(s) { return s.convoys.reduce(function (a, c) { return a + c.ships; }, 0); }
   function assigned(s) { return s.convoys.reduce(function (a, c) { return a + c.escorts; }, 0); }
   function freeEscorts(s) { return available(s) - assigned(s); }
@@ -262,7 +351,7 @@
   function decode(s, i) {
     var g = s.signals[i];
     if (!g || g.known) return "Already decoded.";
-    if (s.decrypts <= 0) return "Room 40's code-breakers have no time left this week. They get " + RULES.decrypts + " more next week.";
+    if (s.decrypts <= 0) return "Room 40's code-breakers have no time left this fortnight. They get " + RULES.decrypts + " more next fortnight.";
     s.decrypts -= 1;
     g.known = true;
     return null;
@@ -346,6 +435,7 @@
     var patrol = Math.max(0, freeEscorts(s));
     var p = threat(s.week) * (1 - Math.min(RULES.patrolHelpMax, patrol * RULES.patrolHelp));
     if (s.up.dazzle) p *= RULES.dazzleHit;
+    if (s.qship > 0) p *= RULES.qshipHelp;
     return p;
   }
   function oneIn(p) {
@@ -373,7 +463,10 @@
     if (m >= 6) pick = ["munitions", "munitions", "steel", "grain", "oil"]; // the Flanders offensive
     if (m === 5) pick = ["oil", "oil", "grain", "steel", "munitions"];     // the Navy's oil crisis
     s.urgent = pick[rand(rng, pick.length)];
-    // keep last week's plans, but inside this week's limits
+    clampPlans(s);
+  }
+  // Keep the player's plans, but inside this fortnight's limits.
+  function clampPlans(s) {
     var free = available(s);
     s.convoys = s.convoys.slice(0, maxConvoys(s));
     s.convoys.forEach(function (c) {
@@ -385,77 +478,70 @@
     while (convoyShips(s) > pool(s)) { var last = s.convoys[s.convoys.length - 1]; if (last.ships > 4) last.ships -= 1; else s.convoys.pop(); }
   }
 
-  function advance(s) {
-    if (s.over) return;
-    var rng = s.rng, rep = { week: s.week, urgentId: s.urgent, convoys: [], warn: [], lines: [], news: [] };
+  // One week at sea, with this turn's plan. Adds into the turn's report.
+  function resolveWeek(s, rep) {
+    var rng = s.rng;
     var shipsAlone = alone(s), patrol = Math.max(0, freeEscorts(s));
-    var got = { grain: 0, steel: 0, oil: 0, munitions: 0 }, sunkWeek = 0, slowTons = 0;
+    var got = { grain: 0, steel: 0, oil: 0, munitions: 0 }, sunkWeek = 0;
     var ts = threatScale(s.week);
 
     s.convoys.forEach(function (c, i) {
-      var r = { name: "Convoy " + "ABC".charAt(i), ships: c.ships, escorts: c.escorts, lane: c.lane, cargo: c.cargo, sunk: 0, strag: 0, stragLost: 0, attacked: false };
+      var r = rep.convoys[i];
+      var strag = 0, stragLost = 0, sunk = 0;
       if (gale(s, c.lane)) {
-        r.strag = isLarge(c) ? 1 + rand(rng, 3) : rand(rng, 2);
-        if (c.tight) r.strag = Math.floor(r.strag / 2);
-        r.strag = Math.min(r.strag, c.ships);
-        if (!(c.shepherd && c.escorts > 0)) r.stragLost = binom(rng, r.strag, Math.min(0.6, RULES.stragglerRisk * ts));
+        strag = isLarge(c) ? 1 + rand(rng, 3) : rand(rng, 2);
+        if (c.tight) strag = Math.floor(strag / 2);
+        strag = Math.min(strag, c.ships);
+        if (!(c.shepherd && c.escorts > 0)) stragLost = binom(rng, strag, Math.min(0.6, RULES.stragglerRisk * ts));
       }
       var g = signalOn(s, c.lane), zone = g && g.real ? RULES.zoneMult : 1;
-      if (rng() < findChance(s, c, zone)) {
-        r.attacked = true; s.stats.attacks++;
-        r.sunk = binom(rng, c.ships - r.strag, hitRate(s, c));
+      var find = findChance(s, c, zone) * (s.kite ? RULES.kiteFind : 1);
+      if (rng() < find) {
+        r.attacked++; s.stats.attacks++;
+        sunk = binom(rng, c.ships - strag, hitRate(s, c));
         var power = escortPower(s, guardEscorts(s, c));
-        if (rng() < Math.min(0.6, power * 0.05 * (s.up.depth ? 2 : 1))) { r.uboat = true; s.stats.uboats++; }
-        for (var e = 0; e < c.escorts; e++) if (rng() < RULES.escortDamage) { s.repair.push(RULES.repairWeeks); r.damaged = (r.damaged || 0) + 1; }
+        if (rng() < Math.min(0.6, power * 0.05 * (s.up.depth ? 2 : 1))) { r.uboat++; s.stats.uboats++; }
+        for (var e = 0; e < c.escorts; e++) if (rng() < RULES.escortDamage) { s.repair.push(RULES.repairWeeks); r.damaged++; }
       }
-      var lost = r.sunk + r.stragLost, arrived = c.ships - lost, delay = convoyDelay(s, c);
+      var lost = sunk + stragLost, arrived = c.ships - lost, delay = convoyDelay(s, c);
       var t = arrived * RULES.shipTons;
       if (c.cargo === "mixed") GOODS.forEach(function (g) { got[g.id] += t * (1 - delay) * RULES.share[g.id]; });
       else got[c.cargo] += t * (1 - delay);
-      slowTons += t * delay;
-      r.tons = Math.round(t * (1 - delay));
+      rep.slow += t * delay;
+      r.tons += Math.round(t * (1 - delay));
+      r.sunk += sunk; r.strag += strag; r.stragLost += stragLost; r.sailed += c.ships;
       sunkWeek += lost;
       s.stats.convoys++; s.stats.convoyShips += c.ships; s.stats.convoySunk += lost;
-      s.stats.stragglers += r.strag; s.stats.stragglersLost += r.stragLost;
+      s.stats.stragglers += strag; s.stats.stragglersLost += stragLost;
       var rate = lost / c.ships;
-      if (rate <= 0.05) { s.stats.goodConvoys++; s.trust += lost === 0 ? 4 : 3; r.trust = lost === 0 ? 4 : 3; }
-      else if (rate > 0.15) { s.trust = Math.max(0, s.trust - 3); r.trust = -3; }
-      rep.convoys.push(r);
+      if (rate <= 0.05) { s.stats.goodConvoys++; var tg = lost === 0 ? 4 : 3; s.trust += tg; r.trust += tg; }
+      else if (rate > 0.15) { s.trust = Math.max(0, s.trust - 3); r.trust -= 3; }
     });
 
-    var pAlone = threat(s.week) * (1 - Math.min(RULES.patrolHelpMax, patrol * RULES.patrolHelp)) * (s.up.dazzle ? RULES.dazzleHit : 1);
+    var pAlone = aloneRisk(s);
     var aloneSunk = binom(rng, shipsAlone, pAlone);
     var aloneTons = (shipsAlone - aloneSunk) * RULES.shipTons;
     GOODS.forEach(function (c) { got[c.id] += aloneTons * RULES.share[c.id]; });
     sunkWeek += aloneSunk;
     s.stats.aloneShips += shipsAlone; s.stats.aloneSunk += aloneSunk;
-    rep.alone = { ships: shipsAlone, sunk: aloneSunk, patrol: patrol };
+    rep.alone.ships += shipsAlone; rep.alone.sunk += aloneSunk; rep.alone.patrol = patrol;
 
     var total = 0, ratio = {};
-    GOODS.forEach(function (c) { total += got[c.id]; ratio[c.id] = got[c.id] / (RULES.need * RULES.share[c.id]); });
+    GOODS.forEach(function (c) { total += got[c.id]; rep.got[c.id] += got[c.id]; ratio[c.id] = got[c.id] / (RULES.need * RULES.share[c.id]); });
     s.landed += total;
     s.sunkTotal += sunkWeek;
-    rep.got = got; rep.ratio = ratio; rep.total = total; rep.sunk = sunkWeek; rep.slow = slowTons;
+    rep.total += total; rep.sunk += sunkWeek; rep.weeks += 1;
 
     // food
-    var food0 = s.food, df = clamp((ratio.grain - RULES.foodOk) * 3, -1.2, 0.5);
-    var mon = weekDate(s.week).getUTCMonth();
-    if (s.week >= 29 && mon <= 8) { df += 0.3; rep.harvest = true; }
+    var df = clamp((ratio.grain - RULES.foodOk) * 3, -1.2, 0.5);
+    if (s.week >= RULES.harvestFrom) { df += RULES.harvestFood; rep.harvest = true; }
     s.food = Math.round((s.food + df) * 10) / 10;
-    rep.food = [food0, s.food];
     // morale
-    var m0 = s.morale;
     var ind = (got.steel + got.munitions) / (RULES.need * (RULES.share.steel + RULES.share.munitions));
     var dm = clamp(Math.round((ind - RULES.industryOk) * 25), -5, 4);
-    if (ratio[s.urgent] >= 1) { dm += 3; s.trust += 2; rep.urgentMet = true; } else if (ratio[s.urgent] < 0.8) dm -= 2;
-    if (s.food < 2) { dm -= 3; rep.warn.push("Bread lines are growing: the food reserve is very low. (Morale -3)"); }
+    if (ratio[s.urgent] >= 1) { dm += 3; s.trust += 2; rep.urgentMet++; } else if (ratio[s.urgent] < 0.8) dm -= 2;
+    if (s.food < 2) { dm -= 3; rep.breadLines = true; }
     s.morale = clamp(s.morale + dm, 0, 100);
-    rep.morale = [m0, s.morale];
-    // oil
-    s.oilShort = ratio.oil < 0.55 ? 2 : ratio.oil < 0.8 ? 1 : 0;
-    if (s.oilShort) rep.warn.push("Fuel oil is short. Next week " + plural(s.oilShort, "destroyer") + " must stay in port with empty tanks.");
-    // repairs
-    s.repair = s.repair.map(function (w) { return w - 1; }).filter(function (w) { return w > 0; });
 
     // the end?
     var line = lineAt(s, s.week);
@@ -464,29 +550,84 @@
     else if (s.week >= RULES.lineFrom && s.landed < line) s.over = { won: false, reason: "line" };
     else if (s.week >= RULES.weeks) s.over = { won: true, reason: "held" };
     rep.line = line;
-
     s.week += 1;
+  }
+
+  // Dispatch: the plan sails for a fortnight (two weeks), then the next turn is set up.
+  function advance(s) {
+    if (s.over) return;
+    var rep = { week: s.week, urgentId: s.urgent, convoys: [], warn: [], news: [], weeks: 0,
+      got: { grain: 0, steel: 0, oil: 0, munitions: 0 }, total: 0, sunk: 0, slow: 0, urgentMet: 0,
+      alone: { ships: 0, sunk: 0, patrol: 0 }, food: [s.food, s.food], morale: [s.morale, s.morale] };
+    s.convoys.forEach(function (c, i) {
+      rep.convoys.push({ name: "Convoy " + "ABC".charAt(i), ships: c.ships, escorts: c.escorts, lane: c.lane, cargo: c.cargo,
+        sunk: 0, strag: 0, stragLost: 0, attacked: 0, uboat: 0, damaged: 0, tons: 0, trust: 0, sailed: 0 });
+    });
+    var start = s.week;
+    for (var k = 0; k < RULES.turnWeeks && !s.over; k++) resolveWeek(s, rep);
+    rep.need = RULES.need * rep.weeks;
+    rep.ratio = {};
+    GOODS.forEach(function (c) { rep.ratio[c.id] = rep.got[c.id] / (rep.need * RULES.share[c.id]); });
+    rep.food[1] = s.food; rep.morale[1] = s.morale;
+    if (rep.breadLines) rep.warn.push("Bread lines are growing: the food reserve is very low. (Morale falls each week.)");
+    // oil: judged over the whole fortnight
+    s.oilShort = rep.ratio.oil < 0.55 ? 2 : rep.ratio.oil < 0.8 ? 1 : 0;
+    if (s.oilShort) rep.warn.push("Fuel oil is short. Next fortnight " + plural(s.oilShort, "destroyer") + " must stay in port with empty tanks.");
+    // repairs, and anything that only lasted this fortnight
+    s.repair = s.repair.map(function (w) { return w - RULES.turnWeeks; }).filter(function (w) { return w > 0; });
+    s.away = 0; s.poolBonus = 0;
+    if (s.qship > 0) s.qship -= 1;
+    rep.fact = drawFact(s);
     s.report = rep;
     if (!s.over) {
-      var ev = EVENTS[s.week];
-      if (ev) { if (ev.run) ev.run(s); rep.news.push(ev); }
+      for (var w = start + 1; w <= s.week; w++) {
+        var ev = EVENTS[w];
+        if (ev) { if (ev.run) ev.run(s); rep.news.push(ev); }
+      }
+      rep.decision = pickDecision(s);
       setupWeek(s);
     }
     return rep;
   }
+
+  // "From history" facts: each one is shown once per game, never repeated.
+  function drawFact(s) { return s.facts.length ? s.facts.pop() : null; }
+
+  // A choice every other fortnight, to break up the routine. Each one comes up once per game.
+  function pickDecision(s) {
+    if (turnOf(s.week) % 2 !== 1 || turnOf(s.week) < 3) return null;
+    var pool = DECISIONS.filter(function (d) {
+      return s.decided.indexOf(d.id) < 0 && (!d.from || s.week >= d.from) && (!d.to || s.week <= d.to);
+    });
+    if (!pool.length) return null;
+    var d = pool[rand(s.rng, pool.length)];
+    s.decided.push(d.id);
+    return d.id;
+  }
+  function decide(s, optIndex) {
+    var rep = s.report, d = DECISION[rep.decision], o = d.options[optIndex];
+    if (o.ok && !o.ok(s)) return { ok: false, msg: o.why };
+    rep.decided = true;
+    rep.decisionResult = o.run(s);
+    clampPlans(s);
+    return { ok: true, msg: rep.decisionResult };
+  }
+  function turnOf(w) { return Math.floor((w - 1) / RULES.turnWeeks) + 1; }
+  function turns() { return Math.ceil(RULES.weeks / RULES.turnWeeks); }
+
   // The red Survival Line: what Britain must have landed by the end of week w.
   function lineAt(s, w) { return w >= RULES.lineFrom ? RULES.lineFrac * RULES.need * w : 0; }
 
   var Rules = {
     RULES: RULES, CARGO: CARGO, GOODS: GOODS, CARGO_BY: CARGO_BY, LANES: LANES, LANE: LANE, DOCTRINE: DOCTRINE, DOC: DOC,
-    EVENTS: EVENTS, FACTS: FACTS, makeRng: makeRng, newGame: newGame, advance: advance, setupWeek: setupWeek,
+    EVENTS: EVENTS, FACTS: FACTS, DECISIONS: DECISIONS, DECISION: DECISION, decide: decide, turnOf: turnOf, turns: turns, makeRng: makeRng, newGame: newGame, advance: advance, setupWeek: setupWeek,
     maxConvoys: maxConvoys, maxShips: maxShips, pool: pool, available: available, freeEscorts: freeEscorts,
     alone: alone, isLarge: isLarge, signalOn: signalOn, gale: gale, convoyShips: convoyShips,
     whyNotShips: whyNotShips, whyNotEscorts: whyNotEscorts, whyNotAddConvoy: whyNotAddConvoy, whyNotTight: whyNotTight,
     whyNotShepherd: whyNotShepherd, addConvoy: addConvoy, removeConvoy: removeConvoy, setShips: setShips, setEscorts: setEscorts,
     decode: decode, unknownSignals: unknownSignals, docCost: docCost, docDone: docDone, whyNotDoc: whyNotDoc, buyDoc: buyDoc,
     anyDocAffordable: anyDocAffordable, convoyRisk: convoyRisk, aloneRisk: aloneRisk, convoyDelay: convoyDelay, oneIn: oneIn,
-    knownZone: knownZone, threat: threat, dateLabel: dateLabel, shortDate: shortDate, lineAt: lineAt,
+    knownZone: knownZone, threat: threat, dateLabel: dateLabel, rangeLabel: rangeLabel, shortDate: shortDate, lineAt: lineAt,
     tons: tons, tonsLong: tonsLong, plural: plural
   };
 
@@ -497,6 +638,29 @@
   // 2. THE SCENE
   // =====================================================================
   var R = Rules;
+  // Pictures live next to this file, in img/. Credits and licenses: img/CREDITS.md.
+  var BASE = (document.currentScript && document.currentScript.src)
+    ? document.currentScript.src.replace(/[^\/?#]*([?#].*)?$/, "") : "../../games/" + SLUG + "/";
+  var PICS = {
+    uboat: { file: "uboat.jpg", caption: "A U-boat meets another German submarine at sea, about 1917. (US National Archives)" },
+    wilson: { file: "wilson.jpg", caption: "President Woodrow Wilson asks Congress to declare war on Germany, 2 April 1917." },
+    sinking: { file: "sinking.jpg", caption: "Sailors escape a ship torpedoed by a U-boat, about 1917. (US National Archives)" },
+    convoy: { file: "convoy.jpg", caption: "A convoy of dazzle-painted ships in the Channel. Painting by Norman Wilkinson, who invented dazzle paint. (IWM)" },
+    convoy2: { file: "convoy2.jpg", caption: "A convoy in the Channel, painted during the war. (Imperial War Museums)" },
+    jellicoe: { file: "jellicoe.jpg", caption: "Admiral Sir John Jellicoe, First Sea Lord, 1916. (James Russell and Sons)" },
+    queenstown: { file: "melville.jpg", caption: "The US Navy's USS Melville with American destroyers at Queenstown, Ireland. (US Navy)" },
+    destroyer: { file: "smoke.jpg", caption: "The destroyer HMS Henderson lays a smoke screen to hide a convoy, May 1918. (IWM Q 23359)" },
+    troops: { file: "troops.jpg", caption: "An American troopship in dazzle paint, 1917-1918. (US Air Force photo)" },
+    dazzle: { file: "convoy.jpg", caption: "Dazzle paint did not hide ships. Its jumbled stripes made it hard for a U-boat to judge a ship's speed and course. (Norman Wilkinson, IWM)" },
+    passchendaele: { file: "passchendaele.jpg", caption: "Australian soldiers cross the shattered Chateau Wood near Ypres, October 1917. (Frank Hurley)" },
+    landarmy: { file: "landarmy.jpg", caption: "Women of the Women's Land Army on a British farm. (Horace Nicholls, IWM Q 30679)" },
+    bread: { file: "landarmy.jpg", caption: "With men away at the war, the Women's Land Army helped Britain grow more of its own food. (Horace Nicholls, IWM)" },
+    grandfleet: { file: "smoke.jpg", caption: "A British destroyer at sea. The Grand Fleet kept about 100 destroyers in Scotland to guard its battleships. (IWM Q 23359)" },
+    harbour: { file: "convoy2.jpg", caption: "Merchant ships under escort in the Channel. (Imperial War Museums)" },
+    qship: { file: "uboat.jpg", caption: "A Q-ship looked like a helpless merchant ship, but hid guns to fight a U-boat that surfaced near it. (US National Archives)" },
+    kite: { file: "convoy.jpg", caption: "Escorts towed kite balloons above convoys so a lookout could spot U-boats from high up. (Norman Wilkinson, IWM)" },
+    coal: { file: "convoy2.jpg", caption: "Small convoys carried British coal across the Channel to France from early 1917. (Imperial War Museums)" }
+  };
   // The spec's palette, plus a few shades.
   var C = {
     paper: 0xeae2ce, paperDark: 0xd9cfb4, navy: 0x18314f, ink: 0x1f2429, brass: 0xb5892e,
@@ -542,6 +706,12 @@
   };
 
   class AtlanticConvoy extends Phaser.Scene {
+    preload() {
+      var self = this;
+      Object.keys(PICS).forEach(function (k) {
+        if (!self.textures.exists("ace-" + k)) self.load.image("ace-" + k, BASE + "img/" + PICS[k].file);
+      });
+    }
     create(data) {
       this.gameEntry = data && data.game;
       this.s = null;
@@ -593,12 +763,12 @@
       this.seen[v] = true;
       if (v === "plot") {
         this.modal = { kind: "note", title: "The Plotting Table", text:
-          "Chalk marks cover the great chart of the North Atlantic. About 120 merchant ships are ready to cross to Britain this week. Every ship you don't put in a convoy sails alone.\n\n" +
+          "Chalk marks cover the great chart of the North Atlantic. About 125 merchant ships a week are ready to cross to Britain. Every ship you don't put in a convoy sails alone.\n\n" +
           "Before you press Dispatch:\n" +
           "1. Visit the Admiralty Office. Room 40 can decode U-boat signals (the red rings on the chart).\n" +
           "2. Set up your convoy: how many ships, how many escorts, what they carry, and which route.\n" +
           "3. The gold bar at the top always tells you what to do next. Tap it to go there.\n\n" +
-          "Then press Dispatch Convoys & Advance Week." };
+          "Then press Dispatch. Your plan sails for a fortnight (two weeks), then you plan again." };
       } else {
         this.modal = { kind: "note", title: "Room 40 & the Admiralty Office", text:
           "Down the corridor from the plotting room, code-breakers in Room 40 read German radio messages. Upstairs, the Sea Lords decide how many destroyers you get.\n\n" +
@@ -735,7 +905,7 @@
       s.convoys.forEach(function (c, i) { if (room < 0 && c.escorts < R.RULES.maxEscorts) room = i; });
       if (free > 0 && room >= 0) return { view: "plot", sel: room, text: R.plural(free, "escort is", "escorts are") + " just patrolling: patrols rarely find U-boats. Put " + (free === 1 ? "it" : "them") + " with Convoy " + LETTER[room] };
       if (R.anyDocAffordable(s) && !this.officeSeenWeek) return { view: "office", text: "You have Admiralty trust to spend in the Admiralty Office" };
-      return { view: null, text: "Ready: press Dispatch Convoys & Advance Week" };
+      return { view: null, text: "Ready: press Dispatch to send the convoys out for the next fortnight" };
     }
     doStep(st) {
       if (st.view && st.view !== this.view) this.setView(st.view);
@@ -748,8 +918,8 @@
       var s = this.s, W = this.W, F = this.F, P = this.portrait, self = this, hh = this.layout().hud;
       this.box(0, 0, W, hh, C.navy);
       this.box(0, hh - 3, W, 3, C.brass);
-      this.T(14, 6, "ATLANTIC CONVOY 1917", F.tiny, CSS.brassLight, { bold: true, mono: true });
-      this.T(W - 14, 6, "Week " + Math.min(s.week, R.RULES.weeks) + " of " + R.RULES.weeks + " · " + R.dateLabel(Math.min(s.week, R.RULES.weeks)), F.tiny + 1, CSS.light, { bold: true, origin: [1, 0] });
+      if (!P) this.T(14, 6, "ATLANTIC CONVOY 1917", F.tiny, CSS.brassLight, { bold: true, mono: true });
+      this.T(W - 14, 6, "Fortnight " + Math.min(R.turnOf(s.week), R.turns()) + " of " + R.turns() + " · " + R.rangeLabel(Math.min(s.week, R.RULES.weeks - 1)), F.tiny + 1, CSS.light, { bold: true, origin: [1, 0] });
       var line = R.lineAt(s, s.week - 1);
       var chips = [
         { k: "Food reserve", v: s.food.toFixed(1) + " wks", bad: s.food < 2.5, frac: s.food / 8 },
@@ -796,7 +966,7 @@
         if (nudge) self.tweens.add({ targets: r, alpha: 0.7, duration: 700, yoyo: true, repeat: -1 });
       });
       var bx = P ? 12 : 12 + 2 * (tw + 8) + 4, bw = W - bx - 12;
-      this.btn(bx, P ? y + 66 : y + 9, bw, P ? 52 : th, "Dispatch Convoys & Advance Week  ▶", function () { self.doDispatch(); },
+      this.btn(bx, P ? y + 66 : y + 9, bw, P ? 52 : th, P ? "Dispatch Convoys: Next Fortnight  ▶" : "Dispatch Convoys & Advance 2 Weeks  ▶", function () { self.doDispatch(); },
         { fill: C.crimson, stroke: C.gold, strokeW: 3, size: F.btn });
       if (this.flash) {
         var msg = this.T(26, 0, this.flash, F.small, CSS.light, { bold: true, wrap: W - 80 });
@@ -928,7 +1098,7 @@
       var c = s.convoys[this.sel];
       var alone = R.alone(s);
       if (!c) {
-        this.T(x, y + 6, "No convoys this week. All " + alone + " ships will sail alone.\nAt the moment, about " + R.oneIn(R.aloneRisk(s)) + " ships sailing alone is sunk.", F.body, CSS.ink, { wrap: w });
+        this.T(x, y + 6, "No convoys this fortnight. All " + alone + " ships will sail alone.\nAt the moment, about " + R.oneIn(R.aloneRisk(s)) + " ships sailing alone is sunk.", F.body, CSS.ink, { wrap: w });
         return;
       }
       var labW = P ? 104 : 84, rh = P ? 52 : 34, gap = P ? 8 : 6, cx = x + labW, cw = w - labW;
@@ -1020,15 +1190,12 @@
         self.T(lx + 22, y + 8, head, F.small - 1, CSS.light, { bold: true });
         self.T(lx + 22, y + 8 + F.small + 4, body, F.tiny - 1, g.known ? (g.real ? "#ffb4a8" : "#9fe0d3") : "#d0d8e0", { wrap: lw - 170, bold: g.known });
         if (!g.known) {
-          var why = s.decrypts > 0 ? null : "Room 40's code-breakers have no time left this week. They get " + R.RULES.decrypts + " more next week.";
+          var why = s.decrypts > 0 ? null : "Room 40's code-breakers have no time left this fortnight. They get " + R.RULES.decrypts + " more next fortnight.";
           self.btn(lx + lw - 130, y + 10, 110, sh - 20, "Decode", function () { self.explain(R.decode(s, i)); }, { enabled: !why, why: why, fill: C.gold, color: CSS.ink, size: F.small - 1 });
         }
         y += sh + 8;
       });
-      if (!s.signals.length) this.T(lx + 22, y, "No signals this week.", F.small, CSS.light);
-      if (!P) {
-        this.T(lx + 12, bottom - 64, "From history: " + R.FACTS[(s.week + 1) % R.FACTS.length], F.tiny - 2, "#b8c4d2", { wrap: lw - 24 });
-      }
+      if (!s.signals.length) this.T(lx + 22, y, "No signals this fortnight.", F.small, CSS.light);
       // Doctrine & escort requests
       y = P ? top + 252 : top;
       this.box(rx, y, rw, bottom - y, C.white, 0.55, C.landEdge, 1);
@@ -1070,14 +1237,15 @@
         if (reasons.length) { this.modal = { kind: "ask", reasons: reasons }; return; }
       }
       this.modal = null;
-      var rep = R.advance(s);
-      this.officeSeenWeek = false;
-      this.animate(rep);
+      this.flash = "";
+      this.animate();
     }
 
     // Convoys sail across the chart, then the telegraph arrives.
-    animate(rep) {
-      var self = this;
+    // The chart keeps this fortnight's weather and signals until the ships arrive; only then is
+    // the fortnight played out and the next one set up behind the telegraph.
+    animate() {
+      var self = this, s = this.s;
       if (this.view !== "plot") { this.view = "plot"; }
       this.render();
       this.animating = true;
@@ -1095,9 +1263,13 @@
           });
         },
         onComplete: function () {
-          self.animating = false;
-          self.modal = { kind: "report", page: 1 };
-          self.refresh();
+          self.time.delayedCall(250, function () {
+            R.advance(s);
+            self.officeSeenWeek = false;
+            self.animating = false;
+            self.modal = { kind: "report", step: 0 };
+            self.refresh();
+          });
         }
       });
     }
@@ -1105,55 +1277,78 @@
     // ---------- cards ----------
     drawModal() {
       var W = this.W, H = this.H, P = this.portrait, m = this.modal;
-      var blocker = this.box(0, 0, W, H, 0x000000, 0.5);
+      var blocker = this.box(0, 0, W, H, 0x000000, 0.55);
       blocker.setInteractive();
-      var mw = P ? W - 28 : 800, mh = P ? H - 60 : H - 36;
-      if (m.kind === "ask") mh = P ? 660 : 440;
-      if (m.kind === "note") mh = P ? 860 : 500;
+      // Cards use bigger type than the plotting desk, so they are easy to read from a chair.
+      var desk = this.F;
+      this.F = P ? { title: 36, big: 29, body: 25, small: 23, tiny: 21, btn: 24 } : { title: 32, big: 25, body: 21, small: 19, tiny: 17, btn: 20 };
+      var mw = P ? W - 20 : W - 32, mh = P ? H - 24 : H - 20;
+      if (m.kind === "ask") mh = P ? 760 : 470;
       var mx = (W - mw) / 2, my = (H - mh) / 2;
       this.box(mx, my, mw, mh, C.paper, 1, C.ink, 3);
       this.box(mx + 7, my + 7, mw - 14, mh - 14, 0, 0, C.brass);
-      var card = { x: mx + 28, y: my + 24, w: mw - 56, bottom: my + mh - 22 };
+      var card = { x: mx + 26, y: my + 22, w: mw - 52, bottom: my + mh - 20 };
       if (m.kind === "intro") this.drawIntro(card);
       else if (m.kind === "note") this.drawNote(card);
       else if (m.kind === "ask") this.drawAsk(card);
       else if (m.kind === "report") this.drawReport(card);
       else if (m.kind === "end") this.drawEnd(card);
+      this.F = desk;
     }
     cardHeading(card, text, sub) {
       var F = this.F;
       var t = this.T(card.x, card.y, text, F.title, CSS.navy, { display: true, bold: true, wrap: card.w });
       var y = card.y + t.height + 2;
-      if (sub) { var st = this.T(card.x, y, sub, F.small, CSS.crimson, { bold: true, mono: true, wrap: card.w }); y += st.height + 2; }
+      if (sub) { var st = this.T(card.x, y, sub, F.tiny, CSS.crimson, { bold: true, mono: true, wrap: card.w }); y += st.height + 2; }
       this.box(card.x, y + 4, card.w, 2, C.brass);
-      return y + 14;
+      return y + 16;
     }
     cardMsg(card, y) {
       var m = this.modal;
       if (!m.msg) return;
-      var t = this.T(card.x + 12, y + 8, m.msg, this.F.small - 1, CSS.light, { bold: true, wrap: card.w - 24 });
+      var t = this.T(card.x + 12, y + 8, m.msg, this.F.small, CSS.light, { bold: true, wrap: card.w - 24 });
       var b = this.box(card.x, y, card.w, t.height + 16, C.ink, 0.95);
       t.setDepth(1); b.setDepth(0.5);
     }
+    // A historical picture, fitted into a box, with its caption and credit underneath.
+    // Returns the height used (0 if the picture is missing).
+    pic(key, x, y, w, h, opts) {
+      opts = opts || {};
+      var info = PICS[key];
+      if (!info || !this.textures.exists("ace-" + key)) return 0;
+      var img = this.add_(this.add.image(0, 0, "ace-" + key));
+      var k = Math.min(w / img.width, h / img.height);
+      img.setScale(k);
+      var iw = img.width * k, ih = img.height * k;
+      var ix = opts.left ? x : x + (w - iw) / 2;
+      img.setOrigin(0).setPosition(ix, y);
+      this.box(ix - 1, y - 1, iw + 2, ih + 2, 0, 0, C.ink, 2);
+      var cap = this.T(x, y + ih + 6, info.caption, this.F.tiny - 1, CSS.muted, { wrap: w, lineSpacing: 1 });
+      return ih + 6 + cap.height + 4;
+    }
 
     drawIntro(card) {
-      var F = this.F, self = this, P = this.portrait, bh = P ? 62 : 50;
+      var F = this.F, self = this, P = this.portrait, bh = P ? 66 : 52;
+      var picW = P ? card.w : 300, tw = P ? card.w : card.w - picW - 24;
       if (this.modal.page === 1) {
         var y = this.cardHeading(card, "Atlantic Convoy, 1917", "FEBRUARY 1917 · THE ADMIRALTY, LONDON");
+        if (P) y += this.pic("uboat", card.x, y, card.w, 260) + 6;
+        else this.pic("uboat", card.x + tw + 24, y, picW, 300);
         this.T(card.x, y, "Britain is an island. Much of its bread, and the steel, oil and shells it needs to fight the First World War, comes across the Atlantic by ship.\n\n" +
-          "On 1 February 1917, Germany orders its U-boats (submarines) to sink any ship near Britain without warning. By April they are sinking ships faster than Britain can build them, and the Admiralty fears there are only about six weeks of wheat left.\n\n" +
-          "Many admirals say convoys (merchant ships sailing together with warships to guard them) will only make bigger targets. You will find out if they are right.",
-          F.body, CSS.ink, { wrap: card.w, lineSpacing: 5 });
+          "On 1 February 1917, Germany orders its U-boats (submarines) to sink any ship near Britain without warning. Germany's admirals have promised the Kaiser that this will starve Britain into asking for peace within five months, before the 1917 harvest comes in.\n\n" +
+          "Many British admirals say convoys (merchant ships sailing together, guarded by warships) will only make bigger targets. You will find out if they are right.",
+          F.body, CSS.ink, { wrap: tw, lineSpacing: 5 });
         this.btn(card.x + card.w - 220, card.bottom - bh, 220, bh, "Next  ▶", function () { self.modal.page = 2; }, { fill: C.navy });
       } else {
-        var y2 = this.cardHeading(card, "Your job", "THE TRADE DIVISION · PLOTTING ROOM");
-        this.T(card.x, y2, "Each week about 120 merchant ships are ready to sail from North America. Britain needs about " + R.tonsLong(R.RULES.need) + " tons of cargo a week.\n\n" +
+        var y2 = this.cardHeading(card, "Your job: beat the five-month deadline", "THE TRADE DIVISION · PLOTTING ROOM");
+        this.T(card.x, y2, "Keep Britain fed and fighting until the end of August 1917. By then Germany's five months are up and Britain's own harvest is in, so the U-boat plan has failed.\n\n" +
+          "• Each turn is a fortnight (two weeks). About 125 merchant ships a week are ready to sail from North America.\n" +
           "• Put ships in convoys and give them destroyer escorts. You have only a few.\n" +
-          "• Choose each convoy's cargo and route. Room 40 code-breakers can tell you where U-boats wait.\n" +
-          "• Keep the food reserve above zero, keep morale up, and stay above the red Survival Line until October 1917.\n\n" +
+          "• Choose each convoy's cargo and route. Room 40's code-breakers can tell you where U-boats wait.\n" +
+          "• Don't let the food reserve or morale reach zero, and stay above the red Survival Line.\n\n" +
           "Nothing happens until you press Dispatch. Take your time.",
           F.body, CSS.ink, { wrap: card.w, lineSpacing: 5 });
-        var bw = P ? card.w - 150 : 320;
+        var bw = P ? card.w - 150 : 340;
         this.btn(card.x + card.w - bw, card.bottom - bh, bw, bh, "Enter the plotting room  ▶", function () { self.startGame(); }, { fill: C.crimson, stroke: C.gold, strokeW: 3 });
         this.btn(card.x, card.bottom - bh, 130, bh, "◀ Back", function () { self.modal.page = 1; }, { fill: C.paperDark, color: CSS.ink, stroke: C.landEdge });
       }
@@ -1167,20 +1362,20 @@
       var F = this.F, self = this, P = this.portrait, m = this.modal;
       var y = this.cardHeading(card, m.title, m.sub);
       this.T(card.x, y, m.text, F.body, CSS.ink, { wrap: card.w, lineSpacing: 5 });
-      var bh = P ? 60 : 48;
+      var bh = P ? 64 : 52;
       this.btn(card.x + card.w - 200, card.bottom - bh, 200, bh, "Got it", function () { self.modal = null; }, { fill: C.navy });
     }
     drawAsk(card) {
       var F = this.F, self = this, P = this.portrait, m = this.modal;
       var y = this.cardHeading(card, "Dispatch the convoys now?");
       this.T(card.x, y, "Before the ships sail, you might want to check:", F.body, CSS.ink, { wrap: card.w });
-      y += F.body + 18;
+      y += F.body + 20;
       m.reasons.forEach(function (r) {
-        var t = self.T(card.x + 24, y, r, F.body, CSS.ink, { wrap: card.w - 24 });
+        var t = self.T(card.x + 26, y, r, F.body, CSS.ink, { wrap: card.w - 26 });
         self.T(card.x, y, "•", F.body, CSS.crimson, { bold: true });
-        y += t.height + 10;
+        y += t.height + 12;
       });
-      var bh = P ? 62 : 52, bw = P ? card.w : (card.w - 16) / 2;
+      var bh = P ? 66 : 54, bw = P ? card.w : (card.w - 16) / 2;
       var st = this.nextStep();
       this.btn(card.x, card.bottom - (P ? bh * 2 + 12 : bh), bw, bh, st.view === "office" ? "Go to the Admiralty Office" : "Go back and fix it", function () {
         self.modal = null; self.doStep(st);
@@ -1189,110 +1384,179 @@
         { fill: C.paperDark, color: CSS.ink, stroke: C.landEdge });
     }
 
+    // The cards after a Dispatch, in order: the telegraph, then each news story, then a choice.
+    reportSteps() {
+      var s = this.s, rep = s.report, steps = [{ kind: "telegraph" }];
+      if (s.over) return steps.concat([{ kind: "end" }]);
+      rep.news.forEach(function (ev) { steps.push({ kind: "news", ev: ev }); });
+      if (rep.decision) steps.push({ kind: "decision" });
+      return steps;
+    }
+    nextReportStep() {
+      var steps = this.reportSteps(), m = this.modal, s = this.s;
+      m.step += 1; m.msg = "";
+      if (m.step >= steps.length) { this.modal = null; return; }
+      if (steps[m.step].kind === "end") this.modal = { kind: "end", won: s.over.won, reason: s.over.reason };
+    }
+    reportButton(card, label, fill) {
+      var self = this, P = this.portrait, bh = P ? 66 : 52, bw = P ? card.w : 360;
+      this.btn(card.x + card.w - bw, card.bottom - bh, bw, bh, label, function () { self.nextReportStep(); },
+        { fill: fill || C.navy, stroke: C.gold, strokeW: 3 });
+      return bh;
+    }
+    nextLabel() {
+      var steps = this.reportSteps(), n = steps[this.modal.step + 1], s = this.s;
+      if (!n) return "Plan " + R.rangeLabel(s.week) + "  ▶";
+      if (n.kind === "end") return "Continue  ▶";
+      if (n.kind === "news") return "Read the news  ▶";
+      return "A choice awaits  ▶";
+    }
+
     drawReport(card) {
+      var steps = this.reportSteps(), st = steps[this.modal.step];
+      if (st.kind === "news") return this.drawNews(card, st.ev);
+      if (st.kind === "decision") return this.drawDecision(card);
+      this.drawTelegraph(card);
+    }
+
+    drawNews(card, ev) {
+      var F = this.F, P = this.portrait, s = this.s;
+      var y = this.cardHeading(card, "News: " + ev.title, R.rangeLabel(s.week).toUpperCase());
+      var bh = P ? 66 : 52, picW = P ? card.w : 380, tw = P ? card.w : card.w - picW - 26;
+      if (P) y += this.pic(ev.pic, card.x, y, card.w, 360) + 8;
+      else this.pic(ev.pic, card.x + tw + 26, y, picW, card.bottom - bh - y - 60);
+      this.T(card.x, y, ev.text, F.body + 1, CSS.ink, { wrap: tw, lineSpacing: 6 });
+      this.reportButton(card, this.nextLabel(), C.crimson);
+    }
+
+    drawDecision(card) {
       var s = this.s, F = this.F, self = this, P = this.portrait, m = this.modal, rep = s.report;
-      var bh = P ? 60 : 48;
-      if (m.page === 2) {
-        var y2 = this.cardHeading(card, "News for week " + s.week, R.dateLabel(s.week).toUpperCase());
-        rep.news.forEach(function (ev) {
-          var t1 = self.T(card.x, y2, ev.title, F.big, CSS.crimson, { bold: true, display: true, wrap: card.w });
-          y2 += t1.height + 4;
-          var t2 = self.T(card.x, y2, ev.text, F.body, CSS.ink, { wrap: card.w, lineSpacing: 4 });
-          y2 += t2.height + 16;
-        });
-        this.btn(card.x + card.w - (P ? card.w : 320), card.bottom - bh, P ? card.w : 320, bh, "To the plotting table  ▶", function () { self.modal = null; },
-          { fill: C.navy, stroke: C.gold, strokeW: 3 });
+      var d = R.DECISION[rep.decision];
+      var y = this.cardHeading(card, d.title, "A CHOICE FOR THE ADMIRALTY");
+      var bh = P ? 66 : 54, picW = P ? card.w : 340, tw = P ? card.w : card.w - picW - 26;
+      if (P) y += this.pic(d.pic, card.x, y, card.w, 280) + 8;
+      else this.pic(d.pic, card.x + tw + 26, y, picW, 300);
+      var t = this.T(card.x, y, d.text, F.body, CSS.ink, { wrap: tw, lineSpacing: 5 });
+      y += t.height + 18;
+      if (rep.decided) {
+        var r = this.T(card.x, y, rep.decisionResult, F.body, CSS.teal, { bold: true, wrap: tw });
+        this.reportButton(card, this.nextLabel());
         return;
       }
-      var y = this.cardHeading(card, "Admiralty Telegraph", "WEEK " + rep.week + " · " + R.dateLabel(rep.week).toUpperCase());
+      d.options.forEach(function (o, i) {
+        var ok = !o.ok || o.ok(s);
+        self.btn(card.x, y, tw, bh, o.label, function () {
+          var res = R.decide(s, i);
+          if (!res.ok) m.msg = res.msg;
+        }, { enabled: ok, why: o.why, fill: i === 0 ? C.navy : C.grey, size: F.small });
+        y += bh + 12;
+      });
+      this.cardMsg({ x: card.x, w: tw }, y + 4);
+    }
+
+    // The Admiralty Telegraph: what happened this fortnight.
+    drawTelegraph(card) {
+      var s = this.s, F = this.F, self = this, P = this.portrait, rep = s.report;
+      var bh = P ? 66 : 52;
+      var y = this.cardHeading(card, "Admiralty Telegraph", R.rangeLabel(rep.week, rep.weeks).toUpperCase());
+      var picW = P ? card.w : 300, tw = P ? card.w : card.w - picW - 24;
+      // the picture matches what happened
+      var attacked = rep.convoys.some(function (r) { return r.attacked; });
+      var lostAlone = rep.alone.ships ? rep.alone.sunk / rep.alone.ships : 0;
+      var key = s.over && !s.over.won ? "bread" : lostAlone > 0.11 || !rep.convoys.length ? "sinking" : attacked ? "destroyer" : "convoy";
+      if (rep.week === 1) key = "convoy2";
       var size = F.small;
-      var bullet = function (text, color) {
-        var t = self.T(card.x + 20, y, text, size, color || CSS.ink, { wrap: card.w - 20 });
-        self.T(card.x, y, "•", size, color || CSS.crimson, { bold: true });
-        y += t.height + (P ? 8 : 5);
-      };
       // tonnage vs need, by cargo
-      var pct = Math.round((rep.total / R.RULES.need) * 100);
-      var lt0 = this.T(card.x, y, "LANDED: " + R.tonsLong(rep.total) + " tons of " + R.tonsLong(R.RULES.need) + " needed (" + pct + "%)", F.small, pct >= 100 ? CSS.teal : CSS.crimson, { bold: true, mono: true, wrap: card.w });
+      var pct = Math.round((rep.total / rep.need) * 100);
+      var lt0 = this.T(card.x, y, "LANDED: " + R.tonsLong(rep.total) + " tons of " + R.tonsLong(rep.need) + " needed (" + pct + "%)", F.tiny, pct >= 100 ? CSS.teal : CSS.crimson, { bold: true, mono: true, wrap: tw });
       y += lt0.height + 8;
-      var cols = P ? 2 : 4, cw = (card.w - (cols - 1) * 8) / cols, ch = P ? 54 : 50;
+      var cols = P ? 2 : 4, cw = (tw - (cols - 1) * 8) / cols, ch = F.tiny * 2 + 16;
       R.GOODS.forEach(function (cg, i) {
         var bx = card.x + (i % cols) * (cw + 8), by = y + Math.floor(i / cols) * (ch + 6);
         var r = rep.ratio[cg.id];
         self.box(bx, by, cw, ch, C.white, 0.7, r >= 1 ? C.teal : C.crimson, 2);
-        self.T(bx + 8, by + 4, cg.short + (cg.id === rep.urgentId ? " ★ urgent" : ""), F.tiny, CSS.ink, { bold: true });
-        self.T(bx + 8, by + 4 + F.tiny + 3, R.tons(rep.got[cg.id]) + " of " + R.tons(R.RULES.need * R.RULES.share[cg.id]) + (r >= 1 ? "  ✓" : ""), F.tiny, r >= 1 ? CSS.teal : CSS.crimson, { bold: true });
+        self.T(bx + 8, by + 4, cg.short + (cg.id === rep.urgentId ? " ★" : ""), F.tiny, CSS.ink, { bold: true });
+        self.T(bx + 8, by + 6 + F.tiny, R.tons(rep.got[cg.id]) + " of " + R.tons(rep.need * R.RULES.share[cg.id]) + (r >= 1 ? " ✓" : ""), F.tiny - 1, r >= 1 ? CSS.teal : CSS.crimson, { bold: true });
       });
       y += Math.ceil(4 / cols) * (ch + 6) + 6;
+      var bullet = function (text, color) {
+        var t = self.T(card.x + 22, y, text, size, color || CSS.ink, { wrap: tw - 22 });
+        self.T(card.x, y, "•", size, color || CSS.crimson, { bold: true });
+        y += t.height + (P ? 8 : 6);
+      };
       rep.convoys.forEach(function (r) {
         var lost = r.sunk + r.stragLost;
-        var txt = r.name + " (" + r.ships + " ships, " + R.plural(r.escorts, "escort") + ", " + R.LANE[r.lane].name + " route): ";
-        if (!r.attacked && !lost) txt += "arrived safely with " + R.tons(r.tons) + " tons of " + R.CARGO_BY[r.cargo].name.toLowerCase() + ".";
+        var txt = r.name + " (" + R.LANE[r.lane].name + " route, " + R.plural(r.escorts, "escort") + "): ";
+        if (!r.attacked && !lost) txt += "all " + r.sailed + " ships arrived safely.";
         else {
-          txt += r.attacked ? "a U-boat attacked. " : "";
-          txt += lost ? R.plural(lost, "ship") + " sunk" + (r.stragLost ? " (" + r.stragLost + " fell behind in the gale)" : "") + "." : "The escorts drove it off. No ships lost.";
+          if (r.attacked) txt += (r.attacked === 1 ? "a U-boat attacked. " : "U-boats attacked " + r.attacked + " times. ");
+          txt += lost ? R.plural(lost, "ship") + " of " + r.sailed + " sunk" + (r.stragLost ? " (" + r.stragLost + " fell behind in a gale)" : "") + "." : "The escorts drove them off. No ships lost.";
         }
-        if (r.strag && !r.stragLost) txt += " " + R.plural(r.strag, "straggler") + " got home safely.";
-        if (r.uboat) txt += " The escorts damaged a U-boat!";
-        if (r.damaged) txt += " " + R.plural(r.damaged, "escort") + " damaged (in repair 3 weeks).";
+        if (r.uboat) txt += " Your escorts damaged a U-boat!";
+        if (r.damaged) txt += " " + R.plural(r.damaged, "escort") + " damaged.";
         if (r.trust) txt += " (Trust " + (r.trust > 0 ? "+" : "") + r.trust + ")";
-        bullet(txt, lost > r.ships * 0.15 ? CSS.crimson : null);
+        bullet(txt, lost > r.sailed * 0.15 ? CSS.crimson : null);
       });
       var a = rep.alone;
       if (a.ships) bullet("Sailing alone: " + a.sunk + " of " + a.ships + " ships sunk" + (a.sunk ? " (" + R.oneIn(a.sunk / a.ships) + ")" : "") + "." +
-        (a.patrol ? " Your " + R.plural(a.patrol, "patrolling escort") + " found almost nothing." : ""), a.sunk / a.ships > 0.08 ? CSS.crimson : null);
-      if (rep.slow > 1000) bullet("Slower convoy crossings cost " + R.tons(rep.slow) + " tons (ships make fewer trips).", CSS.muted);
-      var fd = Math.round((rep.food[1] - rep.food[0]) * 10) / 10;
-      bullet("Food reserve " + (fd >= 0 ? "+" : "") + fd.toFixed(1) + " → " + rep.food[1].toFixed(1) + " weeks" + (rep.harvest ? " (the home harvest helped)" : "") +
-        ". Morale " + (rep.morale[1] - rep.morale[0] >= 0 ? "+" : "") + (rep.morale[1] - rep.morale[0]) + " → " + rep.morale[1] + "." +
-        (rep.urgentMet ? " Whitehall's urgent order was met (trust +2)." : ""), fd < 0 ? CSS.crimson : CSS.teal);
+        (a.patrol ? " Patrols found almost nothing." : ""), a.sunk / a.ships > 0.08 ? CSS.crimson : null);
+      var fd = Math.round((rep.food[1] - rep.food[0]) * 10) / 10, dm = rep.morale[1] - rep.morale[0];
+      bullet("Food reserve " + (fd >= 0 ? "+" : "") + fd.toFixed(1) + " → " + rep.food[1].toFixed(1) + " weeks" + (rep.harvest ? " (the harvest helped)" : "") +
+        ". Morale " + (dm >= 0 ? "+" : "") + dm + " → " + rep.morale[1] + "." + (rep.urgentMet ? " Urgent order met (trust +" + 2 * rep.urgentMet + ")." : ""), fd < 0 ? CSS.crimson : CSS.teal);
       rep.warn.forEach(function (l) { bullet(l, CSS.crimson); });
-      if (!P || y < card.bottom - 200) {
-        var fact = "From history: " + R.FACTS[rep.week % R.FACTS.length];
-        var ft = this.T(card.x, 0, fact, F.tiny, CSS.muted, { wrap: card.w - (P ? 0 : 340), lineSpacing: 2 });
-        ft.y = P ? card.bottom - bh - 14 - ft.height : card.bottom - ft.height;
-      }
-      if (s.over) {
-        this.btn(card.x + card.w - 240, card.bottom - bh, 240, bh, "Continue  ▶", function () {
-          self.modal = { kind: "end", won: s.over.won, reason: s.over.reason };
-        }, { fill: C.crimson, stroke: C.gold, strokeW: 3 });
-      } else if (rep.news.length) {
-        this.btn(card.x + card.w - (P ? card.w : 300), card.bottom - bh, P ? card.w : 300, bh, "Read the news  ▶", function () { m.page = 2; },
-          { fill: C.crimson, stroke: C.gold, strokeW: 3 });
+      // picture and the fortnight's fact
+      var factY;
+      if (P) {
+        var ph = Math.min(260, card.bottom - bh - 20 - y - 110);
+        if (ph > 120) y += this.pic(key, card.x, y + 4, card.w, ph) + 8;
+        factY = y;
       } else {
-        this.btn(card.x + card.w - (P ? card.w : 320), card.bottom - bh, P ? card.w : 320, bh, "Plan week " + s.week + "  ▶", function () { self.modal = null; },
-          { fill: C.navy, stroke: C.gold, strokeW: 3 });
+        var used = this.pic(key, card.x + tw + 24, card.y + 60, picW, 230);
+        factY = card.y + 60 + used + 8;
       }
+      if (rep.fact) {
+        var fw = P ? card.w : picW, fx = P ? card.x : card.x + tw + 24;
+        var lim = card.bottom - bh - 10 - factY;
+        var ft = this.T(fx, factY, "From history: " + rep.fact, F.tiny - 1, CSS.navy, { wrap: fw, lineSpacing: 2 });
+        if (ft.height > lim) ft.setFontSize(F.tiny - 4);
+      }
+      this.reportButton(card, this.nextLabel(), s.over ? C.crimson : C.navy);
     }
 
     drawEnd(card) {
       var s = this.s, F = this.F, self = this, P = this.portrait, m = this.modal, st = s.stats;
       var title = m.won ? "The lifeline held" : "Starved out";
-      var y = this.cardHeading(card, title, (m.won ? "OCTOBER 1917" : "WEEK " + (s.week - 1) + " · " + R.dateLabel(s.week - 1).toUpperCase()));
+      var lastWeek = Math.min(s.week - 1, R.RULES.weeks);
+      var y = this.cardHeading(card, title, m.won ? "END OF AUGUST 1917 · GERMANY'S FIVE MONTHS ARE UP" : R.dateLabel(lastWeek).toUpperCase());
+      var picW = P ? card.w : 300, tw = P ? card.w : card.w - picW - 24;
+      if (P) y += this.pic(m.won ? "landarmy" : "bread", card.x, y, card.w, 230) + 6;
+      else this.pic(m.won ? "landarmy" : "bread", card.x + tw + 24, y, picW, 300);
       var why = { food: "The food reserve ran out.", morale: "Morale collapsed: factories and docks went on strike.", line: "Too little cargo reached Britain: you fell below the red Survival Line." };
       var text = m.won
-        ? "Against the predictions of the old naval thinking, your Atlantic convoys kept Britain's lifeline open through the darkest months of 1917. With grain in the stores, oil in the fleet's tanks and American troops crossing safely, the U-boat gamble has failed."
-        : why[m.reason] + " Empty docks at Liverpool and bread lines across London tell the grim story. In this version of history, Britain is forced to ask for peace before American strength can reach Europe. (In real history, convoys came just in time.)";
-      var t = this.T(card.x, y, text, F.body, CSS.ink, { wrap: card.w, lineSpacing: 4 });
-      y += t.height + 12;
+        ? "Germany's admirals promised to starve Britain within five months. Those months are over, the harvest is in, and Britain is still fighting. Against the old naval thinking, your convoys kept the lifeline open. The U-boat gamble has failed."
+        : why[m.reason] + " Empty docks at Liverpool and bread lines across London tell the grim story. In this version of history, Britain is forced to ask for peace. (In real history, convoys came just in time.)";
+      var t = this.T(card.x, y, text, F.small, CSS.ink, { wrap: tw, lineSpacing: 4 });
+      y += t.height + 10;
       var cRate = st.convoyShips ? st.convoySunk / st.convoyShips : 0, aRate = st.aloneShips ? st.aloneSunk / st.aloneShips : 0;
       var pctTxt = function (r) { return (Math.round(r * 1000) / 10) + "%"; };
       this.T(card.x, y, "ADMIRALTY LEDGER", F.tiny, CSS.crimson, { bold: true, mono: true });
-      y += F.tiny + 8;
+      y += F.tiny + 6;
       var ledger = [
         "Ships in convoy: " + st.convoyShips + ", sunk " + st.convoySunk + " (" + pctTxt(cRate) + ")",
         "Ships sailing alone: " + st.aloneShips + ", sunk " + st.aloneSunk + " (" + pctTxt(aRate) + ")",
         "Cargo landed: " + R.tonsLong(s.landed) + " tons",
-        "U-boat attacks: " + st.attacks + " · U-boats damaged by your escorts: " + st.uboats,
-        "Food reserve " + s.food.toFixed(1) + " weeks · Morale " + s.morale + " · " + R.plural(s.escorts, "escort") + " at the end"
+        "U-boat attacks: " + st.attacks + " · U-boats damaged: " + st.uboats,
+        "Food " + s.food.toFixed(1) + " weeks · Morale " + s.morale + " · " + R.plural(s.escorts, "escort")
       ];
-      var lt = this.T(card.x, y, ledger.join("\n"), F.small, CSS.ink, { wrap: card.w, lineSpacing: 4 });
-      y += lt.height + 12;
-      this.T(card.x, y, "From history: of the ships that sailed in ocean convoys in 1917 and 1918, fewer than 1 in 100 were sunk. Ships sailing alone were sunk far more often. Convoys did not destroy the U-boats, but U-boats found it much harder to find ships, and harder still to attack them.",
-        F.small - 1, CSS.muted, { wrap: card.w, lineSpacing: 3 });
-      var bh = P ? 60 : 50, bw = P ? (card.w - 12) / 2 : 240;
-      var summary = m.won ? "Britain held on through October 1917 with " + R.tons(s.landed) + " tons landed"
-        : "Britain held on until " + R.dateLabel(s.week - 1);
+      var lt = this.T(card.x, y, ledger.join("\n"), F.tiny, CSS.ink, { wrap: tw, lineSpacing: 3 });
+      y += lt.height + 10;
+      var bh = P ? 66 : 52;
+      var after = "What happened next: U-boats kept fighting until November 1918, but convoys beat them. Of the 16,539 ships that crossed the Atlantic in convoy from May 1917 to the end of the war, only 154 were sunk: fewer than 1 in 100.";
+      var at = this.T(card.x, y, after, F.tiny - 1, CSS.navy, { wrap: tw, lineSpacing: 2 });
+      if (y + at.height > card.bottom - bh - 8) at.setFontSize(F.tiny - 4);
+      var bw = P ? (card.w - 12) / 2 : 240;
+      var summary = m.won ? "Britain held on to the end of August 1917 with " + R.tons(s.landed) + " tons landed"
+        : "Britain held on until " + R.dateLabel(lastWeek);
       this.btn(card.x, card.bottom - bh, bw, bh, "Play again", function () { self.scene.restart({ game: self.gameEntry }); }, { fill: C.crimson });
       this.btn(card.x + card.w - bw, card.bottom - bh, bw, bh, "Back to the journeys", function () { GHG.finish(self, { won: m.won, summary: summary }); }, { fill: C.navy });
     }
