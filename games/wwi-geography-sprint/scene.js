@@ -50,9 +50,9 @@
       labelsFor: ["spain", "portugal", "switzerland", "netherlands", "denmark", "norway", "sweden", "bulgaria", "greece"],
       tokens: [
         { id: "germany", label: "German Empire", fact: "The German Empire was united in 1871. In 1914 it reached from Alsace-Lorraine in the west to East Prussia in the east." },
-        { id: "austria-hungary", label: "Austria-Hungary", fact: "An empire of many peoples ruled from Vienna and Budapest. The killing of its heir, Archduke Franz Ferdinand, in Sarajevo set off the war." },
+        { id: "austria-hungary", label: "Austria-Hungary", fact: "Austria-Hungary was an empire of many peoples ruled from Vienna and Budapest. The killing of its heir, Archduke Franz Ferdinand, in Sarajevo set off the war." },
         { id: "russia", label: "Russian Empire", fact: "The largest country in the world. In 1914 the Tsar also ruled Finland, the Baltic lands and most of Poland." },
-        { id: "ottoman", label: "Ottoman Empire", fact: "Ruled from Constantinople, it held Anatolia, a corner of Europe in Thrace, and much of the Middle East. It joined the Central Powers in late 1914." },
+        { id: "ottoman", label: "Ottoman Empire", fact: "Ruled from Constantinople, it held Anatolia, a corner of Europe in Thrace and much of the Middle East. It joined the Central Powers in late 1914." },
         { id: "france", label: "France", fact: "France had lost Alsace-Lorraine to Germany in 1871 and wanted it back." },
         { id: "uk", label: "United Kingdom", fact: "In 1914 all of Ireland was part of the United Kingdom. Britain went to war when Germany invaded Belgium." },
         { id: "italy", label: "Italy", fact: "Italy was allied with Germany and Austria-Hungary, but it stayed out of the war in 1914 and joined the Allies in 1915." },
@@ -71,8 +71,8 @@
       tokens: [
         { id: "germany", label: "Germany", fact: "The Treaty of Versailles (1919) took land from Germany on every side. The Polish Corridor cut East Prussia off from the rest of the country." },
         { id: "poland", label: "Poland", fact: "Poland returned to the map in 1918, after 123 years divided between Russia, Prussia and Austria." },
-        { id: "czechoslovakia", label: "Czechoslovakia", fact: "Founded in 1918 from Bohemia, Moravia, Slovakia and Ruthenia, lands that had belonged to Austria-Hungary." },
-        { id: "austria", label: "Austria", fact: "All that was left of the old Habsburg heartland: a small republic with no coast." },
+        { id: "czechoslovakia", label: "Czechoslovakia", fact: "Czechoslovakia was founded in 1918 from Bohemia, Moravia, Slovakia and Ruthenia, lands that had belonged to Austria-Hungary." },
+        { id: "austria", label: "Austria", fact: "Austria was all that was left of the old Habsburg heartland: a small republic with no coast." },
         { id: "hungary", label: "Hungary", fact: "The Treaty of Trianon (1920) gave more than two-thirds of the old Kingdom of Hungary's land to its neighbors." },
         { id: "yugoslavia", label: "Yugoslavia", fact: "Founded in 1918 as the Kingdom of Serbs, Croats and Slovenes, joining Serbia and Montenegro with South Slav lands of Austria-Hungary. It took the name Yugoslavia in 1929." },
         { id: "soviet", label: "Soviet Russia", fact: "After the revolutions of 1917, Russia left the war. Civil war followed, and the Soviet Union was formed in December 1922." },
@@ -84,7 +84,7 @@
     },
     {
       n: 3, panels: ["west", "east", "italy"], time: 75,
-      name: "The Battle Fronts", date: "1914–1918", banner: "1914–1918: Frontlines & Armies",
+      name: "The Battle Fronts", date: "1914–1918", banner: "1914–1918: Front Lines & Armies",
       goal: "Deploy each army to its side of the front on three battle maps: the Western, Eastern and Italian fronts.",
       legend: [["allied", "Allies"], ["central", "Central Powers"]],
       tokens: [
@@ -95,7 +95,7 @@
         { id: "german-west", panel: "west", side: "central", label: "German Army (West)", short: "German",
           fact: "After the Battle of the Marne in 1914, German armies dug trenches across Belgium and northern France and held them for four years." },
         { id: "german-east", panel: "east", side: "central", label: "German Army (East)", short: "German",
-          fact: "In August 1914 the German army defeated a Russian invasion at Tannenberg in East Prussia." },
+          fact: "In August 1914 the German Army defeated a Russian invasion at Tannenberg in East Prussia." },
         { id: "ah-east", panel: "east", side: "central", label: "Austro-Hungarian Army (East)", short: "Austro-Hungarian",
           fact: "Austria-Hungary fought Russia across Galicia and the Carpathian Mountains." },
         { id: "russian", panel: "east", side: "allied", label: "Russian Imperial Army", short: "Russian",
@@ -148,7 +148,7 @@
           credit: "Edward N. Jackson, U.S. Army Signal Corps. Public domain.",
           source: "https://commons.wikimedia.org/wiki/File:Big_four.jpg" },
         { src: "l2-orpen.jpg",
-          caption: "The Signing of Peace in the Hall of Mirrors, Versailles, June 28, 1919, painted by William Orpen.",
+          caption: "\u201cThe Signing of Peace in the Hall of Mirrors, Versailles,\u201d painted by William Orpen, shows the treaty signing on June 28, 1919.",
           credit: "William Orpen, 1919. Imperial War Museums, via Google Arts & Culture. Public domain.",
           source: "https://commons.wikimedia.org/wiki/File:Orpen,_William_(Sir)_(RA)_-_The_Signing_of_Peace_in_the_Hall_of_Mirrors,_Versailles,_28th_June_1919_-_Google_Art_Project.jpg" }
       ],
@@ -751,7 +751,7 @@
         if (reg.id === tk.id || !reg.n) continue;
         if (inRegion(reg, mx, my)) {
           if (run.placed[reg.id]) return { ok: false, msg: "That's " + self.theName(reg.n) + ". Try again." };
-          return { ok: false, msg: "Not there. " + self.theName(tk.label).replace(/^t/, "T") + " doesn't go there. Try again." };
+          return { ok: false, msg: "That isn't where " + self.theName(tk.label) + " goes. Try again." };
         }
       }
       return null;
@@ -916,7 +916,7 @@
         ["Time left", clock(st.timeLeft)],
         ["Accuracy", st.acc + "%"]
       ];
-      if (best && !run.newBest) rows.push(["Your best today", best.placed + " / " + L.tokens.length + ", " + clock(best.timeLeft) + " left"]);
+      if (best && !run.newBest) rows.push(["Your best this visit", best.placed + " / " + L.tokens.length + ", " + clock(best.timeLeft) + " left"]);
       rows.forEach(function (r) {
         self.T(c.x + 50, y, r[0], P ? 22 : 20, CSS.muted, { depth: D });
         self.T(c.x + c.w - 50, y, r[1], P ? 22 : 20, CSS.ink, { bold: true, origin: [1, 0], depth: D });
@@ -931,9 +931,9 @@
         { fill: C.allied, size: P ? 20 : 18, depth: D });
       by -= bh + 12;
       var last = this.levelIdx === LEVELS.length - 1;
-      this.btn(c.x + 20, by, bw, bh, "Retry Level", function () { self.startLevel(self.levelIdx, true); },
+      this.btn(c.x + 20, by, bw, bh, "Retry level", function () { self.startLevel(self.levelIdx, true); },
         { fill: C.ink, size: P ? 19 : 17, depth: D });
-      this.btn(c.x + 20 + bw + gap, by, bw, bh, last ? "Finish" : "Next Level", function () {
+      this.btn(c.x + 20 + bw + gap, by, bw, bh, last ? "Finish" : "Next level", function () {
         if (last) self.finishCampaign(); else self.startLevel(self.levelIdx + 1);
       }, { fill: C.gold, color: CSS.ink, size: P ? 19 : 17, depth: D });
       this.btn(c.x + 20 + (bw + gap) * 2, by, bw, bh, "Menu", function () { self.toMenu(); },
@@ -1085,7 +1085,7 @@
         self.T(x, y, L.tokens.length + (L.panels ? " armies" : " countries") + "  ·  " + L.time + " seconds", P ? 18 : 17, CSS.ink);
         y += P ? 30 : 30;
         var best = BEST[L.n];
-        self.T(x, y, best ? "Best today: " + best.placed + " / " + L.tokens.length + ", " + clock(best.timeLeft) + " left" : "No run yet today",
+        self.T(x, y, best ? "Best this visit: " + best.placed + " / " + L.tokens.length + ", " + clock(best.timeLeft) + " left" : "No run yet",
           P ? 17 : 16, best ? CSS.good : CSS.muted, { bold: !!best, wrap: r.w - 40 });
         var bw = P ? 150 : 232, bh = P ? 50 : 44;
         self.btn(P ? r.x + r.w - bw - 20 : r.x + 24, P ? r.y + 20 : r.y + r.h - bh - 18, bw, bh, "Play", function () { self.startLevel(i); },

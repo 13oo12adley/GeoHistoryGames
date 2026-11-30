@@ -89,7 +89,7 @@
     { id: "quarry", name: "Quarry Panes", trade: "glass", rank: "apprentice", buyer: "master",
       needs: { glass: 1, lead: 1 }, rush: "lead", fine: "lead", price: 11, mastery: 2,
       what: "Plain diamond-shaped panes for houses." },
-    { id: "kettle", name: "Kettle Hat Helmet", trade: "metal", rank: "journeyman", buyer: "watch",
+    { id: "kettle", name: "Kettle Hat", trade: "metal", rank: "journeyman", buyer: "watch",
       needs: { iron: 2, charcoal: 2 }, rush: "iron", fine: "charcoal", price: 18, mastery: 2,
       what: "A wide-brimmed iron helmet for the Town Watch." },
     { id: "brigandine", name: "Brigandine", trade: "metal", rank: "journeyman", buyer: "watch",
@@ -128,7 +128,7 @@
     { id: "glass", name: "Glass Carts Late",
       text: "Mud on the forest roads has slowed the glass carts. Colored glass costs 2 more florins at the depot." },
     { id: "feast", name: "Feast of Corpus Christi",
-      text: "Holy days: the guild forbids work. You have 1 fewer bench this week, but your guild performs its play on a wagon in the street (+3 standing)." },
+      text: "Holy days: the guild forbids work. You have 1 fewer bench while it lasts, but your guild performs its play on a wagon in the street (+3 standing)." },
     { id: "drive", name: "The Wardens' Walk",
       text: "The Wardens are walking the streets with their scales and stamps. Inspections are much more likely." },
     { id: "chapel", name: "The Abbey's New Chapel",
@@ -138,11 +138,11 @@
   EDICTS.forEach(function (e) { EDICT[e.id] = e; });
 
   var FACTS = [
-    "The word \"journeyman\" comes from the French journée, a day's work: journeymen were paid by the day. In some places they travelled from town to town to learn from different masters.",
+    "The word \"journeyman\" comes from the French journée, a day's work: journeymen were paid by the day. In some places they traveled from town to town to learn from different masters.",
     "A \"masterpiece\" first meant the piece of work a journeyman made to prove to the guild that they were good enough to be a master.",
     "Many guilds banned working by candlelight, because work done at night was more likely to be poor.",
     "Around 1300, glaziers found that painting glass with a silver compound and firing it in a kiln turned it a bright yellow. It is called silver stain.",
-    "Guilds looked after their own. They paid for funerals, helped widows and orphans of members, and kept a chest of money for brothers who fell sick.",
+    "Guilds looked after their own. They paid for funerals, helped widows and orphans of members and kept a chest of money for brothers who fell sick.",
     "In York, England, each guild performed one scene of the Bible on a wagon every Corpus Christi day. The York Mystery Plays are still performed today.",
     "Armorers in some towns stamped a town mark on armor that passed inspection. Buyers trusted the mark, the way we trust a brand today.",
     "Becoming a master was expensive. In many towns, the fees and the feast you had to throw for the guild cost more than a year's wages."
@@ -359,7 +359,7 @@
     return "Bought 1 " + m.short.toLowerCase() + " in the alley for " + p + " florins. Suspicion +1.";
   }
   function buyDispensation(s) {
-    if (s.dispensation || isJourneyman(s)) return "You don't need a dispensation any more.";
+    if (s.dispensation || isJourneyman(s)) return "You don't need a dispensation anymore.";
     if (s.florins < RULES.dispensation) return "The dispensation costs " + RULES.dispensation + " florins. You have " + s.florins + ".";
     s.florins -= RULES.dispensation; s.dispensation = true;
     return "The Plumbers' Guild grants you a dispensation. Lead now costs " + MAT.lead.price + " florins.";
@@ -383,7 +383,7 @@
   function sell(s, bpId) {
     var bp = BP[bpId], b = BUYER[bp.buyer];
     if (!s.shelf.some(function (it) { return it.bp === bpId; })) return "You have no " + bp.name + " on your shelf.";
-    if (demand(s, bp.buyer) <= 0) return b.short + " won't buy any more this week. Try again next week, or the alley.";
+    if (demand(s, bp.buyer) <= 0) return b.short + " won't buy any more this week. Try again next week, or try the alley.";
     takeFromShelf(s, bpId);
     s.florins += bp.price; s.stats.earned += bp.price;
     s.sold[bp.buyer] = (s.sold[bp.buyer] || 0) + 1;
@@ -413,7 +413,7 @@
     s.florins -= RULES.indenture;
     s.rank = "journeyman";
     Object.keys(RULES.oathGift).forEach(function (k) { s.store[k] += RULES.oathGift[k]; });
-    return "You swear the Journeyman's Oath and pay off your indenture. Master Aldric gives you a parting gift of " + matList(RULES.oathGift) + ". You may now sell to the Town Watch and St. Giles, buy 5 of each material, use 3 benches, and begin a masterpiece.";
+    return "You swear the Journeyman's Oath and pay off your indenture. Master Aldric gives you a parting gift of " + matList(RULES.oathGift) + ". You may now sell to the Town Watch and St. Giles, buy 5 of each material, use 3 benches and begin a masterpiece.";
   }
   function chooseMasterpiece(s, id) {
     if (!isJourneyman(s)) return "Only a Journeyman may begin a masterpiece.";
@@ -571,7 +571,7 @@
       if (e.id === "feast") s.standing = clamp(s.standing + 3);
     }
     var next = (Math.ceil(s.week / RULES.duesEvery) * RULES.duesEvery);
-    if (s.week % RULES.duesEvery === 0) news.push("Dues of " + RULES.dues[s.rank] + " florins are due when you close shop this week.");
+    if (s.week % RULES.duesEvery === 0) news.push("Dues of " + RULES.dues[s.rank] + " florins are paid when you close shop this week.");
 
     // 6. Maybe a choice to make.
     var decision = null;
@@ -705,11 +705,11 @@
       this.seen[t] = true;
       if (t === "workshop") {
         this.modal = { kind: "note", title: "Your Workshop & Ledger", text:
-          "Soot clings to the timber rafters of your modest workshop. Here sit your anvil, your glass-cutting bench, and the heavy ironbound ledger where every ounce of iron and sheet of glass must be accounted for. Remember: the Guild Wardens inspect weights, purity, and prices without warning. Craft with care, balance your stock, and keep your books clean.\n\n" +
-          "Every week:\n1. Tap an empty bench and choose what to make.\n2. Need more materials? Buy them in the Town Square.\n3. Press Close Shop & Submit Ledger. Your work is finished overnight.\n4. Next week, sell what you made in the Town Square.\n\nYou start with a little iron, charcoal, glass and lead: enough to fill both benches now." };
+          "Soot clings to the timber rafters of your modest workshop. Here sit your anvil, your glass-cutting bench and the heavy ironbound ledger where every ounce of iron and sheet of glass must be accounted for. Remember: the Guild Wardens inspect weights, purity and prices without warning. Craft with care, balance your stock and keep your books clean.\n\n" +
+          "Every week:\n1. Tap an empty bench and choose what to make.\n2. Need more materials? Buy them in the Town Square.\n3. Press \"Close shop & submit ledger.\" Your work is finished overnight.\n4. Next week, sell what you made in the Town Square.\n\nYou start with a little iron, charcoal, glass and lead: enough to fill both benches now." };
       } else {
         this.modal = { kind: "note", title: "The Town Square & Guildhall", text:
-          "Beyond your workshop shutters lies the crowded market square, and the looming stone front of the Guildhall. Under the town charter, you cannot simply shout a price and sell to whoever passes by. Suppliers only sell you the material quota your rank allows, and buyers may only pay the official assize price. If you want better margins, you must either earn a higher rank, or risk the shadowy alleys behind the wool market.\n\n" +
+          "Beyond your workshop shutters lies the crowded market square, and the looming stone front of the Guildhall. Under the town charter, you cannot simply shout a price and sell to whoever passes by. Suppliers only sell you the material quota your rank allows, and buyers may only pay the official assize price. If you want better margins, you must either earn a higher rank or risk the shadowy alleys behind the wool market.\n\n" +
           (this.portrait ? "At the top" : "On the left") + ", buy materials. " + (this.portrait ? "Below" : "On the right") + ", sell finished goods to the guild's buyers, or in the Whispering Alley." };
       }
     }
@@ -816,7 +816,7 @@
       var slot = R.freeSlot(s);
       if (slot >= 0 && R.canFillMore(s)) return { tab: "workshop", text: "Bench " + (slot + 1) + " is empty: tap it to choose work", act: "pick", slot: slot };
       if (slot >= 0 && this.canBuyAny()) return { tab: "town", text: "Buy materials in the Town Square for bench " + (slot + 1) };
-      return { tab: null, text: "Ready: press Close Shop & Submit Ledger" };
+      return { tab: null, text: "Ready: press \"Close shop & submit ledger\"" };
     }
     sellable() {
       var s = this.s;
@@ -831,7 +831,7 @@
     doStep(step) {
       if (step.act === "oath") {
         var msg = R.takeOath(this.s);
-        this.modal = { kind: "note", title: "The Journeyman's Oath", text: msg + "\n\nTo become a Master you now need 150 florins, 80 craft mastery, 60 guild standing, and a finished masterpiece.\n\nFrom history: " + R.FACTS[0] };
+        this.modal = { kind: "note", title: "The Journeyman's Oath", text: msg + "\n\nTo become a Master you now need 150 florins, 80 craft mastery, 60 guild standing and a finished masterpiece.\n\nFrom history: " + R.FACTS[0] };
       } else if (step.act === "charter") {
         this.modal = { kind: "vote" };
       } else if (step.act === "masterpiece") {
@@ -904,7 +904,7 @@
         strip.setInteractive({ useHandCursor: true });
         strip.on("pointerup", function () { self.flash = ""; self.refresh(); });
       }
-      this.btn(W - bw - 16, y + 9, bw, fh - 18, P ? "Close Shop  ▶" : "Close Shop & Submit Ledger  ▶", function () { self.doClose(); },
+      this.btn(W - bw - 16, y + 9, bw, fh - 18, P ? "Close shop  ▶" : "Close shop & submit ledger  ▶", function () { self.doClose(); },
         { fill: C.cobalt, stroke: C.gold, sub: P ? "and submit your ledger" : null });
     }
 
@@ -995,7 +995,7 @@
       if (!P) {
         this.drawBench(rx, top + 52, rw);
         if (s.report) {
-          this.btn(lx, this.H - 66 - 46, lw, 36, "Read last week's Clerk's Notice", function () { self.modal = { kind: "report", step: "review" }; },
+          this.btn(lx, this.H - 66 - 46, lw, 36, "Read last week's Clerk's notice", function () { self.modal = { kind: "report", step: "review" }; },
             { fill: C.vellumDark, color: CSS.ink, stroke: C.rule, size: F.small - 1 });
         }
       }
@@ -1198,13 +1198,13 @@
       var bh = P ? 64 : 52;
       if (this.modal.page === 1) {
         var y = this.cardHeading(card, "The Guild's Seal: Craft & Charter", "The 1380s · A walled craft town in Europe");
-        this.T(card.x, y, "In the bustling walled towns of 14th-century Europe, skill alone cannot buy your bread. Every hammer blow, furnace fire, and pane of colored glass is watched over by the Guild. It sets the price of a loaf, rations the iron in your forge, and forbids an armorer from selling a single buckle without the Warden's mark.",
+        this.T(card.x, y, "In the bustling walled towns of 14th-century Europe, skill alone cannot buy your bread. Every hammer blow, furnace fire and pane of colored glass is watched over by the guild. The town fixes the price of a loaf, and the guild rations the iron in your forge and forbids an armorer from selling a single buckle without the Warden's mark.",
           F.body, CSS.ink, { wrap: card.w, lineSpacing: 6 });
         this.btn(card.x + card.w - 220, card.bottom - bh, 220, bh, "Next  ▶", function () { self.modal.page = 2; }, { fill: C.cobalt });
         this.removeNameInput();
       } else {
         var y2 = this.cardHeading(card, "Your workshop");
-        var t = this.T(card.x, y2, "You begin as a humble Apprentice sweeping ash beside the bellows, bound by strict charters and heavy fees. Master the arts of forged iron and luminous stained glass, find your way through guild quotas and price caps, and earn your place among the Masters of the town council.",
+        var t = this.T(card.x, y2, "You begin as a humble Apprentice sweeping ash beside the bellows, bound by strict charters and heavy fees. Master the arts of forged iron and luminous stained glass, find your way through guild quotas and price caps and earn your place among the Masters of the Guild Council.",
           F.body, CSS.ink, { wrap: card.w, lineSpacing: 6 });
         var iy = y2 + t.height + 20;
         this.T(card.x, iy, "Name your workshop. Every shop hangs a painted sign:", F.small + 1, CSS.cobalt, { bold: true, wrap: card.w });
@@ -1417,8 +1417,8 @@
       y += t.height + 18;
       var bh = P ? 150 : 104;
       var opts = [
-        { id: "uphold", label: "Uphold the Strict Charter", sub: "Keep high price floors and tight quotas. Veteran artisans stay safe, but newcomers find it hard to rise.", fill: C.crimson },
-        { id: "open", label: "Open the Market", sub: "Loosen quotas and allow competitive prices. Young workshops get a chance, but prices and quality may become a free-for-all.", fill: C.cobalt }
+        { id: "uphold", label: "Uphold the strict charter", sub: "Keep high price floors and tight quotas. Veteran artisans stay safe, but newcomers find it hard to rise.", fill: C.crimson },
+        { id: "open", label: "Open the market", sub: "Loosen quotas and allow competitive prices. Young workshops get a chance, but prices and quality may become a free-for-all.", fill: C.cobalt }
       ];
       opts.forEach(function (o) {
         self.btn(card.x, y, card.w, bh, o.label, function () {
@@ -1434,13 +1434,13 @@
 
     drawEnd(card) {
       var s = this.s, F = this.F, self = this, P = this.portrait, m = this.modal;
-      var title = m.won ? "Master of the Guild" : m.reason === "time" ? "A Journeyman for life" : "Struck from the Roll";
+      var title = m.won ? "Master of the Guild" : m.reason === "time" ? "A Journeyman for Life" : "Struck from the Rolls";
       var y = this.cardHeading(card, title, "Week " + Math.min(s.week, R.RULES.lastWeek) + " · The Sign of the " + s.name);
       var text = m.won
-        ? "The lead seal of the Guild is pressed into warm wax beside your name. From sweeping cinders beside the forge to sitting on the high council as Master of the Sign of the " + s.name + ", you have mastered both hammer and charter, proving that true skill thrives even within the tightest walls."
+        ? "The guild's seal is pressed into warm wax beside your name. From sweeping cinders beside the forge to sitting on the high council as Master of the Sign of the " + s.name + ", you have mastered both hammer and charter, proving that true skill thrives even within the tightest walls."
         : m.reason === "time"
           ? "A year has passed and the Council has not called your name. Like many real journeymen, you will work for day wages in another master's shop for the rest of your life. In most towns, only a few journeymen ever became masters."
-          : "The Guild Warden breaks your workshop sign over his knee in the town square. You are struck from the rolls, and your tools are seized to pay your debts: a grim reminder that in a chartered town, no one trades outside the Guild's seal." +
+          : "The Guild Warden breaks your workshop sign over his knee in the town square. You are struck from the rolls, and your tools are seized to pay your debts: a grim reminder that in a chartered town, no one trades outside the guild's seal." +
             (m.reason === "bankrupt" ? " (You missed your dues twice in a row.)" : " (Your guild standing fell to zero.)");
       var t = this.T(card.x, y, text, F.small + 1, CSS.ink, { wrap: card.w, lineSpacing: 4 });
       y += t.height + 12;
@@ -1451,7 +1451,7 @@
         "Fines paid: " + st.fines + " florins (" + st.alleyFines + " for the black market) · alley deals: " + st.alley,
         "Craft mastery " + s.mastery + " · Guild standing " + s.standing + (s.masterpiece ? " · Masterpiece: " + s.mpStages + "/" + R.RULES.masterpieceStages : "")
       ];
-      if (s.vote) ledger.push("Your Council vote: " + (s.vote === "uphold" ? "Uphold the Strict Charter" : "Open the Market"));
+      if (s.vote) ledger.push("Your Council vote: " + (s.vote === "uphold" ? "Uphold the strict charter" : "Open the market"));
       this.T(card.x, y, "GUILD LEDGER SUMMARY", F.small - 1, CSS.crimson, { bold: true });
       y += 24;
       var lt = this.T(card.x, y, ledger.join("\n"), F.small - 2, CSS.ink, { wrap: card.w, lineSpacing: 3 });

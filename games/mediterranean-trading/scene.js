@@ -89,10 +89,10 @@
       perk: "Each batch of bronze makes 12 ingots, not 10.",
       plea: "My furnace wastes nothing. Give me copper and tin." },
     { id: "quartermaster", role: "Quartermaster", name: "Eumedes",
-      perk: "Every galley holds 4 more cargo.",
+      perk: "Every galley holds 4 more loads of cargo.",
       plea: "I can pack a hold so tight a mouse could not fit." },
     { id: "diplomat", role: "Diplomat", name: "Sinaranu",
-      perk: "Warns before a port falls. Stars the best bronze price.",
+      perk: "Warns before a port falls. Marks the best bronze price with a star on the map.",
       plea: "I hear the news in every palace before the kings do." }
   ];
   var SPEC = {};
@@ -282,7 +282,7 @@
       var where = sellersOf(s, good);
       var why = PORT[ship.at].name + " buys " + goodName(good).toLowerCase() + " but doesn't sell it.";
       if (good === "bronze") return why + " Smelt your own at a workshop" + (where.length ? ", or buy it in " + where.join(" or ") : "") + ".";
-      var list = where.length > 1 ? where.slice(0, -1).join(", ") + (where.length > 2 ? "," : "") + " or " + where[where.length - 1] : where[0];
+      var list = where.length > 1 ? where.slice(0, -1).join(", ") + " or " + where[where.length - 1] : where[0];
       return why + (where.length ? " Buy it in " + list + "." : " No open port sells it now.");
     }
     var p = price(s, ship.at, good);
@@ -382,7 +382,7 @@
         sh.left = sh.total = travel(s, pid, "home");
         lines.push(sh.name + " slipped out of the burning harbor and is sailing home.");
       } else if (sh.to === pid) {
-        if (sh.at) { sh.to = null; lines.push(sh.name + "'s voyage to " + PORT[pid].name + " is cancelled."); }
+        if (sh.at) { sh.to = null; lines.push(sh.name + "'s voyage to " + PORT[pid].name + " is canceled."); }
         else {
           sh.to = "home"; sh.left = sh.total = travel(s, sh.from, "home");
           lines.push(sh.name + " turned back toward home: there is nothing left at " + PORT[pid].name + ".");
@@ -481,7 +481,7 @@
     var room = free(s, sh);
     var need = RULES.passengerSpace - room;
     var list = [{ key: "take", label: "Take them aboard", detail: "Uses " + RULES.passengerSpace + " cargo spaces until you unload at home.", ok: room >= RULES.passengerSpace }];
-    if (need > 0) list.push({ key: "room", label: "Throw " + need + " cargo overboard to make room", detail: "Your cheapest goods go over the side.", ok: cargoCount(sh) >= need });
+    if (need > 0) list.push({ key: "room", label: "Throw " + need + (need === 1 ? " load" : " loads") + " of cargo overboard to make room", detail: "Your cheapest goods go over the side.", ok: cargoCount(sh) >= need });
     list.push({ key: "leave", label: "Leave them on the dock", detail: "Someone else may help them. Or no one will.", ok: true });
     return list;
   }
@@ -528,7 +528,7 @@
           if (sh.hull <= 0) {
             var who = sh.passengers.length ? " The specialists aboard swam for shore and were lost to you." : "";
             sinkShip(s, sh);
-            out = "The raiders caught " + sh.name + ", stripped it, and set it on fire. It sank." + who;
+            out = "The raiders caught " + sh.name + ", stripped it and set it on fire. It sank." + who;
           } else {
             out = "The raiders caught " + sh.name + " and took half its cargo. Hull now " + sh.hull + "%.";
           }
@@ -894,7 +894,7 @@
           if (st) bits.push(st + " stone & timber");
           if (gr) bits.push(gr + " grain");
           people.forEach(function (id) { bits.push(R.SPEC[id].name + " the " + R.SPEC[id].role.toLowerCase()); });
-          self.flash = bits.length ? "Unloaded " + bits.join(", ") + "." : "The Redoubt doesn't need any more of that. It stays in the hold.";
+          self.flash = bits.length ? "Unloaded " + (bits.length > 1 ? bits.slice(0, -1).join(", ") + " and " + bits[bits.length - 1] : bits[0]) + "." : "The Redoubt doesn't need any more of that. It stays in the hold.";
         } });
       }
       if (s.fleet.length < R.RULES.maxShips) {
@@ -919,7 +919,7 @@
       // specialists
       var sw = P ? W - 40 : W - 510;
       var sx = P ? 20 : 490, sy = P ? y + 4 : top;
-      this.T(sx, sy, "SPECIALISTS  (rescue " + g.specialists + " of 6)", F.small, CSS.bronze, { bold: true });
+      this.T(sx, sy, "SPECIALISTS (rescue " + g.specialists + " of 6)", F.small, CSS.bronze, { bold: true });
       sy += P ? 30 : 28;
       if (P) {
         // two columns on phones
@@ -1120,7 +1120,7 @@
         banner = ship.name + " \u2192 " + PORT[ship.to].name + " (" + tt + " season" + (tt > 1 ? "s" : "") + "). Ready to sail!";
         bannerFill = C.good;
       } else if (ship) {
-        banner = ship.name + " is at sea, " + ship.left + " season" + (ship.left > 1 ? "s" : "") + " from " + PORT[ship.to].name;
+        banner = ship.name + " is at sea, " + ship.left + " season" + (ship.left > 1 ? "s" : "") + " from " + PORT[ship.to].name + ".";
         bannerFill = C.aegean;
       }
       if (banner) {
@@ -1323,7 +1323,7 @@
       var bh = P ? 64 : 54;
       if (this.modal.page === 1) {
         var y = this.heading(card, "The Edge of the Bronze Age", "1200 BC · The eastern Mediterranean");
-        this.T(card.x, y, "The world is bound together by a fragile thread, and that thread is forged in bronze. Bronze is made from two metals: copper, mined in the sun-baked hills of Cyprus, and rare tin, hauled thousands of miles to ports in the east.\n\nWithout tin, there are no axes, no chariot fittings, and no swords. Without bronze, empires starve and armies shatter.",
+        this.T(card.x, y, "The world is bound together by a fragile thread, and that thread is forged in bronze. Bronze is made from two metals: copper, mined in the sun-baked hills of Cyprus, and rare tin, hauled thousands of miles to ports in the east.\n\nWithout tin, there are no axes, no chariot fittings and no swords. Without bronze, empires starve and armies shatter.",
           F.body, CSS.ink, { wrap: card.w, lineSpacing: 6 });
         this.btn(card.x + card.w - 220, card.bottom - bh, 220, bh, "Next  ▶", function () { self.modal.page = 2; }, { fill: C.aegean });
         this.removeNameInput();
@@ -1492,8 +1492,8 @@
       var text = m.won
         ? "Like the House of Urtenu in Ugarit, your House of " + s.house + " turned its trade into lasting wealth. You outlived the palaces and retreated to your fortified island estate as the Bronze Age world fell into the dark."
         : m.reason === "ruined"
-          ? "Your last galley is gone, and there is not enough silver to build another. The House of " + s.house + " is swept away in the Late Bronze Age Collapse, leaving only pottery shards for archaeologists to puzzle over 3,000 years later."
-          : "The trade routes have shattered, and the smoke of burning palaces blots out the sun. Without a finished Redoubt, the House of " + s.house + " is swept away in the Late Bronze Age Collapse, leaving only pottery shards for archaeologists to puzzle over 3,000 years later.";
+          ? "Your last galley is gone, and there is not enough silver to build another. The House of " + s.house + " is swept away in the Late Bronze Age collapse, leaving only pottery shards for archaeologists to puzzle over 3,000 years later."
+          : "The trade routes have shattered, and the smoke of burning palaces blots out the sun. Without a finished Redoubt, the House of " + s.house + " is swept away in the Late Bronze Age collapse, leaving only pottery shards for archaeologists to puzzle over 3,000 years later.";
       var t = this.T(card.x, y, text, F.body, CSS.ink, { wrap: card.w, lineSpacing: 5 });
       y += t.height + 14;
       var g = R.goals(s);
@@ -1503,7 +1503,7 @@
         "Silver: " + (s.silver + s.vault) + " shekels (" + s.vault + " in the vault)",
         "Bronze ingots smelted: " + s.stats.bronzeMade,
         "Ships built: " + s.stats.shipsBuilt + " · lost: " + s.stats.shipsLost,
-        "Walls: " + s.stone + "/" + g.stone + " · Grain: " + s.grain + "/" + g.grain,
+        "Stone & timber: " + s.stone + "/" + g.stone + " · Grain: " + s.grain + "/" + g.grain,
         "Specialists: " + (people.length ? people.join(", ") : "none")
       ];
       this.T(card.x, y, "HISTORICAL LEDGER", F.small, CSS.bronze, { bold: true });

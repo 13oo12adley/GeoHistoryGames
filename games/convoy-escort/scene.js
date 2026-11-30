@@ -100,7 +100,7 @@
   // The Admiralty Office: things you can spend Admiralty trust on.
   var DOCTRINE = [
     { id: "approval", name: "Ask for convoy trials", cost: 20,
-      what: "Allows 2 convoys a week, of up to 24 ships each." },
+      what: "Allows 2 convoys a week of up to 24 ships each." },
     { id: "petition", name: "Release destroyers from the Grand Fleet", cost: 20, repeat: 4,
       what: "+2 escorts for good. Each request costs 10 more." },
     { id: "hydro", name: "Hydrophones", cost: 15,
@@ -108,9 +108,9 @@
     { id: "depth", name: "Depth charge racks", cost: 25, from: 14,
       what: "Escorts work 25% better and sink more U-boats." },
     { id: "zigdrill", name: "Zigzag drills", cost: 10,
-      what: "Captains practise zigzagging, so it wastes less time." },
+      what: "Captains practice zigzagging, so it wastes less time." },
     { id: "station", name: "Station-keeping drills", cost: 15,
-      what: "Captains practise tight rows. Unlocks the Tight Box." },
+      what: "Captains practice tight rows. Unlocks the Tight Box." },
     { id: "clearance", name: "Large convoy clearance", cost: 30,
       what: "A 3rd convoy each week, and convoys of up to 32 ships." },
     { id: "dazzle", name: "Dazzle camouflage", cost: 15, from: 27,
@@ -132,10 +132,10 @@
       text: "Commander Reginald Henderson checks the numbers. The Admiralty said 2,500 ships a week came and went, far too many to escort. But that count included small coastal boats. Only about 120 to 140 ocean-going ships a week arrive. Convoys are possible after all! (Admiralty trust +8)",
       run: function (s) { s.trust += 8; } },
     13: { title: "Convoy trials approved", pic: "jellicoe",
-      text: "On 27 April 1917, the First Sea Lord, Admiral Jellicoe, agrees to try convoys. Three days later Prime Minister Lloyd George visits the Admiralty to push for them. You may now run 2 convoys, of up to 24 ships each.",
+      text: "On 27 April 1917, the First Sea Lord, Admiral Jellicoe, agrees to try convoys. Three days later Prime Minister Lloyd George visits the Admiralty to push for them. You may now run 2 convoys of up to 24 ships each.",
       run: function (s) { s.approved = true; } },
     14: { title: "US destroyers reach Queenstown", pic: "queenstown",
-      text: "On 4 May 1917, six American destroyers steam into Queenstown, Ireland, after a stormy crossing. When asked when they can start, their commander, Joseph Taussig, says they will be ready as soon as they have refuelled. (+6 escorts)",
+      text: "On 4 May 1917, six American destroyers steam into Queenstown, Ireland, after a stormy crossing. When asked when they can start, their commander, Joseph Taussig, says they will be ready as soon as they have refueled. (+6 escorts)",
       run: function (s) { s.escorts += 6; } },
     16: { title: "The first ocean convoy arrives", pic: "convoy2",
       text: "The first test convoy left Gibraltar on 10 May 1917. On 22 May it reaches Britain safely, guarded on the last stretch by escorts and a flying boat." },
@@ -152,12 +152,12 @@
     27: { title: "The Battle of Passchendaele", pic: "passchendaele",
       text: "On 31 July 1917, the British army attacks near Ypres in Belgium. The battle will last until November, in deep mud. The army needs huge numbers of shells." },
     28: { title: "The harvest comes in", pic: "landarmy",
-      text: "Farmers, and the women of the new Women's Land Army, ploughed extra fields in the spring to grow more food at home. As the harvest comes in, the food reserve gets a boost every week. Germany's admirals promised to starve Britain before this harvest. Hold on to the end of August!" }
+      text: "Farmers, and the women of the new Women's Land Army, plowed extra fields in the spring to grow more food at home. As the harvest comes in, the food reserve gets a boost every week. Germany's admirals promised to starve Britain before this harvest. Hold on to the end of August!" }
   };
 
   // "From history" facts. Each game shuffles them and shows each one once, never repeated.
   var FACTS = [
-    "In a convoy, merchant ships sailed in several side-by-side columns, a few hundred metres apart, with escorts around the outside.",
+    "In a convoy, merchant ships sailed in several side-by-side columns, a few hundred meters apart, with escorts around the outside.",
     "A U-boat in 1917 could only travel about 7 knots underwater, and only for a short time before its batteries ran down. It had to get ahead of a convoy and wait.",
     "Room 40 was the Admiralty's secret code-breaking office. It read German naval radio messages, and radio direction-finding stations worked out where U-boats were from their signals.",
     "Depth charges were drums of explosive that sank and blew up at a set depth. Early in 1917 an escort carried only a few. By 1918, escorts carried dozens.",
@@ -168,13 +168,13 @@
     "In January 1917 Room 40 decoded the Zimmermann Telegram, a secret German offer to help Mexico win back Texas, New Mexico and Arizona. It helped bring America into the war.",
     "Q-ships were warships disguised as old merchant ships. When a U-boat surfaced to sink one with its gun, hidden guns appeared and fired back.",
     "Early hydrophones were simple underwater microphones. To use one, an escort often had to stop its own engines so it could hear.",
-    "In May 1915 a U-boat sank the liner Lusitania. 1,198 people died, 128 of them American, and Americans were furious with Germany.",
-    "Germany had over 100 U-boats in early 1917, but only about a third of them were out hunting at any one time. The rest were travelling or being repaired.",
+    "In May 1915 a U-boat sank the liner Lusitania. In all, 1,198 people died, 128 of them American, and Americans were furious with Germany.",
+    "Germany had over 100 U-boats in early 1917, but only about a third of them were out hunting at any one time. The rest were traveling or being repaired.",
     "Some escorts towed kite balloons high above the sea. A lookout in the basket could spot a U-boat or its periscope from much farther away.",
     "U-boats hated aircraft. Of all the convoy ships sunk by U-boats in the war, only five were lost while an aircraft was helping to guard the convoy.",
     "Ships trading between Britain and the Netherlands sailed in guarded groups from 1916. In 1,861 crossings after February 1917, only six were lost.",
     "Convoys between Britain and Norway began in April 1917, carrying coal one way and timber, iron ore and food the other.",
-    "The Women's Land Army was set up in 1917. Thousands of women ploughed, milked and harvested to replace farm workers who had gone to war.",
+    "The Women's Land Army was set up in 1917. Thousands of women plowed, milked and harvested to replace farm workers who had gone to war.",
     "On 2 May 1917, King George V issued a proclamation asking every family to eat less bread, so the wheat would last.",
     "A convoy could only go as fast as its slowest ship. Fast ships often sailed alone, because U-boats found it hard to catch them.",
     "Each convoy had a commodore, often a retired admiral, who sailed on one of the merchant ships and gave the orders to the whole group.",
@@ -189,20 +189,20 @@
     { id: "bread", title: "Eat less bread", pic: "bread", from: 7,
       text: "The Food Controller wants posters, sermons and a royal proclamation asking families to eat less bread. It would make the wheat last longer, but people are tired and hungry already.",
       options: [
-        { label: "Back the campaign", run: function (s) { s.food += 0.6; s.morale = clamp(s.morale - 3, 0, 100); return "Families cut back. Food reserve +0.6 weeks, morale -3."; } },
+        { label: "Back the campaign", run: function (s) { s.food += 0.6; s.morale = clamp(s.morale - 3, 0, 100); return "Families cut back (food reserve +0.6 weeks, morale -3)."; } },
         { label: "Leave it alone", run: function () { return "No campaign this time."; } }
       ] },
     { id: "fleet", title: "The Grand Fleet wants its destroyers", pic: "grandfleet", from: 5,
       text: "Admiral Beatty fears the German fleet may come out to fight. He asks for 2 of your destroyers back for the next fortnight.",
       options: [
-        { label: "Send 2 escorts back for a fortnight", run: function (s) { s.away = 2; s.trust += 5; return "2 escorts return to the Grand Fleet for a fortnight. The Sea Lords approve (trust +5)."; } },
+        { label: "Send 2 escorts back for a fortnight", run: function (s) { s.away = 2; s.trust += 5; return "Two escorts return to the Grand Fleet for a fortnight. The Sea Lords approve (trust +5)."; } },
         { label: "Keep them on convoy duty", run: function (s) { s.trust = Math.max(0, s.trust - 5); return "You keep your escorts. Beatty is not pleased (trust -5)."; } }
       ] },
     { id: "troops", title: "Troopships for France", pic: "troops", from: 19,
       text: "American soldiers are crossing to France. The US Navy asks you to lend 2 escorts for the next fortnight to guard their troopships on the last, most dangerous stretch.",
       options: [
-        { label: "Lend 2 escorts for a fortnight", run: function (s) { s.away = 2; s.trust += 6; s.morale = clamp(s.morale + 4, 0, 100); return "The troopships arrive safely. Trust +6, morale +4."; } },
-        { label: "Say you can't spare them", run: function (s) { s.trust = Math.max(0, s.trust - 4); return "The Americans find other escorts. Trust -4."; } }
+        { label: "Lend 2 escorts for a fortnight", run: function (s) { s.away = 2; s.trust += 6; s.morale = clamp(s.morale + 4, 0, 100); return "The troopships arrive safely (trust +6, morale +4)."; } },
+        { label: "Say you can't spare them", run: function (s) { s.trust = Math.max(0, s.trust - 4); return "The Americans find other escorts (trust -4)."; } }
       ] },
     { id: "neutral", title: "Neutral ships stay in port", pic: "harbour", to: 18,
       text: "After so many sinkings, captains from neutral countries like Norway and the Netherlands are afraid to sail to Britain. They are waiting in American ports.",
@@ -214,7 +214,7 @@
       text: "A captain wants to send out Q-ships: warships disguised as old merchant ships, with hidden guns. U-boats would be warier about surfacing near lone ships. It costs 8 Admiralty trust.",
       options: [
         { label: "Back the Q-ships (8 trust)", ok: function (s) { return s.trust >= 8; }, why: "You need 8 Admiralty trust.",
-          run: function (s) { s.trust -= 8; s.qship = 3; return "Q-ships sail. For the next 2 fortnights, ships sailing alone are a little safer."; } },
+          run: function (s) { s.trust -= 8; s.qship = 3; return "Q-ships sail. For the next 3 fortnights, ships sailing alone are a little safer."; } },
         { label: "Not worth the risk", run: function () { return "No Q-ships this time."; } }
       ] },
     { id: "kite", title: "Kite balloons", pic: "kite", from: 11,
@@ -303,7 +303,7 @@
   function whyNotShips(s, c, d) {
     if (d > 0) {
       if (c.ships + d > maxShips(s)) return s.approved
-        ? (s.up.clearance ? "32 ships is the largest convoy the Admiralty allows." : "24 ships is the most for now. Large convoy clearance (Admiralty Office) allows 32.")
+        ? (s.up.clearance ? "Thirty-two ships is the largest convoy the Admiralty allows." : "Twenty-four ships is the most for now. Large convoy clearance (Admiralty Office) allows 32.")
         : "Until convoy trials are approved, the Admiralty allows only small convoys of up to " + RULES.smallMax + " ships. Ask for trials in the Admiralty Office.";
       if (alone(s) < d) return "Every ready ship is already in a convoy.";
     } else if (c.ships + d < 4) return "A convoy needs at least 4 ships. To stop convoying them, remove the convoy.";
@@ -311,7 +311,7 @@
   }
   function whyNotEscorts(s, c, d) {
     if (d > 0) {
-      if (c.escorts >= RULES.maxEscorts) return "4 escorts is the most one convoy can use.";
+      if (c.escorts >= RULES.maxEscorts) return "Four escorts is the most one convoy can use.";
       if (freeEscorts(s) <= 0) {
         var av = available(s);
         return (av === 0 ? "You have no ready escorts" : av === 1 ? "Your only ready escort is already guarding a convoy" : "All " + av + " ready escorts are already guarding convoys") +
@@ -323,7 +323,7 @@
   }
   function whyNotAddConvoy(s) {
     if (s.convoys.length >= maxConvoys(s)) return s.approved
-      ? (s.up.clearance ? "3 convoys a week is the most the ports can load." : "2 convoys a week for now. Large convoy clearance (Admiralty Office) allows a 3rd.")
+      ? (s.up.clearance ? "Three convoys a week is the most the ports can load." : "Two convoys a week for now. Large convoy clearance (Admiralty Office) allows a 3rd.")
       : "Until convoy trials are approved, the Admiralty allows only 1 test convoy a week. Ask for trials in the Admiralty Office.";
     if (alone(s) < 4) return "There are not enough ships left to form another convoy.";
     return null;
@@ -652,7 +652,7 @@
     convoy: { file: "convoy.jpg", caption: "A convoy of dazzle-painted ships in the Channel. Painting by Norman Wilkinson, who invented dazzle paint. (IWM)" },
     convoy2: { file: "convoy2.jpg", caption: "A convoy in the Channel, painted during the war. (Imperial War Museums)" },
     jellicoe: { file: "jellicoe.jpg", caption: "Admiral Sir John Jellicoe, First Sea Lord, 1916. (James Russell and Sons)" },
-    queenstown: { file: "melville.jpg", caption: "The US Navy's USS Melville with American destroyers at Queenstown, Ireland. (US Navy)" },
+    queenstown: { file: "melville.jpg", caption: "USS Melville with American destroyers at Queenstown, Ireland. (US Navy)" },
     destroyer: { file: "smoke.jpg", caption: "The destroyer HMS Henderson lays a smoke screen to hide a convoy, May 1918. (IWM Q 23359)" },
     troops: { file: "troops.jpg", caption: "An American troopship in dazzle paint, 1917–1918. (US Air Force photo)" },
     dazzle: { file: "convoy.jpg", caption: "Dazzle paint did not hide ships. Its jumbled stripes made it hard for a U-boat to judge a ship's speed and course. (Norman Wilkinson, IWM)" },
@@ -770,13 +770,13 @@
           "Chalk marks cover the great chart of the North Atlantic. About 125 merchant ships a week are ready to cross to Britain. Every ship you don't put in a convoy sails alone.\n\n" +
           "Before you press Dispatch:\n" +
           "1. Visit the Admiralty Office. Room 40 can decode U-boat signals (the red rings on the chart).\n" +
-          "2. Set up your convoy: how many ships, how many escorts, what they carry, and which route.\n" +
+          "2. Set up your convoy: how many ships, how many escorts, what they carry and which route.\n" +
           "3. The gold bar at the top always tells you what to do next. Tap it to go there.\n\n" +
           "Then press Dispatch. Your plan sails for a fortnight (two weeks), then you plan again." };
       } else {
         this.modal = { kind: "note", title: "Room 40 & the Admiralty Office", text:
           "Down the corridor from the plotting room, code-breakers in Room 40 read German radio messages. Upstairs, the Sea Lords decide how many destroyers you get.\n\n" +
-          (this.portrait ? "At the top" : "On the left") + ", decode signals: each one is either a real U-boat patrol or an old, false lead. You can decode " + R.RULES.decrypts + " a week.\n\n" +
+          (this.portrait ? "At the top" : "On the left") + ", decode signals: each one is either a real U-boat patrol or an old, false lead. You can decode " + R.RULES.decrypts + " a fortnight.\n\n" +
           (this.portrait ? "Below" : "On the right") + ", spend Admiralty trust on more destroyers and better equipment. You earn trust when convoys arrive safely." };
       }
     }
@@ -970,7 +970,7 @@
         if (nudge) self.tweens.add({ targets: r, alpha: 0.7, duration: 700, yoyo: true, repeat: -1 });
       });
       var bx = P ? 12 : 12 + 2 * (tw + 8) + 4, bw = W - bx - 12;
-      this.btn(bx, P ? y + 66 : y + 9, bw, P ? 52 : th, P ? "Dispatch Convoys: Next Fortnight  ▶" : "Dispatch Convoys & Advance 2 Weeks  ▶", function () { self.doDispatch(); },
+      this.btn(bx, P ? y + 66 : y + 9, bw, P ? 52 : th, P ? "Dispatch convoys: next fortnight  ▶" : "Dispatch convoys & advance 2 weeks  ▶", function () { self.doDispatch(); },
         { fill: C.crimson, stroke: C.gold, strokeW: 3, size: F.btn });
       if (this.flash) {
         var msg = this.T(26, 0, this.flash, F.small, CSS.light, { bold: true, wrap: W - 80 });
@@ -1213,11 +1213,11 @@
         var name = d.name + (d.id === "petition" && s.petitions ? " (" + s.petitions + " of " + d.repeat + ")" : "");
         self.T(rx + 12, y + 2, (done ? "✓ " : "") + name, F.tiny + 1, done ? CSS.teal : CSS.ink, { bold: true, wrap: rw - bwid - 30 });
         self.T(rx + 12, y + F.tiny + 5, d.what, F.tiny - 3, CSS.muted, { wrap: rw - bwid - 30 });
-        if (done) self.T(rx + rw - 12 - bwid / 2, y + rowH / 2 - 2, d.id === "petition" ? "All sent" : "In service", F.tiny, CSS.teal, { bold: true, origin: [0.5, 0.5] });
+        if (done) self.T(rx + rw - 12 - bwid / 2, y + rowH / 2 - 2, d.id === "petition" ? "All sent" : d.id === "approval" || d.id === "clearance" ? "Approved" : d.id === "zigdrill" || d.id === "station" ? "Done" : "In service", F.tiny, CSS.teal, { bold: true, origin: [0.5, 0.5] });
         else self.btn(rx + rw - 12 - bwid, y + 3, bwid, rowH - 8, "Buy: " + cost + " trust", function () {
           self.explain(R.buyDoc(s, d.id));
           if (!R.whyNotDoc(s, d) || R.docDone(s, d) || d.id === "petition") self.flash = self.flash || ("Done: " + d.name + ".");
-        }, { enabled: !why, why: why, fill: C.teal, size: F.tiny - 1, sub: why ? "why not? tap" : null, subSize: F.tiny - 5 });
+        }, { enabled: !why, why: why, fill: C.teal, size: F.tiny - 1, sub: why ? "Tap to see why" : null, subSize: F.tiny - 5 });
         y += rowH;
       });
     }
@@ -1338,9 +1338,9 @@
         var y = this.cardHeading(card, "Atlantic Convoy, 1917", "FEBRUARY 1917 · THE ADMIRALTY, LONDON");
         if (P) y += this.pic("uboat", card.x, y, card.w, 260) + 6;
         else this.pic("uboat", card.x + tw + 24, y, picW, 300);
-        this.T(card.x, y, "Britain is an island. Much of its bread, and the steel, oil and shells it needs to fight the First World War, comes across the Atlantic by ship.\n\n" +
+        this.T(card.x, y, "Britain is an island. Much of its bread comes across the Atlantic by ship, and so do the steel, oil and shells it needs to fight the First World War.\n\n" +
           "On 1 February 1917, Germany orders its U-boats (submarines) to sink any ship near Britain without warning. Germany's admirals have promised the Kaiser that this will starve Britain into asking for peace within five months, before the 1917 harvest comes in.\n\n" +
-          "Many British admirals say convoys (merchant ships sailing together, guarded by warships) will only make bigger targets. You will find out if they are right.",
+          "Many British admirals say convoys (merchant ships sailing together, guarded by warships) will only make bigger targets. You will find out whether they are right.",
           F.body, CSS.ink, { wrap: tw, lineSpacing: 5 });
         this.btn(card.x + card.w - 220, card.bottom - bh, 220, bh, "Next  ▶", function () { self.modal.page = 2; }, { fill: C.navy });
       } else {
@@ -1493,7 +1493,7 @@
         var txt = r.name + " (" + R.LANE[r.lane].name + " route, " + R.plural(r.escorts, "escort") + "): ";
         if (!r.attacked && !lost) txt += "all " + r.sailed + " ships arrived safely.";
         else {
-          if (r.attacked) txt += (r.attacked === 1 ? "a U-boat attacked. " : "U-boats attacked " + r.attacked + " times. ");
+          if (r.attacked) txt += (r.attacked === 1 ? "a U-boat attacked. " : "U-boats attacked " + (r.attacked === 2 ? "twice" : r.attacked + " times") + ". ");
           txt += lost ? R.plural(lost, "ship") + " of " + r.sailed + " sunk" + (r.stragLost ? " (" + r.stragLost + " fell behind in a gale)" : "") + "." : "The escorts drove " + (r.attacked === 1 ? "it" : "them") + " off. No ships lost.";
         }
         if (r.uboat) txt += " Your escorts damaged a U-boat!";
@@ -1529,7 +1529,7 @@
 
     drawEnd(card) {
       var s = this.s, F = this.F, self = this, P = this.portrait, m = this.modal, st = s.stats;
-      var title = m.won ? "The lifeline held" : "Starved out";
+      var title = m.won ? "The lifeline held" : m.reason === "food" ? "Starved out" : "The lifeline broke";
       var lastWeek = Math.min(s.week - 1, R.RULES.weeks);
       var y = this.cardHeading(card, title, m.won ? "END OF AUGUST 1917 · GERMANY'S FIVE MONTHS ARE UP" : R.dateLabel(lastWeek).toUpperCase());
       var picW = P ? card.w : 300, tw = P ? card.w : card.w - picW - 24;

@@ -81,7 +81,7 @@
       route: "East across the steppe to the Tigris",
       about: "A rich kingdom on the tin road from Iran. Its soldiers patrol the steppe and its letters can be dangerous to carry." },
     { id: "assyria", name: "Ekallatum", city: "Ekallatum", ruler: "Ishme-Dagan", title: "King of Ekallatum (Assyria)",
-      route: "North-east, along the Khabur and across to the Tigris",
+      route: "Northeast, along the Khabur and across to the Tigris",
       about: "Ishme-Dagan's father, Shamshi-Adad, once ruled Mari. He would like it back." }
   ];
   var KING = {};
@@ -317,7 +317,7 @@
     s.omen = s.rng() < 0.7;
     return "The bārû cut open a sheep and read its liver. " + (s.omen
       ? "The signs are good: send couriers on the lucky days the liver showed. Capture risk is lower this year."
-      : "The signs are mixed: no lucky days this year.") + " He also reports what Babylon's army looks like (see Babylon on the map). (legitimacy +2)";
+      : "The signs are mixed: no lucky days this year.") + " He also reports the size of Babylon's army: see Babylon on the map (legitimacy +2).";
   }
   function prophecy(s) {
     var next = SCRIPT[s.y + 1] || [];
@@ -457,16 +457,18 @@
 
   function complaintLetter(s, c) {
     var k = KING[c.k];
+    // Yarim-Lim and Ibal-pi-El write as your "father"; the others as a "brother".
+    var father = (c.k === "yamhad" && kingRuler(s, c.k) === k.ruler) || c.k === "eshnunna";
     return {
-      from: kingRuler(s, c.k) + ", " + k.title.split(",")[0], key: c.k,
+      from: kingRuler(s, c.k) + (kingRuler(s, c.k) === k.ruler ? ", " + k.title.split(",")[0] : ""), key: c.k,
       greet: "Say to Zimri-Lim: thus says " + kingRuler(s, c.k) + ".",
       body: c.ignored
-        ? "I wrote to you, and you did not even answer. Not a jar, not a mina, not a word. Is this how a brother treats a brother? Everyone in my palace laughs at me for trusting you."
-        : "Your caravan arrived, and my scribes counted it. You sent " + goodsList(c.sent) + ". I asked for " + goodsList(c.asked) + ". Is this a gift? It is an insult! The whole palace saw it. Send what is missing, or do not call me your brother.",
+        ? "I wrote to you, and you did not even answer. Not a jar, not a mina, not a word. Is this how a " + (father ? "son treats his father" : "brother treats a brother") + "? Everyone in my palace laughs at me for trusting you."
+        : "Your caravan arrived, and my scribes counted it. You sent " + goodsList(c.sent) + ". I asked for " + goodsList(c.asked) + ". Is this a gift? It is an insult! The whole palace saw it. Send what is missing, or do not call me your " + (father ? "father" : "brother") + ".",
       note: "Kings kept exact count. A Mari letter has the king of Qatna complaining that his horses were \"paid for\" with too little tin.",
       options: c.ignored ? [
         { label: "Send an apology and a small gift", cost: "-5 jars of oil · relations +6", ok: function (s) { return s.oil >= 5; }, why: "You need 5 jars of oil.",
-          run: function (s) { s.oil -= 5; s.rel[c.k] = clamp(s.rel[c.k] + 6); return "Your apology and a jar or five of fine oil calmed " + kingRuler(s, c.k) + "."; } },
+          run: function (s) { s.oil -= 5; s.rel[c.k] = clamp(s.rel[c.k] + 6); return "Your apology and five jars of fine oil calmed " + kingRuler(s, c.k) + "."; } },
         { label: "Ignore it", cost: "relations -4", run: function (s) { s.rel[c.k] = clamp(s.rel[c.k] - 4); return "You let the tablet sit in the archive."; } }
       ] : [
         { label: "Send what is missing (on the map)", cost: "a caravan with " + goodsList(c.missing) + " · relations recover",
@@ -491,8 +493,8 @@
       ] },
     adad_statue: { from: "Queen Shibtu", key: "palace",
       greet: "Say to my lord: thus says Shibtu, your servant.",
-      body: "The palace is well. The Assyrians who ruled here before you left the storerooms half empty, but the scribes are counting every jar. My lord, Adad, the storm god of Aleppo, gave you your throne. Will you set up a statue of yourself in his temple, to thank him?",
-      note: "Kings named each year after a great deed. Zimri-Lim really named a year \"the year he set up his statue for Adad of Aleppo\". Gifts to the gods make your rule look right to the people. That is legitimacy.",
+      body: "The palace is well. The Assyrians who ruled here before you came left the storerooms half empty, but the scribes are counting every jar. My lord, Adad, the storm god of Aleppo, gave you your throne. Will you set up a statue of yourself in his temple, to thank him?",
+      note: "Kings named each year after a great deed. Zimri-Lim really named a year \"the year he set up his statue for Adad of Aleppo.\" Gifts to the gods make your rule look right to the people. That is legitimacy.",
       options: [
         { label: "Set up a statue for Adad", cost: "-20 silver · legitimacy +8, Yamhad +3", tag: "statue",
           ok: function (s) { return s.silver >= 20; }, why: "You need 20 shekels of silver.",
@@ -502,7 +504,7 @@
     dagan_throne: { from: "Kibri-Dagan, Governor of Terqa", key: "palace",
       greet: "Say to my lord: thus says Kibri-Dagan, your servant.",
       body: "War is coming closer. The priests of Dagan at Terqa ask: will the king give the god a great throne, so that Dagan stands with Mari in the dark days ahead?",
-      note: "Zimri-Lim really named a year \"the year he offered a great throne to Dagan of Terqa\". Legitimacy counts at the end: people fight harder for a king the gods favor.",
+      note: "Zimri-Lim really named a year \"the year he offered a great throne to Dagan of Terqa.\" Legitimacy counts at the end: people fight harder for a king the gods favor.",
       options: [
         { label: "Give Dagan a great throne", cost: "-20 silver · legitimacy +8", tag: "throne",
           ok: function (s) { return s.silver >= 20; }, why: "You need 20 shekels of silver.",
@@ -522,7 +524,7 @@
     brother: { from: "Hammurabi, King of Babylon", key: "babylon",
       greet: "Say to Zimri-Lim, my brother: thus says Hammurabi, your brother.",
       body: "May the gods keep you well. Between you and me there is only friendship. My palace needs fine oil for the great festival. Send me 20 jars, and I will send you garments of Babylon such as no king has seen.",
-      note: "Hammurabi calls you \"brother\", an equal. For now Babylon is a friend. A friendly Babylon is less likely to attack later.",
+      note: "Hammurabi calls you \"brother,\" an equal. For now Babylon is a friend. A friendly Babylon is less likely to attack later.",
       options: [
         { label: "Send 20 jars of oil", cost: "load the caravan on the Euphrates Map",
           run: function (s) { ask(s, "babylon", { oil: 20 }, "Oil for Hammurabi's festival"); s.flags.garments = true; return "Go to the Euphrates Map and send the oil caravan to Babylon."; } },
@@ -564,7 +566,7 @@
         { label: "Make a treaty with the headmen", cost: "-30 silver, -20 barley · Benjaminites +15", tag: "donkey",
           ok: function (s) { return s.silver >= 30 && s.grain >= 20; }, why: "You need 30 shekels of silver and 20 gur of barley.",
           run: function (s) { s.silver -= 30; s.grain -= 20; s.tribes.benj = clamp(s.tribes.benj + 15); return "The headmen and your envoys killed a donkey foal together, the Amorite way to seal a treaty. Peace on the river."; } },
-        { label: "Wait and hope", cost: "Benjaminites -12, the river road is unsafe", run: function (s) { s.tribes.benj = clamp(s.tribes.benj - 12); s.legit = clamp(s.legit - 4); return "The revolt spread. Merchants are afraid to travel (legitimacy -4)."; } }
+        { label: "Wait and hope", cost: "Benjaminites -12, legitimacy -4, the river road is unsafe", run: function (s) { s.tribes.benj = clamp(s.tribes.benj - 12); s.legit = clamp(s.legit - 4); return "The revolt spread. Merchants are afraid to travel (legitimacy -4)."; } }
       ] },
     benj_oath: { from: "The Benjaminite sugāgū (headmen)", key: "benj",
       greet: "Say to the king: thus say the headmen of the Benjaminites.",
@@ -579,7 +581,7 @@
     ishme: { from: "Ishme-Dagan, King of Ekallatum", key: "assyria",
       greet: "Say to Zimri-Lim: thus says Ishme-Dagan.",
       body: "My father Shamshi-Adad ruled Mari. My brother sat on its throne. Now you sit there. I do not forget. But a gift of silver would show that you respect the house of my father.",
-      note: "No \"brother\" or \"father\" here: Ishme-Dagan's greeting is cold. Ekallatum was in Assyria, north-east of Mari.",
+      note: "No \"brother\" or \"father\" here: Ishme-Dagan's greeting is cold. Ekallatum was in Assyria, northeast of Mari.",
       options: [
         { label: "Send 20 silver to calm him", cost: "load the caravan on the Euphrates Map",
           run: function (s) { ask(s, "assyria", { silver: 20 }, "Silver to calm Ishme-Dagan"); return "Load the silver for Ekallatum on the Euphrates Map."; } },
@@ -608,7 +610,7 @@
     hit: { from: "Hammurabi, King of Babylon", key: "babylon",
       greet: "Say to Zimri-Lim, my brother: thus says Hammurabi, your brother.",
       body: "The town of Hit and its bitumen wells have always belonged to Babylon. My envoys will take charge of it. Do not let this little thing come between brothers.",
-      note: "Bitumen is natural tar, used to waterproof boats and as mortar. Hit sits on the Euphrates between Mari and Babylon. Its tolls bring Mari 10 silver a year. This quarrel is real: Mari letters argue about Hit.",
+      note: "Bitumen is natural tar, used to waterproof boats and as mortar. Hit sits on the Euphrates between Mari and Babylon. Its tolls bring Mari 10 shekels of silver a year. This quarrel is real: Mari letters argue about Hit.",
       options: [
         { label: "Hold Hit: it is Mari's town", cost: "Babylon -10 · keep 10 silver a year, legitimacy +4", tag: "hit",
           run: function (s) { s.rel.babylon = clamp(s.rel.babylon - 10); s.legit = clamp(s.legit + 4); return "You told Hammurabi's envoys to go home. Hit stays Mari's."; } },
@@ -662,7 +664,7 @@
     qatna: { from: "Ishhi-Addu, King of Qatna (copied for you by a scribe)", key: "palace",
       greet: "Say to Ishme-Dagan: thus says Ishhi-Addu, your brother.",
       body: "I sent you two fine horses, worth 600 shekels of silver, and you sent me 20 minas of tin! It is not worth a quarter of it. Anyone who hears of this will laugh. Even if you had sent nothing, I would not be this angry.",
-      note: "Your spies copied this letter between two other kings. It shows what happens when a gift is too small. Your scribes learn from it: from now on, they mark short caravans in red.",
+      note: "Your spies copied this letter, sent from one king to another. It shows what happens when a gift is too small. Your scribes learn from it: from now on, they mark short caravans in red.",
       options: [
         { label: "File it in the archive", cost: "archive +2", run: function (s) { s.archive += 2; return "The scribes laughed and filed it. (This letter is real, paraphrased.)"; } }
       ] },
@@ -688,7 +690,7 @@
     envoys: { from: "Bahdi-Lim, Palace Prefect of Mari", key: "palace",
       greet: "Say to my lord: thus says Bahdi-Lim, your servant.",
       body: "Envoys from Babylon, Eshnunna and Yamhad are all in the palace at once. Each one wants to know what the others said. They eat our barley, and they do not leave.",
-      note: "Envoys were spies too. Kings kept them waiting, fed them, and watched what they learned.",
+      note: "Envoys were spies too. Kings kept them waiting, fed them and watched what they learned.",
       options: [
         { label: "Feast them all and learn their news", cost: "-20 barley · learn Babylon's army size",
           ok: function (s) { return s.grain >= 20; }, why: "You need 20 gur of barley for the feast.",
@@ -698,7 +700,7 @@
     journey: { from: "Queen Shibtu", key: "yamhad",
       greet: "Say to my lord: thus says Shibtu, your servant.",
       body: "My father invites you to Aleppo, and from there to Ugarit by the sea, where the king wants to see you. Take tin as gifts for the kings of the west. I will rule the palace while you travel.",
-      note: "Zimri-Lim really made a long journey west with gifts of tin, and named a year \"the year he went up to Yamhad\". Visiting in person builds trust that letters can't.",
+      note: "Zimri-Lim really made a long journey west with gifts of tin, and named a year \"the year he went up to Yamhad.\" Visiting in person builds trust that letters can't.",
       options: [
         { label: "Make the journey with 20 tin", cost: "-20 tin, -20 barley · Yamhad +15, legitimacy +4", tag: "journey",
           ok: function (s) { return s.tin >= 20 && s.grain >= 20; }, why: "You need 20 minas of tin for gifts and 20 gur of barley for the journey.",
@@ -710,7 +712,7 @@
     elam_ask: { from: "The Grand Ruler of Elam (his envoy speaks)", key: "eshnunna",
       greet: "Thus says the Grand Ruler (sukkalmah) of Elam, father of all kings.",
       body: "I march on Eshnunna. Hammurabi of Babylon sends soldiers. You will send soldiers too, and share in the plunder.",
-      note: "Elam, in what is now Iran, was the great power of the east. Zimri-Lim really named a year \"the year he went to the help of Elam\", when Elam attacked Eshnunna.",
+      note: "Elam, in what is now Iran, was the great power of the east. Zimri-Lim really named a year \"the year he went to the help of Elam,\" when Elam attacked Eshnunna.",
       options: [
         { label: "Send 20 soldiers for the year", cost: "20 soldiers away · +30 silver plunder, Eshnunna -20, Babylon +6",
           ok: function (s) { return troopsHome(s) >= 20; }, why: function (s) { return "You need 20 soldiers at home. You have " + troopsHome(s) + "."; },
@@ -720,7 +722,7 @@
     elam_turns: { from: "Hammurabi, King of Babylon", key: "babylon",
       greet: "Say to Zimri-Lim, my brother: thus says Hammurabi, your brother.",
       body: "The Elamite took Eshnunna, and now he marches against me! Help me, my brother. Send 20 jars of oil and 20 gur of barley for my army, and I will never forget it.",
-      note: "Elam turned on its allies. Zimri-Lim named a year \"the year he went to the help of Babylon\". Helping Babylon now makes Hammurabi friendlier later.",
+      note: "Elam turned on its allies. Zimri-Lim named a year \"the year he went to the help of Babylon.\" Helping Babylon now makes Hammurabi friendlier later.",
       options: [
         { label: "Send the supplies", cost: "load the caravan on the Euphrates Map", tag: "help_babylon",
           run: function (s) { ask(s, "babylon", { oil: 20, grain: 20 }, "Supplies against Elam"); return "Load the supplies for Babylon on the Euphrates Map."; } },
@@ -770,7 +772,7 @@
     ultimatum: { from: "Hammurabi, King of Babylon", key: "babylon", final: true,
       greet: "Say to Zimri-Lim: thus says Hammurabi, King of Babylon.",
       body: "I am master of Larsa and Eshnunna. All the kings of the south bow to me. Give me the town of Hit and your soldiers, and call me your father. If you refuse, my army will come up the river.",
-      note: "No \"brother\" now. Before you answer, use this year to prepare: repair walls, hire guards, win over the tribes. Caravans can't travel any more. Your answer ends the game.",
+      note: "No \"brother\" now. Before you answer, use this year to prepare: repair walls, hire guards, win over the tribes. Caravans can't travel anymore. Your answer ends the game.",
       options: [
         { label: "Defy him: close Mari's gates", cost: "win if Mari's strength is at least Babylon's army",
           run: function (s) { return ""; }, end: function (s) { var st = strength(s), ba = babylonArmy(s); return st.total >= ba ? { won: true, reason: "independent" } : { won: false, reason: "burned" }; } },
@@ -807,7 +809,7 @@
       note: "This letter really exists! The governor put the lion in a wooden cage and sent it to the king by boat.",
       options: [
         { label: "Send the lion to Mari in a cage", cost: "-5 barley to feed it · legitimacy +3",
-          ok: function (s) { return s.grain >= 5; }, why: "You need 5 gur of barley (to trade for its meat on the way).",
+          ok: function (s) { return s.grain >= 5; }, why: "You need 5 gur of barley (to trade for meat to feed it on the way).",
           run: function (s) { s.grain -= 5; s.legit = clamp(s.legit + 3); return "The lion arrived at Mari in a cage on a boat. Crowds came to see the king's lion."; } },
         { label: "Kill it", cost: "nothing", run: function () { return "The lion was killed. The barn is safe."; } }
       ] },
@@ -847,7 +849,7 @@
     assyria_gift: { from: "Ishme-Dagan, King of Ekallatum", key: "assyria",
       greet: "Say to Zimri-Lim, my brother: thus says Ishme-Dagan, your brother.",
       body: "Let the past be past. I send greetings. Send me 10 minas of tin, and I will send you a fine bow.",
-      note: "Now Ishme-Dagan calls you \"brother\". A friendlier Ekallatum means safer roads to the north-east.",
+      note: "Now Ishme-Dagan calls you \"brother.\" A friendlier Ekallatum means safer roads to the northeast.",
       options: [
         { label: "Send 10 tin", cost: "load the caravan on the Euphrates Map",
           run: function (s) { ask(s, "assyria", { tin: 10 }, "Tin for Ishme-Dagan"); return "Load the tin for Ekallatum on the Euphrates Map."; } },
@@ -914,7 +916,8 @@
       if (o.ok && !o.ok(s)) return;
       L.answered = i; L.result = o.run(s, L);
       var cost = typeof o.cost === "function" ? o.cost(s) : o.cost;
-      rep.warn.push("You never answered " + midSentence(d.from) + "." + (cost && cost !== "nothing" ? " (" + cost + ")" : ""));
+      if (L.id === "qatna") rep.warn.push("Your scribes filed the copied letter from Qatna for you (" + cost + ").");
+      else rep.warn.push("You never answered " + midSentence(d.from) + "." + (cost && cost !== "nothing" ? " (" + cost + ")" : ""));
     });
     s.inbox.forEach(function (L) { var d = letterDef(s, L); if (d.after) d.after(s); });
     // 2. caravans
@@ -959,7 +962,7 @@
         var extra = goodsValue(c.load) - goodsValue(c.asked);
         d = extra >= goodsValue(c.asked) * 0.2 ? RULES.generous : RULES.exact;
         s.stats.exact++;
-        txt = "The caravan reached " + who + " with exactly what he asked" + (d === RULES.generous ? ", and more. He praises your generosity" : "") + ". (" + k.name + " +" + d + ")";
+        txt = "The caravan reached " + who + " with exactly what he asked for" + (d === RULES.generous ? ", and more. He praises your generosity" : "") + ". (" + k.name + " +" + d + ")";
         if (c.secret && k.id === "eshnunna" && s.flags.eastPlot) { s.eastAlly = true; txt += " Eshnunna's soldiers will help you when Babylon comes."; }
         if (k.id === "babylon" && s.flags.garments) { s.flags.garments = false; s.legit = clamp(s.legit + 2); txt += " Hammurabi sent fine garments in return (legitimacy +2)."; }
       }
@@ -1017,7 +1020,7 @@
       else startYear(s);
       if (s.ext && !s.over && s.rel.babylon < 20) {
         s.over = strength(s).total >= babylonArmy(s) ? null : { won: false, reason: "burned" };
-        if (!s.over) rep.news.push("Babylon's army marched up the river, saw Mari's strength, and turned back.");
+        if (!s.over) rep.news.push("Babylon's army marched up the river, saw Mari's strength and turned back.");
         s.rel.babylon = Math.max(s.rel.babylon, 30);
       }
     }
@@ -1202,7 +1205,7 @@
           "Your storehouses are always at the top: barley, oil, silver, tin and soldiers. Watch them. Every gift comes out of them.\n\n" +
           "When a tablet asks for gifts, you load the caravan on the Euphrates Map. The gold button " + (P ? "near the top" : "at the top right") + " always shows your next step." };
       } else {
-        this.modal = { kind: "note", title: "The Euphrates Map & Couriers", text:
+        this.modal = { kind: "note", title: "The Euphrates Map & couriers", text:
           "Mari sits in the middle, on the Euphrates. Tap a kingdom to load a caravan for it, or a tribe to deal with its headmen.\n\n" +
           "Load exactly what a king asked for. One jar short and he is insulted. A little extra makes him happier, but it empties your storehouses.\n\n" +
           "Roads are dangerous. Escort squads (10 soldiers each) make capture less likely, but those soldiers aren't guarding Mari this year." };
@@ -1387,7 +1390,7 @@
       });
       var ty = P ? 162 : 106, th = P ? 46 : 40;
       var step = this.nextStep();
-      var tabs = [["palace", "Palace of Mari"], ["map", "Euphrates Map & Couriers"]];
+      var tabs = [["palace", "Palace of Mari"], ["map", "Euphrates Map & couriers"]];
       var tws = P ? [(W - 40) / 2, (W - 40) / 2] : [190, 270];
       var tx = 16;
       tabs.forEach(function (t, i) {
@@ -1416,7 +1419,7 @@
       this.box(0, y, W, 2, C.silt);
       var bw = P ? 270 : 330;
       var hv = R.harvest(s), use = R.grainUse(s), after = s.grain + hv - use;
-      this.T(16, y + (P ? 10 : 8), "Harvest about +" + hv + " gur · palace & soldiers eat " + use, F.small - 2, CSS.ink, { bold: true, wrap: W - bw - 40 });
+      this.T(16, y + (P ? 10 : 8), "Harvest about +" + hv + " gur · palace and soldiers eat " + use, F.small - 2, CSS.ink, { bold: true, wrap: W - bw - 40 });
       this.T(16, y + (P ? 50 : 34), "Barley after this year: " + after + " gur" + (after < 0 ? "  (not enough!)" : ""), F.small - 2, after < 0 ? CSS.crimson : CSS.muted, { bold: after < 0, wrap: W - bw - 40 });
       if (this.flash) {
         var msg = this.T(28, 0, this.flash, F.small, CSS.light, { bold: true, wrap: W - 80 });
@@ -1448,8 +1451,8 @@
       if (!force) {
         var reasons = [];
         var ur = R.unread(s).length, ua = R.unanswered(s).length;
-        if (ur) reasons.push(R.plural(ur, "tablet") + " still sealed on the scribe's table. Unanswered letters get the last answer on their list (often a bad one).");
-        else if (ua) reasons.push(R.plural(ua, "tablet") + " not answered yet. Unanswered letters get the last answer on their list.");
+        if (ur) reasons.push(R.plural(ur, "tablet") + (ur === 1 ? " is" : " are") + " still sealed on the scribe's table. Unanswered letters get the last answer on their list (often a bad one).");
+        else if (ua) reasons.push(R.plural(ua, "tablet") + (ua === 1 ? " is" : " are") + " not answered yet. Unanswered letters get the last answer on their list.");
         R.pendingCaravans(s).forEach(function (k) {
           reasons.push("You promised " + R.kingRuler(s, k) + " a caravan, but it hasn't left. If it doesn't go, " + R.KING[k].name + " will be insulted (" + R.RULES.ignored + ").");
         });
@@ -1515,7 +1518,7 @@
           for (var k = -2; k <= 2; k++) g.lineBetween(lx + 20, y + (chh - 6) / 2 + k * 5, lx + 40, y + (chh - 6) / 2 + k * 5);
         }
         self.T(lx + 58, y + 5, d.from, F.small - 1, CSS.ink, { bold: true, wrap: lw - 70 });
-        var status = done ? "Answered: " + d.options[Lt.answered].label : Lt.read ? "Read. Choose your answer." : "Sealed. Tap to break the clay envelope.";
+        var status = done ? "Answered \u201c" + d.options[Lt.answered].label + "\u201d" : Lt.read ? "Read. Choose your answer." : "Sealed. Tap to break the clay envelope.";
         self.T(lx + 58, y + chh - 10, status, F.small - 4, done ? CSS.good : Lt.read ? CSS.crimson : CSS.muted, { origin: [0, 1], bold: !done && Lt.read, wrap: lw - 70 });
         r.setInteractive({ useHandCursor: true });
         r.on("pointerup", function () { if (!self.busy) { stylus(); self.openTablet(Lt); } });
@@ -1682,7 +1685,7 @@
       if (k.id === "babylon") {
         var kn = R.knowsBabylon(s);
         this.T(x, y, kn ? "Babylon's army: about " + R.babylonArmy(s) + " strong. Mari's strength: " + R.strength(s).total + "."
-          : "Babylon's army: unknown. A diviner, the king's tour, or a spy can find out.", F.small - 4, kn ? CSS.crimson : CSS.muted, { bold: true, wrap: w });
+          : "Babylon's army: unknown. A diviner, the king's tour or a spy can find out.", F.small - 4, kn ? CSS.crimson : CSS.muted, { bold: true, wrap: w });
         y += P ? 46 : 38;
       }
       if (R.finalYear(s)) {
@@ -1730,7 +1733,7 @@
       if (short) this.T(x, bottom - bh - 4, "Short by " + R.goodsList(short) + ": " + R.kingRuler(s, k.id).split(" ")[0] + " will be insulted!", F.small - 5, CSS.crimson, { bold: true, wrap: w, origin: [0, 1] });
       var half = (w - 10) / 2;
       var needLoad = c.asked && short;
-      var lb = this.btn(x, bottom - bh, half, bh, "Load what they asked", function () { self.flash = R.loadAsked(s, k.id); },
+      var lb = this.btn(x, bottom - bh, half, bh, "Load what they asked for", function () { self.flash = R.loadAsked(s, k.id); },
         { fill: needLoad ? C.gold : C.clay, color: CSS.ink, stroke: C.ink, strokeW: needLoad ? 2 : 1, size: F.small - 2,
           enabled: !!needLoad, why: !c.asked ? "Nobody asked for anything. Use + to choose a gift." : "Everything they asked for is already loaded." });
       if (needLoad && R.loadTotal(c) === 0) this.pulse(lb);
@@ -1749,7 +1752,7 @@
       y += P ? 26 : 22;
       var ab = this.T(x, y, t.about + (t.id === "benj" ? " Their loyalty keeps the road to Yamhad safe and brings river tolls." : " Their loyalty helps the harvest."), F.small - 4, CSS.ink, { wrap: w });
       y += ab.height + 4;
-      this.T(x, y, "Under 15% for two years = revolt. One action a year:", F.small - 5, CSS.muted, { bold: true, wrap: w });
+      this.T(x, y, "15% or less for two years = revolt. One action a year:", F.small - 5, CSS.muted, { bold: true, wrap: w });
       y += P ? 26 : 20;
       var acts = R.TRIBE_ACTS[t.id], avail = h - (y - (y - 0)) ;
       var bh = Math.min(P ? 56 : 50, Math.floor((this.L.bottom - 10 - y) / acts.length) - 6);
@@ -1823,7 +1826,7 @@
       var F = this.F, self = this, P = this.portrait, bh = P ? 64 : 50;
       if (this.modal.page === 1) {
         var y = this.cardHeading(card, "Tablets of Mari", "Zimri-Lim and the Age of Hammurabi · 1775 BC");
-        var t = this.T(card.x, y, "Mari is a rich city on the Euphrates River, halfway between Aleppo in the west and Babylon in the south. Every boat of tin, grain and timber that passes pays a toll.\n\nYou are Zimri-Lim. You have just won back your family's throne. Your queen, Shibtu, is the daughter of the great king of Yamhad. Around you are proud tribes, rival kings, and one very clever king in Babylon: Hammurabi.",
+        var t = this.T(card.x, y, "Mari is a rich city on the Euphrates River, halfway between Aleppo in the west and Babylon in the south. Every boat of tin, grain and timber that passes pays a toll.\n\nYou are Zimri-Lim. You have just won back your family's throne. Your queen, Shibtu, is the daughter of the great king of Yamhad. Around you are proud tribes, rival kings and one very clever king in Babylon: Hammurabi.",
           F.body, CSS.ink, { wrap: card.w, lineSpacing: 6 });
         var artH = Math.min(P ? 220 : 150, card.bottom - bh - 30 - (y + t.height + 16));
         if (artH > 80) this.drawPalaceArt(card.x + (P ? 10 : 60), y + t.height + 16, card.w - (P ? 20 : 120), artH);
@@ -1831,7 +1834,7 @@
       } else {
         var y2 = this.cardHeading(card, "How to rule Mari");
         var lines = [
-          "Each turn is one year. Nothing happens until you press \"Seal the tablets & end the year\".",
+          "Each turn is one year. Nothing happens until you press \"Seal the tablets & end the year.\"",
           "Read the clay tablets on the scribe's table and answer them.",
           "When a king asks for gifts, load the caravan on the Euphrates Map. Send exactly what he asked for. Choose an escort so it isn't captured.",
           "Keep the Haneans and Benjaminites loyal, keep the gods on your side, and don't run out of barley.",
@@ -1943,7 +1946,7 @@
       }
       if (L.answered != null) {
         var o = d.options[L.answered];
-        this.T(card.x, y, "Your answer: " + o.label, F.small, CSS.good, { bold: true, wrap: card.w });
+        this.T(card.x, y, "You answered \u201c" + o.label + "\u201d", F.small, CSS.good, { bold: true, wrap: card.w });
         y += P ? 30 : 26;
         if (L.result) this.T(card.x, y, L.result, F.body - 1, CSS.ink, { wrap: card.w });
         var toMap = s.caravans[d.key] && s.caravans[d.key].asked && !s.caravans[d.key].sent;
@@ -2042,11 +2045,11 @@
         famine: "The storehouses are empty", revolt: "The tribes revolt", overthrown: "The people turn away", time: "The years run out"
       };
       var texts = {
-        independent: "Hammurabi's army came up the river, saw Mari's walls, its soldiers, its tribes and Yamhad's army beside it, and turned back. You have rewritten history: the real Mari fell in 1761 BC.",
+        independent: "Hammurabi's army came up the river, saw Mari's walls, its soldiers" + (s.rel.yamhad >= RULES.yamhadHelp ? ", its tribes and Yamhad's army beside it" : " and its tribes") + " and turned back. You have rewritten history: the real Mari fell in 1761 BC.",
         treaty: "Hammurabi saw strong walls, full storehouses and Yamhad's friendship, and agreed to a treaty: Mari becomes Babylon's ally, but keeps its king, its palace and its trade. History says Mari fell; in your story it bent but did not break.",
         golden: "Hammurabi of Babylon died in 1750 BC, and Mari still stands. Between Aleppo and Babylon, your river kingdom grows rich on tin and tolls.",
         burned: "Babylon's army was too strong. Hammurabi took Mari. Two years later his soldiers tore down its walls and burned the palace. That is what really happened, in 1761 and 1759 BC. The burned ruins kept the tablets safe for almost 4,000 years.",
-        refused: "Mari wasn't strong enough to bargain. Hammurabi refused the treaty and took the city, as he really did in 1761 BC. The palace was burned two years later, and its buried tablets waited 4,000 years to be found.",
+        refused: "Mari wasn't strong enough to bargain. Hammurabi refused the treaty and took the city, as he really did in 1761 BC. The palace was burned two years later, and its buried tablets waited almost 4,000 years to be found.",
         vassal: "Zimri-Lim bowed, and Mari became a servant of Babylon. It didn't save the city: in history, Hammurabi still burned the palace two years later.",
         famine: "Two years without barley. The soldiers left, the servants fled, and the palace could not pay for gifts or couriers. A king needs full storehouses.",
         revolt: "The tribes rose up. Raiders closed the river road, and the fields went unharvested. Mari could not stand without the Haneans and Benjaminites.",
