@@ -2,6 +2,8 @@
 
 Live at https://13oo12adley.github.io/GeoHistoryGames/
 
+Player votes (thumbs up / down on every game): https://geohistorygames.goatcounter.com
+
 Static landing page for the Geo History Games collection. Plain HTML, CSS and JavaScript, no build step, ready for GitHub Pages.
 
 ## How it fits together
@@ -49,7 +51,7 @@ Every game has a thumbs up / thumbs down bar under the stage: "Did you like <tit
 - In an era hub, `hub.js` shows the bar for whichever game is launched, and highlights it when the run finishes. Games hosted in their own repo (Castle Siege) get it the same way.
 - A standalone `games/<slug>/play.html` must load `../../assets/feedback.js` after `scene-kit.js` and call `GHG.feedback.show(entry)` after adding the scene. Copy an existing `play.html` and this is already there.
 
-A vote sends only the game's slug and "up" or "down" to GoatCounter, a privacy-first counter (no names, no cookies, nothing stored in the browser). Set `GOATCOUNTER_CODE` at the top of `assets/feedback.js` to the site code (the `xyz` in `xyz.goatcounter.com`). Votes show in the GoatCounter dashboard as events named `feedback/<slug>/up` and `feedback/<slug>/down`. With the code empty, the buttons work but nothing is sent.
+A vote sends only the game's slug and "up" or "down" to GoatCounter, a privacy-first counter (no names, no cookies, nothing stored in the browser). Set `GOATCOUNTER_CODE` at the top of `assets/feedback.js` to the site code (the `xyz` in `xyz.goatcounter.com`). Votes show in the GoatCounter dashboard (https://geohistorygames.goatcounter.com) as events named `feedback/<slug>/up` and `feedback/<slug>/down`. With the code empty, the buttons work but nothing is sent.
 
 ## Publish on GitHub Pages
 
