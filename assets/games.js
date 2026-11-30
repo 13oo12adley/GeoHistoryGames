@@ -23,6 +23,14 @@ window.GHG = {
     { id: "world",         name: "Around the World" }
   ],
 
+  // Age bands for the landing-page filter. A game shows under every band its ages overlap.
+  ageBands: [
+    { id: "8-10",  name: "Ages 8–10",      min: 8,  max: 10 },
+    { id: "11-13", name: "Ages 11–13",     min: 11, max: 13 },
+    { id: "14-up", name: "Ages 14 and up", min: 14 }
+  ],
+
+  // Each game's `ages` is { min, max }. Leave out max when older kids and adults will enjoy it too.
   games: [
     {
       slug: "mesopotamian-diplomacy",
@@ -30,6 +38,7 @@ window.GHG = {
       era: "ancient", start: -1775, end: -1761,
       place: "Mari on the middle Euphrates (modern Syria), between Aleppo and Babylon",
       regions: ["middle-east"],
+      ages: { min: 12 },
       hook: "Rule Mari as King Zimri-Lim. Answer clay-tablet letters from rival kings, send gifts counted to the last jar of oil, keep the tribes loyal and get ready for Hammurabi of Babylon.",
       manage: ["Barley, oil, silver & tin", "Couriers & exact gifts", "Tribes & alliances"],
       ready: true,
@@ -53,6 +62,7 @@ window.GHG = {
       era: "ancient", start: -1200, end: -1177,
       place: "The eastern Mediterranean: Greece, Crete, Cyprus, Syria and Egypt",
       regions: ["middle-east", "mediterranean"],
+      ages: { min: 11 },
       hook: "Run a merchant house in 1200 BC. Turn copper and tin into bronze, and build a safe Redoubt before the Bronze Age world collapses.",
       manage: ["Copper, tin & bronze", "Galleys & cargo", "Your Redoubt"],
       ready: true,
@@ -69,6 +79,7 @@ window.GHG = {
       era: "ancient", start: -245, end: 391,
       place: "Alexandria, Egypt",
       regions: ["mediterranean"],
+      ages: { min: 10 },
       hook: "Keep the great Library's books alive for 600 years. Papyrus rots, patrons change and wars come: choose which scrolls to recopy and which to ship to safety.",
       manage: ["Scribes & papyrus", "Ships to other cities", "Patron's favor"],
       ready: true,
@@ -80,6 +91,7 @@ window.GHG = {
       era: "ancient", start: -312, end: 106,
       place: "Petra and the Incense Road, from southern Arabia to Gaza and Damascus",
       regions: ["middle-east"],
+      ages: { min: 10 },
       hook: "Lead a desert clan that knows where the water is. Hide cisterns, tame flash floods, tax the frankincense caravans and keep Petra free from kings and Rome.",
       manage: ["Water & cisterns", "Incense tolls", "Kings & Rome"],
       ready: true,
@@ -98,6 +110,7 @@ window.GHG = {
       era: "medieval", start: 1150, end: 1350, guess: true,
       place: "A castle in medieval Europe",
       regions: ["europe"],
+      ages: { min: 9 },
       hook: "Hold your castle through a siege. Every soldier must be fed, so balance soldiers, supplies and how long you can last.",
       manage: ["Soldiers", "Food stores", "Time under siege"],
       // Phaser scene is published from the CastleSiege repo (live since 2026-11-28).
@@ -113,6 +126,7 @@ window.GHG = {
       era: "medieval", start: 1350, end: 1400,
       place: "A walled craft town in 14th-century Europe",
       regions: ["europe"],
+      ages: { min: 11 },
       hook: "Rise from apprentice to master armorer and glazier in a guild that fixes every price, rations every bar of iron and inspects every piece.",
       manage: ["Iron, glass & lead", "Fixed prices & quotas", "Guild standing"],
       ready: true,
@@ -124,6 +138,7 @@ window.GHG = {
       era: "medieval", start: 1194, end: 1260,
       place: "A cathedral town in northern France, after the fire of 1194",
       regions: ["europe"],
+      ages: { min: 10 },
       hook: "Be the master builder of a Gothic cathedral. Hire masons, carpenters and glaziers, haul stone through the mud and raise vaults and flying buttresses that won't fall down.",
       manage: ["Stone, timber & glass", "Masons, carpenters & glaziers", "Structure & money"],
       ready: true,
@@ -144,6 +159,7 @@ window.GHG = {
       era: "exploration", start: 1434, end: 1522,
       place: "The Atlantic coast of Africa, the Caribbean and around the world with Magellan",
       regions: ["atlantic", "world"],
+      ages: { min: 10 },
       hook: "Be a royal cosmographer. Send ships to unknown coasts and ink what their pilots measure onto the master chart, mistakes and all. Latitude can be measured; longitude is only a guess.",
       manage: ["Ships & stores", "Instruments", "Chart accuracy"],
       ready: true,
@@ -169,6 +185,7 @@ window.GHG = {
       era: "frontier", start: 1860, end: 1861,
       place: "St. Joseph, Missouri, to Sacramento, California",
       regions: ["north-america"],
+      ages: { min: 8 },
       hook: "Rush the mail west by horse relay, station to station, in a race against the telegraph wire going up beside you.",
       manage: ["Horses", "Riders", "Days to deliver"],
       books: []
@@ -179,6 +196,7 @@ window.GHG = {
       era: "frontier", start: 1862, end: 1890, guess: true,
       place: "The Great Plains",
       regions: ["north-america"],
+      ages: { min: 9 },
       hook: "Prove up a 160-acre claim. Build a sod house, secure your water rights and survive the grasshopper plagues.",
       manage: ["Acres", "Water", "Harvest"],
       books: []
@@ -189,6 +207,7 @@ window.GHG = {
       era: "frontier", start: 1863, end: 1869,
       place: "Sacramento, California, to Promontory Summit, Utah",
       regions: ["north-america"],
+      ages: { min: 8, max: 10 },
       hook: "Build the transcontinental railroad. Hire crews, grade the land, lay track over the mountains and race to Promontory Summit.",
       manage: ["Work crews", "Rails & ties", "Miles of track"],
       books: []
@@ -199,6 +218,7 @@ window.GHG = {
       era: "modern", start: 1914, end: 1923,
       place: "Europe, from the Western Front to the new borders of 1923",
       regions: ["europe"],
+      ages: { min: 10 },
       hook: "Race the clock to drag empires, new nations and armies onto the map of Europe before, during and after World War I.",
       manage: ["Empires & nations", "Armies & fronts", "Seconds on the clock"],
       ready: true,
@@ -210,6 +230,7 @@ window.GHG = {
       era: "modern", start: 1917, end: 1917,
       place: "The North Atlantic, from North America to Britain",
       regions: ["atlantic", "north-america", "europe"],
+      ages: { min: 11 },
       hook: "It is 1917 and U-boats are starving Britain. Gather merchant ships into convoys, guard them with scarce destroyers and prove convoys work before the food runs out.",
       manage: ["Convoys & escorts", "Cargo tonnage", "Food reserve"],
       ready: true,
@@ -221,6 +242,7 @@ window.GHG = {
       era: "modern", start: 1942, end: 1945, guess: true,
       place: "An American town during World War II",
       regions: ["north-america"],
+      ages: { min: 9 },
       hook: "Feed your family with a ration book. Spend your points wisely, and decide whether a black-market trade is worth the risk.",
       manage: ["Ration points", "Family meals", "Risk"],
       books: []
@@ -231,6 +253,7 @@ window.GHG = {
       era: "modern", start: 1944, end: 1944,
       place: "Normandy, France",
       regions: ["europe"],
+      ages: { min: 12 },
       hook: "Plan the Normandy landings. Line up landing craft, tides and weather, and keep the enemy guessing about where you will land.",
       manage: ["Landing craft", "Tides", "Weather", "Deception"],
       books: []
@@ -240,6 +263,17 @@ window.GHG = {
 
 window.GHG.formatYear = function (y) {
   return y < 0 ? Math.abs(y) + " BC" : (y < 1000 ? "AD " + y : String(y));
+};
+
+window.GHG.formatAges = function (a) {
+  if (!a) return "";
+  return a.max ? "Ages " + a.min + "–" + a.max : "Ages " + a.min + "+";
+};
+
+window.GHG.agesOverlap = function (a, band) {
+  if (!a) return true;
+  var hi = a.max || 99, bandHi = band.max || 99;
+  return a.min <= bandHi && hi >= band.min;
 };
 
 window.GHG.formatRange = function (g) {
