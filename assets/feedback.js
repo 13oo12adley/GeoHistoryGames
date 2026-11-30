@@ -9,45 +9,32 @@
   Privacy: a vote sends only the game's slug and "up" or "down". No names, no cookies, nothing
   stored in the browser. A player can vote once per game each time the page loads.
 
-  Where votes go: a Google Form that Brad owns, so votes land in his Google Sheet. The form has
-  two short-answer questions, "Game" and "Vote". Paste the form's pre-filled link below, made with
-  Game = GAME and Vote = VOTE (in the form: three-dot menu > Get pre-filled link, type GAME and
-  VOTE, Get link, Copy link). The form must not require sign-in or collect email addresses.
-  While the link is empty the buttons still work for the player, but nothing is sent.
+  Where votes go: GoatCounter (https://www.goatcounter.com), a privacy-first counter with no
+  cookies. Set GOATCOUNTER_CODE to the site code (the "xyz" in xyz.goatcounter.com). Votes show in
+  its dashboard as events named feedback/<slug>/up and feedback/<slug>/down.
+  While the code is empty the buttons still work for the player, but nothing is sent.
 */
 (function () {
   var GHG = window.GHG = window.GHG || {};
-  var GOOGLE_FORM_PREFILLED_LINK = "";
+  var GOATCOUNTER_CODE = "";
 
   var voted = {};      // slug -> "up" | "down", for this page load only
   var bar = null, current = null;
 
-  // Turn the pre-filled link into the form's submit address and the two field names.
-  function formTarget() {
-    var m = /^(https:\/\/docs\.google\.com\/forms\/d\/e\/[\w-]+)\/viewform\?(.*)$/.exec(GOOGLE_FORM_PREFILLED_LINK.trim());
-    if (!m) return null;
-    var t = { action: m[1] + "/formResponse" };
-    m[2].split("&").forEach(function (kv) {
-      var i = kv.indexOf("="), k = kv.slice(0, i), v = decodeURIComponent(kv.slice(i + 1));
-      if (/^entry\.\d+$/.test(k) && v === "GAME") t.game = k;
-      if (/^entry\.\d+$/.test(k) && v === "VOTE") t.vote = k;
-    });
-    return t.game && t.vote ? t : null;
-  }
-
   function send(game, vote) {
-    var t = formTarget();
-    if (!t) {
-      if (window.console) console.info("[feedback] " + game.slug + " " + vote + " (not sent: no Google Form link set)");
+    if (!/^[a-z0-9-]+$/i.test(GOATCOUNTER_CODE)) {
+      if (window.console) console.info("[feedback] " + game.slug + " " + vote + " (not sent: no GoatCounter code set)");
       return;
     }
-    var body = new URLSearchParams();
-    body.append(t.game, game.slug);
-    body.append(t.vote, vote);
-    // Google Forms doesn't allow reading the reply from another site, so this is fire and forget.
+    // GoatCounter's own count endpoint, called the way its count.js does. e=true marks it as an event.
+    var url = "https://" + GOATCOUNTER_CODE + ".goatcounter.com/count" +
+      "?p=" + encodeURIComponent("feedback/" + game.slug + "/" + vote) +
+      "&t=" + encodeURIComponent(game.title + ": " + (vote === "up" ? "thumbs up" : "thumbs down")) +
+      "&e=true&rnd=" + Math.random().toString(36).slice(2);
     try {
-      fetch(t.action, { method: "POST", mode: "no-cors", body: body, keepalive: true }).catch(function () {});
+      if (navigator.sendBeacon && navigator.sendBeacon(url)) return;
     } catch (e) {}
+    new Image().src = url;
   }
 
   function el(tag, cls, text) {
