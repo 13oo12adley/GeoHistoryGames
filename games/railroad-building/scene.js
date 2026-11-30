@@ -16,6 +16,8 @@
   Steady work (safe, crew rests and gets a star back) or Solve a problem (smaller jump, but the
   way ahead is clear next turn: bonus miles and no accidents).
 
+  Each story card and the finale show a real 1860s picture from img/ (public domain, see img/CREDITS.md).
+
   This file has two halves:
     1. The rules (plain JavaScript, no Phaser). They also run in Node for balance tests:
        require("./scene.js") returns them (see tools/golden-spike-sim.js).
@@ -56,16 +58,19 @@
         { years: "1865–1866", place: "The Sierra foothills", hazard: "Granite cliffs at Cape Horn",
           solve: "Carve a ledge", did: "carved a ledge", solveSub: "Blast a shelf into the cliff",
           setbacks: ["A rockslide buried the grade.", "A blast cracked the wrong rock."],
+          pic: "capehorn",
           story: { title: "Around Cape Horn",
             text: "At Cape Horn the cliff drops straight down to the American River. Chinese crews chipped and blasted a ledge into the rock, and trains still run along it today." } },
         { years: "Winter 1866–1867", place: "The high Sierra Nevada", hazard: "Deep snow and the Summit Tunnel",
           solve: "Dig out and blast", did: "dug out the snow and blasted", solveSub: "Shovel snow, drill the tunnel",
           setbacks: ["A snowslide swept over the camp.", "A blizzard stopped all work."],
+          pic: "chinese",
           story: { title: "Through the granite",
             text: "Crews drilled the Summit Tunnel through solid granite by hand, often less than a foot a day. That winter the snow was so deep that workers dug tunnels under it to reach their jobs." } },
         { years: "1868–1869", place: "The Nevada and Utah desert", hazard: "Water and rails hauled across the desert",
           solve: "Bring up supplies", did: "brought up supplies", solveSub: "Water, rails and ties",
           setbacks: ["The supply train ran late.", "Water wagons ran dry."],
+          pic: "jupiter",
           story: { title: "Ten miles in one day!",
             text: "On April 28, 1869, Central Pacific crews laid 10 miles of track in a single day. It is still the record for track laid by hand." } }
       ]
@@ -80,16 +85,19 @@
         { years: "1865–1866", place: "The Nebraska plains", hazard: "Rivers to cross and rails to haul",
           solve: "Build a bridge", did: "built a bridge", solveSub: "Get the rails over the river",
           setbacks: ["A flood washed out a bridge.", "The rail boat was stuck on a sandbar."],
+          pic: "casement",
           story: { title: "Rails by steamboat",
             text: "At first no railroad from the East reached Omaha, so rails came up the Missouri River by steamboat. Out on the flat plains, crews could lay more than a mile of track a day." } },
         { years: "1867–1868", place: "The Rocky Mountains, Wyoming", hazard: "Sherman Summit and Dale Creek",
           solve: "Build a trestle", did: "built a trestle", solveSub: "A tall wooden bridge",
           setbacks: ["A blizzard froze the work.", "A rockslide blocked the pass."],
+          pic: "dalecreek",
           story: { title: "Over the top",
             text: "Sherman Summit, 8,247 feet high, was the highest point on the whole railroad. Just past it, crews built a wooden bridge about 130 feet tall over Dale Creek." } },
         { years: "1868–1869", place: "The canyons of Utah", hazard: "Steep rock in Echo and Weber canyons",
           solve: "Bring up supplies", did: "brought up supplies", solveSub: "Rails, ties and food",
           setbacks: ["The supply train ran late.", "Rails came in bent."],
+          pic: "tunnel3",
           story: { title: "Racing across Utah",
             text: "Mormon crews from Brigham Young's towns graded the roadbed through Utah. Union Pacific gangs once laid more than 7 miles of track in one day." } }
       ]
@@ -250,7 +258,38 @@
   // In American Morse, O is two dots with a short space between them (International Morse uses ---).
   var MORSE = [{ ch: "D", code: "-.." }, { ch: "O", code: ". ." }, { ch: "N", code: "-." }, { ch: "E", code: "." }];
 
+  // Real photos and drawings from the 1860s, next to this file in img/. Credits: img/CREDITS.md.
+  var BASE = (document.currentScript && document.currentScript.src)
+    ? document.currentScript.src.replace(/[^\/?#]*([?#].*)?$/, "") : "../../games/" + SLUG + "/";
+  var PICS = {
+    capehorn: { file: "capehorn.jpg", caption: "A train on the Cape Horn ledge, seen from the valley 1,400 feet below. (Stereoview, Thomas Houseworth & Co., about 1868)" },
+    chinese: { file: "chinese-workers.jpg", caption: "Chinese workers at work on the Central Pacific. Drawn for Harper's Weekly, December 1867." },
+    jupiter: { file: "jupiter.jpg", caption: "Jupiter, the Central Pacific's engine, at Promontory Summit in May 1869. (Detail of a photo by Andrew J. Russell)" },
+    casement: { file: "casement-train.jpg", caption: "General Jack Casement's construction train, home on wheels for a Union Pacific track gang. (Andrew J. Russell, 1868–1869)" },
+    dalecreek: { file: "dale-creek.jpg", caption: "The wooden bridge over Dale Creek, Wyoming. (Andrew J. Russell, 1868)" },
+    tunnel3: { file: "weber-tunnel.jpg", caption: "Union Pacific Tunnel No. 3, blasted through Weber Canyon, Utah. (Andrew J. Russell, 1869)" },
+    lastrail: { file: "last-rail.jpg", caption: "The real moment: East and West shake hands at Promontory Summit, May 10, 1869. (Andrew J. Russell)" }
+  };
+
   class GoldenSpike extends Phaser.Scene {
+    preload() {
+      var self = this;
+      Object.keys(PICS).forEach(function (k) {
+        if (!self.textures.exists("gs-" + k)) self.load.image("gs-" + k, BASE + "img/" + PICS[k].file);
+      });
+    }
+    // A photo scaled to fit a box (top-left at x, y). Returns its height, or 0 if it didn't load.
+    pic(key, x, y, maxW, maxH, depth) {
+      if (!key || !this.textures.exists("gs-" + key)) return null;
+      var img = this.add_(this.add.image(x, y, "gs-" + key).setOrigin(0));
+      var k = Math.min(maxW / img.width, maxH / img.height);
+      img.setScale(k);
+      var w = img.width * k, h = img.height * k;
+      var frame = this.add_(this.add.rectangle(x - 3, y - 3, w + 6, h + 6, C.white).setOrigin(0).setStrokeStyle(1, 0x9b8f7a));
+      if (depth) { frame.setDepth(depth); img.setDepth(depth + 1); }
+      else img.setDepth(0.5);
+      return { w: w, h: h };
+    }
     create(data) {
       this.gameEntry = data && data.game;
       this.objs = [];
@@ -760,7 +799,7 @@
       var you = R.ROADS[s.you.road], riv = R.ROADS[s.rival.road];
       var tt = you.turns[L.turn - 1];
       this.box(0, 0, W, H, 0x000000, 0.45).setInteractive();
-      var cw = P ? W - 40 : 700, cx = (W - cw) / 2;
+      var cw = P ? W - 40 : 800, cx = (W - cw) / 2;
       var cy = 20, chMax = H - 40;
       var first = this.objs.length;
       var card = this.box(cx, cy, cw, chMax, C.paper, 1, C.gold, 4);
@@ -784,13 +823,29 @@
       y += t4.height + 14;
       // the story
       this.box(cx + 22, y, cw - 44, 2, C.gold); y += 14;
+      var tx = cx + 22, tw = cw - 44, py = y, picBottom = y;
+      if (P) {
+        var ph = this.pic(tt.pic, cx + 25, y + 3, cw - 50, 230);
+        if (ph) {
+          var cap = this.T(cx + 22, y + ph.h + 12, PICS[tt.pic].caption, F.small - 5, CSS.muted, { wrap: cw - 44 });
+          y += ph.h + 18 + cap.height + 10;
+        }
+      } else {
+        var pw = 250;
+        var ph2 = this.pic(tt.pic, cx + 25, y + 3, pw, 210);
+        if (ph2) {
+          var cap2 = this.T(cx + 22, y + ph2.h + 12, PICS[tt.pic].caption, F.small - 5, CSS.muted, { wrap: ph2.w + 6 });
+          picBottom = y + ph2.h + 12 + cap2.height;
+          tx = cx + 22 + ph2.w + 26; tw = cx + cw - 22 - tx;
+        }
+      }
       var badge = this.add_(this.add.graphics());
-      badge.fillStyle(roadColor(s.you.road), 1); badge.fillCircle(cx + 50, y + 26, 26);
-      this.star(badge, cx + 50, y + 26, 15, true);
-      this.T(cx + 90, y + 8, tt.story.title, F.big + 2, CSS.ink, { display: true, bold: true, wrap: cw - 120 });
-      y += 60;
-      var st = this.T(cx + 22, y, tt.story.text, F.body, CSS.ink, { wrap: cw - 44, lineSpacing: 6 });
-      y += st.height + 22;
+      badge.fillStyle(roadColor(s.you.road), 1); badge.fillCircle(tx + 24, y + 26, 24);
+      this.star(badge, tx + 24, y + 26, 14, true);
+      var tl = this.T(tx + 60, y + 26, tt.story.title, F.big, CSS.ink, { display: true, bold: true, wrap: tw - 60, origin: [0, 0.5] });
+      y += Math.max(56, tl.height + 12);
+      var st = this.T(tx, y, tt.story.text, F.body, CSS.ink, { wrap: tw, lineSpacing: 6 });
+      y = Math.max(y + st.height, picBottom) + 22;
       var label = s.over ? "On to Promontory Summit!" : "Next turn";
       var bw = P ? cw - 44 : 300;
       this.btn(cx + cw - 22 - bw, y, bw, 54, label, function () {
@@ -936,14 +991,37 @@
       });
       this.time.delayedCall(Math.max(2600, len * 1000 + 600), function () {
         self.prompt.setText("DONE! The nation is connected.");
-        var bw = P ? W - 80 : 300;
-        var fy = P ? 252 : 210;
-        var fact = self.T(W / 2, fy, "Fun fact: Leland Stanford swung at the real spike and missed! The telegraph operator tapped out DONE by hand anyway.",
-          F.small, CSS.ink, { align: "center", origin: [0.5, 0], wrap: P ? W - 60 : 640, bold: true });
-        fact.setBackgroundColor("#faf3e0").setPadding(12, 8, 12, 8).setDepth(10);
-        self.btn((W - bw) / 2, fy + fact.height + 12, bw, 52, "See who won", function () {
-          self.phase = "results"; self.render(false);
-        }, { fill: roadColor(self.s.you.road), depth: 10 });
+        var cy = P ? 246 : 202, cw = P ? W - 40 : 900, cx = (W - cw) / 2;
+        var card = self.box(cx, cy, cw, 10, C.paper, 1, C.gold, 3).setDepth(10);
+        var fact = "Fun fact: Leland Stanford swung at the real spike and missed! The telegraph operator tapped out DONE by hand anyway.";
+        var gone = "Thousands of Chinese workers built the Central Pacific, but none of them appear in this famous photo.";
+        var bw, y;
+        if (P) {
+          var ph = self.pic("lastrail", cx + 18, cy + 18, cw - 36, 300, 11) || { w: 0, h: -12 };
+          y = cy + 18 + ph.h + 10;
+          [[PICS.lastrail.caption, CSS.muted, false, F.small - 4], [fact, CSS.ink, true, F.small - 1], [gone, CSS.ink, false, F.small - 2]].forEach(function (t) {
+            var o = self.T(cx + 18, y, t[0], t[3], t[1], { wrap: cw - 36, bold: t[2] }).setDepth(11);
+            y += o.height + 8;
+          });
+          bw = cw - 36;
+          self.btn(cx + 18, y + 4, bw, 52, "See who won", function () { self.phase = "results"; self.render(false); },
+            { fill: roadColor(self.s.you.road), depth: 11 });
+          y += 4 + 52 + 18;
+        } else {
+          var ph2 = self.pic("lastrail", cx + 16, cy + 16, 460, 350, 11) || { w: 0, h: 0 };
+          var tx = cx + 16 + ph2.w + 24, tw = cx + cw - 16 - tx;
+          y = cy + 18;
+          [[fact, CSS.ink, true, F.small], [gone, CSS.ink, false, F.small - 1], [PICS.lastrail.caption, CSS.muted, false, F.small - 4]].forEach(function (t) {
+            var o = self.T(tx, y, t[0], t[3], t[1], { wrap: tw, bold: t[2] }).setDepth(11);
+            y += o.height + 12;
+          });
+          bw = tw;
+          var by = Math.max(y + 4, cy + 16 + ph2.h - 52);
+          self.btn(tx, by, bw, 52, "See who won", function () { self.phase = "results"; self.render(false); },
+            { fill: roadColor(self.s.you.road), depth: 11 });
+          y = Math.max(by + 52, cy + 16 + ph2.h) + 16;
+        }
+        card.setSize(cw, y - cy);
       });
     }
 
