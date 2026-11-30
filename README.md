@@ -16,6 +16,7 @@ games/<slug>/index.html         Old link, redirects to the game in its era hub
 assets/games.js                 The catalog. Every game, era and region lives here.
 assets/scene-kit.js             Shared helpers and the scene contract (read this before writing a game)
 assets/hub.js                   Hub page logic: loads a game's scene.js and runs it
+assets/feedback.js              Thumbs up / down shown under every game (see Player feedback)
 assets/home.js                  Landing page filters and cards
 assets/site.css                 All styles (light and dark)
 assets/vendor/phaser-3.80.1.min.js  Phaser, served with the site
@@ -41,6 +42,15 @@ GHG.registerScene("<slug>", class extends Phaser.Scene {
 
 The canvas is 960 x 600 and scales to fit. A scene that needs a different shape (for example a tall layout on phones held upright) calls `GHG.setStageSize(this, w, h)`; the hub goes back to 960 x 600 when the scene ends. Mediterranean Trading, Medieval Guild, Stones & Charters and Convoy Escort do this, and each also has a standalone page (`games/<slug>/play.html`) that runs the scene without the hub. `GHG.color("era-medieval")`, `GHG.button(...)` and the font constants in `scene-kit.js` keep games looking like the site. A game hosted in its own repo sets `sceneUrl` in `games.js` to its published `scene.js`, and the hub loads that instead (Castle Defense does this). A game can load its own images or sounds from `games/<slug>/` (paths relative to the hub page are `../../games/<slug>/...`).
 
+## Player feedback (every game gets it)
+
+Every game has a thumbs up / thumbs down bar under the stage: "Did you like <title>?". It is part of the shared stack, so **a game never writes its own feedback code**, and a new game gets it automatically:
+
+- In an era hub, `hub.js` shows the bar for whichever game is launched, and highlights it when the run finishes. Games hosted in their own repo (Castle Siege) get it the same way.
+- A standalone `games/<slug>/play.html` must load `../../assets/feedback.js` after `scene-kit.js` and call `GHG.feedback.show(entry)` after adding the scene. Copy an existing `play.html` and this is already there.
+
+A vote sends only the game's slug and "up" or "down" to GoatCounter, a privacy-first counter (no names, no cookies, nothing stored in the browser). Set `GOATCOUNTER_CODE` at the top of `assets/feedback.js` to the site code (the `xyz` in `xyz.goatcounter.com`). Votes show in the GoatCounter dashboard as events named `feedback/<slug>/up` and `feedback/<slug>/down`. With the code empty, the buttons work but nothing is sent.
+
 ## Publish on GitHub Pages
 
 1. Create a repository and push these files to the `main` branch.
@@ -53,6 +63,7 @@ All links are relative, so it works under any repository name.
 
 1. Add an entry to `games` in `assets/games.js` (slug, title, era, start/end years, place, regions, hook, manage).
 2. Copy any folder in `games/` to `games/<new-slug>/` and change the slug in both files.
+3. Don't add feedback buttons inside the game: the thumbs up / down bar comes with the hub (and with `play.html`, see Player feedback).
 
 When a game is playable, set `ready: true` on it. The card then says "Play" instead of "See the journey".
 

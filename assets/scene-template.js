@@ -9,6 +9,7 @@
       }
     });
 
+  Thumbs up / down feedback comes with the hub; don't add it here.
   See assets/scene-kit.js for the full contract.
 */
 GHG.registerScene("__SLUG__", GHG.makePlaceholderScene());
