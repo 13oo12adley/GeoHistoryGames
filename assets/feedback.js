@@ -16,7 +16,7 @@
 */
 (function () {
   var GHG = window.GHG = window.GHG || {};
-  var GOATCOUNTER_CODE = "";
+  var GOATCOUNTER_CODE = "geohistorygames";
 
   var voted = {};      // slug -> "up" | "down", for this page load only
   var bar = null, current = null;
