@@ -69,8 +69,8 @@
       size: 2, demand: 2, copies: 1, cond: 85, survived: true,
       desc: "Thirteen books of geometry, written right here in Alexandria. Useful to builders, astronomers and teachers.",
       fate: "Survived. It was taught for over 2,000 years and translated into Arabic and Latin.",
-      known: "Medieval Greek manuscripts, Arabic translations, and a few scraps of papyrus." },
-    { id: "plays", name: "The Great Tragedies", short: "Famous tragedies", by: "Aeschylus, Sophocles, Euripides", date: "400s BC", cat: "drama",
+      known: "Medieval Greek manuscripts, Arabic translations and a few scraps of papyrus." },
+    { id: "plays", name: "The Great Tragedies", short: "the Great Tragedies", by: "Aeschylus, Sophocles, Euripides", date: "400s BC", cat: "drama",
       size: 2, demand: 2, copies: 2, cond: 60, survived: true,
       desc: "The best-loved plays of Athens' three great tragic poets, still performed and read everywhere.",
       fate: "Survived: 7 plays by Aeschylus, 7 by Sophocles and 18 or 19 by Euripides. Teachers picked favorites, and those were copied again and again.",
@@ -90,12 +90,12 @@
       desc: "Aristarchus argued that the Earth goes around the Sun. Almost every astronomer thought he was wrong. Even in his own day, most people heard of it only through others, like Archimedes.",
       fate: "Lost. We know the idea only secondhand: Archimedes summed it up in The Sand Reckoner. It waited 1,800 years for Copernicus.",
       known: "One passage by Archimedes, in The Sand Reckoner, written while Aristarchus was alive." },
-    { id: "cycle", name: "The Epic Cycle", short: "Epic Cycle", by: "Several early poets", date: "c. 600s BC", cat: "epic",
+    { id: "cycle", name: "The Epic Cycle", short: "the Epic Cycle", by: "Several early poets", date: "c. 600s BC", cat: "epic",
       size: 3, demand: 1, copies: 1, cond: 55, survived: false,
       desc: "Poems that tell the rest of the Trojan War story, before the Iliad and after it: the Cypria, the Aethiopis, the Little Iliad and the Sack of Troy.",
       fate: "Lost. Readers preferred Homer. We have only short summaries by a later scholar named Proclus, and a few quotes.",
       known: "A short summary by a later scholar named Proclus, kept in a Byzantine book, and a few quotes." },
-    { id: "lostplays", name: "The Other Plays of Athens", short: "Other plays", by: "Many playwrights", date: "500s to 300s BC", cat: "drama",
+    { id: "lostplays", name: "The Other Plays of Athens", short: "the Other Plays", by: "Many playwrights", date: "500s–300s BC", cat: "drama",
       size: 4, demand: 1, copies: 1, cond: 45, survived: false,
       desc: "Hundreds more tragedies and comedies. Aeschylus alone wrote about 70 plays, and Menander over 100 comedies.",
       fate: "Lost. Fewer than 1 in 10 Greek plays survived. A few came back from the sands of Egypt: a nearly complete comedy by Menander was found on papyrus in 1958.",
@@ -117,15 +117,15 @@
   // One turn per era. crisis happens when you seal that turn's ledger. threat: 0 calm .. 4 severe.
   var ERAS = [
     { year: -245, patron: "King Ptolemy III", wants: "drama", scribes: 10, papyrus: 12, ships: 2, allow: 1, threat: 0, to: "Rhodes",
-      news: "The Library is at its height. The king's men search every ship that docks in Alexandria, copy any books on board, and keep the originals. The owners get the copies.",
-      why: "Ptolemy III paid Athens a deposit of 15 talents of silver to borrow its official copies of the great plays. He kept the originals, sent back copies, and let Athens keep the silver.",
+      news: "The Library is at its height. The king's men search every ship that docks in Alexandria, copy any books on board and keep the originals. The owners get the copies.",
+      why: "Ptolemy III paid Athens a deposit of 15 talents of silver to borrow its official copies of the great plays. He kept the originals, sent back copies and let Athens keep the silver.",
       threatText: "Egypt is rich and peaceful at home." },
     { year: -225, patron: "King Ptolemy III", wants: "science", scribes: 10, papyrus: 12, ships: 2, allow: 1, threat: 0, to: "Rhodes",
       news: "Eratosthenes of Cyrene is now head of the Library. His new Geography is on your shelves.",
       why: "The king is proud of Eratosthenes, who worked out the size of the whole Earth.",
       threatText: "The Library is busy and well paid." },
     { year: -200, patron: "Regents of the boy-king Ptolemy V", wants: "epic", scribes: 9, papyrus: 10, ships: 2, allow: 1, threat: 1, to: "Rhodes",
-      news: "Ptolemy V became king as a small boy. In 196 BC priests carved a decree praising him in three kinds of writing. We call it the Rosetta Stone.",
+      news: "Ptolemy V became king as a small boy. Soon, in 196 BC, priests will carve a decree praising him in three kinds of writing. We call it the Rosetta Stone.",
       why: "The librarian Aristophanes of Byzantium is making a careful new edition of Homer.",
       threatText: "Court officials fight over who controls the boy-king." },
     { year: -170, patron: "King Ptolemy VI", wants: "history", scribes: 8, papyrus: 9, ships: 2, allow: 1, threat: 2, to: "Rhodes",
@@ -138,7 +138,7 @@
       news: "Ptolemy VIII has seized the throne. He studies Homer himself, but he hates the scholars who supported his rivals.",
       why: "Ptolemy VIII writes notes on Homer. Oddly, he is also about to drive the scholars out.",
       threatText: "Scholars fear the new king. Some are packing to flee to Rhodes and Pergamon, and they offer to carry copies: you have 4 ships this turn." },
-    { year: -115, patron: "King Ptolemy VIII and Queen Cleopatra III", wants: "science", scribes: 6, papyrus: 7, ships: 2, allow: 1, threat: 1, to: "Rhodes",
+    { year: -115, patron: "Queen Cleopatra III and King Ptolemy IX", wants: "science", scribes: 6, papyrus: 7, ships: 2, allow: 1, threat: 1, to: "Rhodes",
       world: { n: 2, text: "News from Greece: the Roman general Sulla sacked Athens (86 BC). Some copies kept there were lost. Sulla also carried Aristotle's own books off to Rome." },
       news: "The scriptorium is quieter now. Fewer scholars came back after the purge.",
       why: "The sailor Eudoxus of Cyzicus has sailed from Egypt to India and back. The court wants maps and geography.",
@@ -154,7 +154,7 @@
       why: "Cleopatra speaks many languages and invites philosophers to court. In Rome, a new edition of Aristotle has readers excited.",
       threatText: "Caesar is trapped in the palace quarter. Fighting has reached the harbor, next to the warehouses where scrolls are stored. Fire is likely." },
     { year: -20, patron: "Emperor Augustus (through his prefect)", wants: "history", scribes: 6, papyrus: 8, ships: 3, allow: 2, threat: 1, to: "Rome",
-      news: "Egypt is now a province of Rome (since 30 BC). The geographer Strabo visits and describes the Mouseion: a covered walk, an arcade with seats, and a great hall where the scholars eat together.",
+      news: "Egypt is now a province of Rome (since 30 BC). The geographer Strabo visits and describes the Mouseion: a covered walk, an arcade with seats and a great hall where the scholars eat together.",
       why: "Rome's emperor likes history that makes Rome look good.",
       threatText: "Roman peace has come to Egypt." },
     { year: 45, patron: "Emperor Claudius", wants: "history", scribes: 7, papyrus: 9, ships: 3, allow: 2, threat: 1, to: "Rome",
@@ -165,7 +165,7 @@
     { year: 130, patron: "Emperor Hadrian", wants: "poetry", scribes: 5, papyrus: 8, ships: 3, allow: 2, threat: 1, to: "Rome",
       world: { n: 2, text: "News from Rome: in AD 192 a fire burned the library at Rome's Temple of Peace. The doctor Galen wrote that he lost many of his own books in it." },
       news: "Emperor Hadrian visits the Mouseion and argues with the scholars. Places in the Mouseion are now often given as honors to the emperor's friends, who do little copying.",
-      why: "Hadrian writes poems, and loves Greek things.",
+      why: "Hadrian writes poems and loves Greek things.",
       threatText: "No danger, but the scriptorium has fewer real workers." },
     { year: 215, patron: "Emperor Caracalla", wants: null, scribes: 4, papyrus: 4, ships: 2, allow: 0, threat: 3, to: "Rome",
       crisis: "massacre", demand: { lostplays: 0, cycle: 0, sappho: 0, plays: 3 },
@@ -230,6 +230,8 @@
   }
   function clamp(v) { return Math.max(0, Math.min(100, v)); }
   function plural(n, word, irregular) { return n + " " + (n === 1 ? word : irregular || word + "s"); }
+  function cap(str) { return str.charAt(0).toUpperCase() + str.slice(1); }
+  function andList(a) { return a.length > 1 ? a.slice(0, -1).join(", ") + " and " + a[a.length - 1] : a.join(""); }
   function yearName(y) { return y < 0 ? -y + " BC" : "AD " + y; }
   function shuffle(rng, a) {
     for (var i = a.length - 1; i > 0; i--) { var j = rand(rng, i + 1), t = a[i]; a[i] = a[j]; a[j] = t; }
@@ -289,7 +291,7 @@
   function recopyCost(s, id) { return { scribes: WORK[id].size, papyrus: WORK[id].size, ships: needsFetch(s, id) ? 1 : 0 }; }
   function shipCost(s, id) { return { scribes: WORK[id].size, papyrus: WORK[id].size, ships: 1 }; }
   function short(s, cost) {
-    if (s.scribes < cost.scribes) return "You need " + plural(cost.scribes, "scribe") + " for this. You have " + s.scribes + " free. Cancel another job, or wait for next turn.";
+    if (s.scribes < cost.scribes) return "You need " + plural(cost.scribes, "scribe") + " for this. You have " + s.scribes + " free. Cancel another job or wait for the next turn.";
     if (s.papyrus < cost.papyrus) return "You need " + plural(cost.papyrus, "roll") + " of papyrus. You have " + s.papyrus + ". Pleasing your patron brings more papyrus next turn.";
     if (s.ships < cost.ships) return "You need a free ship, and all your ships are taken this turn.";
     return null;
@@ -299,7 +301,7 @@
   function whyNotRecopy(s, id) {
     if (isGone(s, id)) return "This work is lost forever. No copy is left anywhere.";
     if (s.q[id] && s.q[id].recopy) return null;
-    if (s.works[id].cond >= 90) return "It is still Pristine. Copying it now would waste papyrus.";
+    if (s.works[id].cond >= 90) return "It is still pristine. Copying it now would waste papyrus.";
     return short(s, recopyCost(s, id));
   }
   function whyNotShip(s, id) {
@@ -319,7 +321,7 @@
     if (q.recopy) {
       if (q.ship && needsFetch(s, id)) { q.ship = false; pay(s, shipCost(s, id), -1); }
       q.recopy = false; pay(s, recopyCost(s, id), -1);
-      return { ok: true, msg: "Cancelled. The scribes and papyrus are free again." };
+      return { ok: true, msg: "Canceled. The scribes and papyrus are free again." };
     }
     q.recopy = true; pay(s, recopyCost(s, id), 1);
     return { ok: true, msg: (needsFetch(s, id) ? "A ship will fetch a copy of " : "Your scribes will recopy ") + w.short + (needsFetch(s, id) ? " back, and your scribes will recopy it." : " onto fresh papyrus.") };
@@ -328,7 +330,7 @@
     var why = whyNotShip(s, id);
     if (why) return { ok: false, msg: why };
     var q = queued(s, id), w = WORK[id];
-    if (q.ship) { q.ship = false; pay(s, shipCost(s, id), -1); return { ok: true, msg: "Cancelled. The ship and scribes are free again." }; }
+    if (q.ship) { q.ship = false; pay(s, shipCost(s, id), -1); return { ok: true, msg: "Canceled. The ship and scribes are free again." }; }
     q.ship = true; pay(s, shipCost(s, id), 1);
     var over = shipsQueued(s) > era(s).allow;
     return { ok: true, msg: "A copy of " + w.short + " will sail to " + era(s).to + "." + (over ? " That is more ships than your patron allows: favor -" + RULES.favorOverShip + "." : "") };
@@ -439,10 +441,10 @@
         if (w.cond <= 0) crumbled.push(id);
         else if (w.cond < 25 && before >= 25) brittle.push(WORK[id].short);
       });
-      lines.push("Damp sea air: every scroll that was not recopied lost " + (dry ? "a little" : RULES.rotMin + " to " + RULES.rotMax) + " condition.");
-      if (brittle.length) warn.push("Now Brittle (copy soon!): " + brittle.join(", ") + ".");
+      lines.push("Damp sea air: every scroll that was not recopied lost " + (dry ? "a little" : RULES.rotMin + "–" + RULES.rotMax) + " condition.");
+      if (brittle.length) warn.push("Now brittle (copy soon!): " + brittle.join(", ") + ".");
       crumbled.forEach(function (id) {
-        if (hit.indexOf(id) < 0) warn.push(WORK[id].short + " crumbled to dust on the shelf." + (s.works[id].copies ? " Copies still exist in other cities." : ""));
+        if (hit.indexOf(id) < 0) warn.push(cap(WORK[id].short) + " crumbled to dust on the shelf." + (s.works[id].copies === 1 ? " A copy still exists in another city." : s.works[id].copies ? " Copies still exist in other cities." : ""));
       });
     }
 
@@ -486,7 +488,7 @@
     var n2 = era(s);
     if (s.favor < RULES.lowFavor) {
       var took = Math.min(s.papyrus, RULES.confiscate);
-      if (took) warn.push("Your patron does not trust you. His men counted every roll and took " + plural(took, "roll") + " of papyrus.");
+      if (took) warn.push("Your patron does not trust you. The patron's men counted every roll and took " + plural(took, "roll") + " of papyrus.");
       s.papyrus -= took;
     }
     var fresh = Math.round(n2.papyrus * (0.5 + s.favor / 100));
@@ -531,7 +533,7 @@
     favorChange: favorChange, isGone: isGone, needsFetch: needsFetch, recopyCost: recopyCost, shipCost: shipCost,
     whyNotRecopy: whyNotRecopy, whyNotShip: whyNotShip, toggleRecopy: toggleRecopy, toggleShip: toggleShip,
     clearQueue: clearQueue, canDoMore: canDoMore, papyrusForecast: papyrusForecast, favorAfter: favorAfter, spanYears: spanYears,
-    condName: condName, readersName: readersName, yearName: yearName, plural: plural
+    condName: condName, readersName: readersName, yearName: yearName, plural: plural, cap: cap, andList: andList
   };
 
   if (typeof module !== "undefined" && module.exports) module.exports = Rules;
@@ -624,14 +626,14 @@
     showFirstLook(t) {
       this.seen[t] = true;
       if (t === "shelves") {
-        this.modal = { kind: "note", title: "The Scriptorium & Scroll Shelves", text:
+        this.modal = { kind: "note", title: "The Scriptorium & Shelves", text:
           "Sunlight falls across long tables where scribes copy text by hand onto fresh papyrus. Behind them, the shelves hold thousands of rolls. Papyrus does not last forever: in Alexandria's damp sea air, a roll slowly rots until it falls apart.\n\n" +
           "Every turn:\n1. Tap a scroll to see how it is doing.\n2. Recopy it onto fresh papyrus, or copy it and ship the copy to a library in another city.\n3. Check the Patron's Court for warnings.\n4. Press Seal Scriptorium Ledger. Then decades pass.\n\n" +
           "Your goal: when the game ends in AD 391, a work reaches the future only if a copy exists outside Alexandria." };
       } else {
         this.modal = { kind: "note", title: "The Patron's Court & Dispatch", text:
           "The Mouseion runs on a ruler's money. Your patron decides how much papyrus you get, and wants to see the kind of books they love copied. Patrons also want the best books kept in Alexandria: send out more ships than they allow, and their favor drops.\n\n" +
-          "Here you also see the Threat: what may happen when you seal the ledger. When the threat is high, ship copies out of the city in time.\n\nThe Dispatch is the report of what happened last turn." };
+          "Here you also see the threat: what may happen when you seal the ledger. When the threat is high, ship copies out of the city in time.\n\nThe Dispatch is the report of what happened last turn." };
       }
     }
 
@@ -742,9 +744,9 @@
       var s = this.s, e = R.era(s), ids = R.shelfIds(s);
       if (!s.courtSeen && (s.turn === 1 || e.threat >= 2 || e.crisis)) return { tab: "court", text: e.threat >= 3 ? "Warning! Read the threat at the Patron's Court" : "Read the news at the Patron's Court" };
       var brittle = ids.filter(function (id) { return !R.isGone(s, id) && s.works[id].cond < 25 && !R.isQueued(s, id) && !R.whyNotRecopy(s, id); });
-      if (brittle.length) return { tab: "shelves", text: R.WORK[brittle[0]].short + " is " + R.condName(s.works[brittle[0]].cond).toLowerCase() + ": tap it to save it", act: "open", id: brittle[0] };
+      if (brittle.length) return { tab: "shelves", text: R.cap(R.WORK[brittle[0]].short) + " is " + R.condName(s.works[brittle[0]].cond).toLowerCase() + ": tap it to save it", act: "open", id: brittle[0] };
       var alone = ids.filter(function (id) { return s.works[id].copies === 0 && !R.isQueued(s, id) && !R.whyNotShip(s, id); });
-      if (alone.length) return { tab: "shelves", text: R.WORK[alone[0]].short + " has no copy outside Alexandria: tap it", act: "open", id: alone[0] };
+      if (alone.length) return { tab: "shelves", text: R.cap(R.WORK[alone[0]].short) + " has no copy outside Alexandria: tap it", act: "open", id: alone[0] };
       if (R.canDoMore(s)) return { tab: "shelves", text: "You still have " + R.plural(s.scribes, "scribe") + " free: tap a scroll to put them to work" };
       return { tab: null, text: "Ready: press Seal Scriptorium Ledger" };
     }
@@ -768,7 +770,7 @@
       // resources, always visible
       var chips = [
         ["Scribes free", s.scribes + " of " + e.scribes],
-        ["Papyrus", s.papyrus + " rolls"],
+        ["Papyrus", R.plural(s.papyrus, "roll")],
         ["Ships", s.ships + " of " + e.ships],
         ["Favor", String(s.favor)]
       ];
@@ -845,10 +847,10 @@
         if (!s.courtSeen && (e.threat >= 2 || e.crisis)) reasons.push("You have not read the warning at the Patron's Court. The threat this turn is " + THREAT[e.threat][0].toLowerCase() + ".");
         var ids = R.shelfIds(s);
         var brittle = ids.filter(function (id) { return !R.isGone(s, id) && s.works[id].cond < 25 && !R.isQueued(s, id) && !R.whyNotRecopy(s, id); });
-        if (brittle.length) reasons.push(brittle.map(function (id) { return R.WORK[id].short; }).join(", ") + (brittle.length === 1 ? " is" : " are") + " brittle and may crumble this turn.");
+        if (brittle.length) reasons.push(R.cap(R.andList(brittle.map(function (id) { return R.WORK[id].short; }))) + (brittle.length === 1 ? " is" : " are") + " brittle and may crumble this turn.");
         if (R.canDoMore(s)) reasons.push("You still have " + R.plural(s.scribes, "scribe") + " free, and there is work they could do.");
         var over = R.overAllowance(s);
-        if (over) reasons.push("You plan " + R.plural(R.shipsQueued(s), "ship") + ", but your patron allows " + e.allow + ". The extra " + over + " × " + R.RULES.favorOverShip + " = " + over * R.RULES.favorOverShip + " favor lost.");
+        if (over) reasons.push("You plan " + R.plural(R.shipsQueued(s), "ship") + ", but your patron allows " + e.allow + ". The extra " + R.plural(over, "ship") + " will cost " + over * R.RULES.favorOverShip + " favor.");
         if (R.favorAfter(s) < R.RULES.lowFavor && s.turn < R.lastTurn()) reasons.push("Favor will drop to " + R.favorAfter(s) + ". Below " + R.RULES.lowFavor + ", your patron's men take " + R.RULES.confiscate + " rolls of papyrus.");
         if (reasons.length) { this.modal = { kind: "ask", reasons: reasons }; return; }
       }
@@ -938,7 +940,7 @@
       y += P ? 28 : 22;
       var pn = this.T(lx, y, e.patron, F.big - 2, CSS.lapis, { display: true, bold: true, wrap: lw });
       y += pn.height + 4;
-      var wantTxt = e.wants ? "★ Wants: " + R.CATS[e.wants] + ". Recopy them for +" + R.RULES.favorWanted + " favor each." : "Wants nothing from the scriptorium.";
+      var wantTxt = e.wants ? "★ Wants: " + R.CATS[e.wants] + ". Recopy these works for +" + R.RULES.favorWanted + " favor each." : "Wants nothing from the scriptorium.";
       var wt = this.T(lx, y, wantTxt, F.small, CSS.ink, { bold: true, wrap: lw });
       y += wt.height + 4;
       var why = this.T(lx, y, e.why, F.small - 3, CSS.muted, { wrap: lw });
@@ -984,7 +986,7 @@
       this.T(rx + 12, ty + 8, th0[0], F.big - 2, CSS.light, { bold: true, display: true }).setDepth(1);
       tt.setDepth(1); tb.setDepth(0.5);
       ty += bh + 10;
-      var rt = this.T(rx, ty, (P ? "Rot: scrolls you do not recopy lose " : "Rot risk: damp sea air. Every scroll you do not recopy loses ") + R.RULES.rotMin + " to " + R.RULES.rotMax + " condition each turn.", F.small - 3, CSS.muted, { wrap: rw });
+      var rt = this.T(rx, ty, (P ? "Rot: scrolls you do not recopy lose " : "Rot risk: damp sea air. Every scroll you do not recopy loses ") + R.RULES.rotMin + "–" + R.RULES.rotMax + " condition each turn.", F.small - 3, CSS.muted, { wrap: rw });
       ty += rt.height + 10;
 
       // dispatch
@@ -1068,8 +1070,8 @@
       var F = this.F, self = this, P = this.portrait;
       var bh = P ? 64 : 52;
       if (this.modal.page === 1) {
-        var y = this.cardHeading(card, "Scrolls & Ashes", "The Library of Alexandria · 245 BC to AD 391");
-        this.T(card.x, y, "Alexandria, Egypt. In the Mouseion, the \"house of the Muses\", stands the greatest library of the ancient world: hundreds of thousands of papyrus scrolls of poems, plays, science and history.\n\nBut papyrus rots in the damp sea air. Kings and emperors come and go, and money runs short. Wars reach the palace quarter. The Library will not burn in a single night: it will fade, slowly, over six hundred years.\n\nThis is a what-if game. In real life, which books survived depended on thousands of readers and copyists over many centuries. Here you can ask: what if one scriptorium had made different choices?",
+        var y = this.cardHeading(card, "Scrolls & Ashes", "The Library of Alexandria · 245 BC–AD 391");
+        this.T(card.x, y, "Alexandria, Egypt. In the Mouseion, the \"house of the Muses,\" stands the greatest library of the ancient world: hundreds of thousands of papyrus scrolls of poems, plays, science and history.\n\nBut papyrus rots in the damp sea air. Kings and emperors come and go, and money runs short. Wars reach the palace quarter. The Library will not burn in a single night: it will fade, slowly, over six hundred years.\n\nThis is a what-if game. In real life, which books survived depended on thousands of readers and copyists over many centuries. Here you can ask: what if one scriptorium had made different choices?",
           F.body, CSS.ink, { wrap: card.w, lineSpacing: 6 });
         this.btn(card.x + card.w - 220, card.bottom - bh, 220, bh, "Next  ▶", function () { self.modal.page = 2; }, { fill: C.lapis });
         this.removeNameInput();
@@ -1184,9 +1186,9 @@
         var fav = R.wanted(s, id) ? " · favor +" + R.RULES.favorWanted : "";
         var overNext = !q.ship && R.shipsQueued(s) >= e.allow;
         var opts = [
-          { on: !!q.recopy, label: (q.recopy ? "✓ " : "") + (fetch ? "Fetch & recopy" : "Recopy"), sub: rc.scribes + " scribes, " + rc.papyrus + " papyrus" + (fetch ? ", 1 ship" : "") + fav,
+          { on: !!q.recopy, label: (q.recopy ? "✓ " : "") + (fetch ? "Fetch & recopy" : "Recopy"), sub: R.plural(rc.scribes, "scribe") + ", " + R.plural(rc.papyrus, "roll") + " of papyrus" + (fetch ? ", 1 ship" : "") + fav,
             why: whyR, run: function () { return R.toggleRecopy(s, id); } },
-          { on: !!q.ship, label: (q.ship ? "✓ " : "") + "Ship copy", sub: "To " + e.to + "\n" + sc.scribes + " scribes, " + sc.papyrus + " papyrus, 1 ship" + (overNext ? " · favor −" + R.RULES.favorOverShip : ""),
+          { on: !!q.ship, label: (q.ship ? "✓ " : "") + "Ship copy", sub: "To " + e.to + "\n" + R.plural(sc.scribes, "scribe") + ", " + R.plural(sc.papyrus, "roll") + " of papyrus, 1 ship" + (overNext ? " · favor −" + R.RULES.favorOverShip : ""),
             why: whyS, run: function () { return R.toggleShip(s, id); } },
           { on: !R.isQueued(s, id), label: (!R.isQueued(s, id) ? "✓ " : "") + "Leave on shelf", sub: "Costs nothing. Risky.", why: null,
             run: function () { return { ok: true, msg: R.clearQueue(s, id) || "It stays on the shelf." }; } }
@@ -1280,7 +1282,7 @@
       var rk = R.reckoning(s);
       var bh = P ? 60 : 50;
       var limit = card.bottom - bh - 14;
-      var names = function (ids) { return ids.length ? ids.map(function (id) { return R.WORK[id].short; }).join(", ") : "None"; };
+      var names = function (ids) { return ids.length ? R.cap(ids.map(function (id) { return R.WORK[id].short; }).join(", ")) : "None"; };
       m.hist = m.hist || [];
       var go = function (page, from) { m.hist.push({ page: m.page, from: m.from || 0 }); m.page = page; m.from = from || 0; };
       var back = function () { var h = m.hist.pop(); m.page = h.page; m.from = h.from; };

@@ -65,7 +65,7 @@
   // Water works and monuments. from: the first year it can be built.
   var PROJECTS = [
     { id: "cistern", name: "Hidden rock-cut cistern", cost: 40, max: RULES.maxCisterns,
-      what: "+25 storage, catches more rain, less lost to the sun." },
+      what: "+25 storage. Catches more rain and loses less to the sun." },
     { id: "dams", name: "Check dams in the wadis", cost: 60, max: 1,
       what: "Low stone walls slow floods: +15 rain caught, half the flood damage." },
     { id: "mortar", name: "Waterproof plaster", cost: 70, max: 1,
@@ -91,25 +91,28 @@
       note: "The longest, hottest stretch, from the incense lands of Yemen and Oman north to the oasis of Hegra." },
     { id: "middle", name: "Middle leg", from: "Hegra", to: "Petra", risk: 0.05,
       note: "Desert and lava fields between Hegra and Petra. Raiders know every well." },
-    { id: "north", name: "North leg", from: "Petra", to: "Gaza & Damascus", risk: 0,
+    { id: "north", name: "North leg", from: "Petra", to: "Gaza and Damascus", risk: 0,
       note: "From Petra to the port of Gaza on the Mediterranean, and north to Damascus." }
   ];
 
   // The great powers. tribute: what they ask when an army comes.
   var COURTS = {
-    antigonids: { name: "Antigonus the One-Eyed", short: "Antigonids", army: 45, tribute: 60, gift: 20,
+    antigonids: { name: "Antigonus the One-Eyed", short: "Antigonids", ref: "the Antigonids", pl: true, army: 45, tribute: 60, gift: 20,
       who: "A general of Alexander the Great who wants all of Alexander's empire." },
-    ptolemies: { name: "The Ptolemies of Egypt", short: "Ptolemies", army: 50, tribute: 80, gift: 20, egypt: true,
+    ptolemies: { name: "The Ptolemies of Egypt", short: "Ptolemies", ref: "the Ptolemies", pl: true, army: 50, tribute: 80, gift: 20, egypt: true,
       who: "Greek kings of Egypt. Their Red Sea ports compete with your road." },
-    seleucids: { name: "The Seleucid kings", short: "Seleucids", army: 55, tribute: 100, gift: 25,
+    seleucids: { name: "The Seleucid kings", short: "Seleucids", ref: "the Seleucids", pl: true, army: 55, tribute: 100, gift: 25,
       who: "Greek kings who rule Syria from Antioch." },
-    hasmoneans: { name: "The Hasmonean kings", short: "Hasmoneans", army: 45, tribute: 90, gift: 25, marry: true,
-      who: "Jewish kings of Judea, your neighbors to the north-west." },
-    herodians: { name: "King Herod's family", short: "Herodians", army: 55, tribute: 120, gift: 30, marry: true,
+    hasmoneans: { name: "The Hasmonean kings", short: "Hasmoneans", ref: "the Hasmoneans", pl: true, army: 45, tribute: 90, gift: 25, marry: true,
+      who: "Jewish kings of Judea, your neighbors to the northwest." },
+    herodians: { name: "King Herod's family", short: "Herodians", ref: "the Herodians", pl: true, army: 55, tribute: 120, gift: 30, marry: true,
       who: "Kings of Judea under Rome. Herod's own mother was a Nabataean." },
-    rome: { name: "Rome", short: "Rome", army: 80, tribute: 300, gift: 40,
+    rome: { name: "Rome", short: "Rome", ref: "Rome", pl: false, army: 80, tribute: 300, gift: 40,
       who: "The Republic, then the Empire, that is swallowing the whole Mediterranean." }
   };
+  // ref: how a sentence names the court ("the Ptolemies", "Rome"). pl: takes a plural verb.
+  function courtRef(k, cap) { var r = COURTS[k].ref; return cap ? r.charAt(0).toUpperCase() + r.slice(1) : r; }
+  function courtVerb(k, plural, singular) { return COURTS[k].pl ? plural : singular; }
   function courtsAt(year) {
     if (year >= 106) return [];
     if (year < -301) return ["antigonids"];
@@ -142,7 +145,7 @@
   }
 
   var FACTS = [
-    "A Greek writer, Diodorus, said the Nabataeans dug cisterns with narrow mouths, sealed them, and marked them with signs only they knew. Enemies chasing them into the desert died of thirst.",
+    "A Greek writer, Diodorus, said the Nabataeans dug cisterns with narrow mouths, sealed them and marked them with signs only they knew. Enemies chasing them into the desert died of thirst.",
     "Diodorus also wrote that early Nabataeans were forbidden to build houses or plant crops, so that no enemy could force them to stay and obey.",
     "Frankincense and myrrh are dried tree sap from southern Arabia and Somalia. They were burned in temples all over the Roman world, and worth more than their weight in many spices.",
     "Petra gets very little rain, but when it does rain, water rushes down the bare rock in flash floods. Nabataean engineers caught it with dams, channels and hundreds of cisterns.",
@@ -282,7 +285,7 @@
       courtsAt(s.year).forEach(function (k) { s.rel[k] = clamp(s.rel[k] + 6); });
       return { ok: true, msg: "Your stonecutters " + name.replace(/^Carve /, "carve ") + " into the rose-red cliff (-" + c + " talents). Merchants and kings hear of it." };
     }
-    return { ok: true, msg: name + " is built (-" + c + " talents)." };
+    return { ok: true, msg: "Built: " + name + " (-" + c + " talents)." };
   }
 
   function setRiders(s, i, n) {
@@ -298,7 +301,7 @@
     if (why) return why;
     s.treasury -= RULES.stationCost;
     s.stations[i] = 1;
-    return "A walled well and caravan stop now guards the " + LEGS[i].name.toLowerCase() + " (-" + RULES.stationCost + " talents). It uses " + RULES.stationWater + " water a turn.";
+    return "A walled caravan stop with a well now guards the " + LEGS[i].name.toLowerCase() + " (-" + RULES.stationCost + " talents). It uses " + RULES.stationWater + " water a turn.";
   }
 
   // Court actions. One a turn, for all courts together.
@@ -329,7 +332,7 @@
     var c = COURTS[k];
     if (a === "gift") {
       s.treasury -= giftCost(k); s.rel[k] = clamp(s.rel[k] + 15);
-      return "Camels loaded with frankincense and silver reach " + c.short + " (-" + giftCost(k) + " talents, relations +15).";
+      return "Camels loaded with frankincense and silver reach " + courtRef(k) + " (-" + giftCost(k) + " talents, relations +15).";
     }
     if (a === "marry") {
       s.married[k] = true; s.rel[k] = clamp(s.rel[k] + 25);
@@ -337,7 +340,7 @@
     }
     s.treasury -= 15; s.rel[k] = clamp(s.rel[k] + 12);
     if (k === "rome") s.lentRome = true;
-    return "Your camel riders ride with the " + c.short + " (-15 talents, relations +12).";
+    return "Your camel riders ride with " + courtRef(k) + " (-15 talents, relations +12).";
   }
 
   // ---------- armies and history events ----------
@@ -350,7 +353,7 @@
 
   function armyPending(s, k, why) {
     var c = COURTS[k];
-    return { kind: "army", court: k, title: c.short + " march on Petra", text: why,
+    return { kind: "army", court: k, title: courtRef(k, true) + courtVerb(k, " march", " marches") + " on Petra", text: why,
       options: [
         { id: "hide", label: "Quiet defiance: vanish into the desert", note: "Take the people, herds and silver to hidden cisterns and wait for the army to go thirsty." },
         { id: "pay", label: "Pay " + tributeOf(k) + " talents of tribute", note: "Buy peace and friendship." }
@@ -392,7 +395,7 @@
       var k = courts[i];
       var p = s.rel[k] < 40 ? (40 - s.rel[k]) / 100 : 0;
       if (s.openness === "open" && s.treasury > 300) p += 0.06;
-      if (p > 0 && rng() < p) return armyPending(s, k, "The " + COURTS[k].short + " think you have grown rich and rude. Relations are " + s.rel[k] + ". An army is coming down the King's Highway toward Petra.");
+      if (p > 0 && rng() < p) return armyPending(s, k, courtRef(k, true) + courtVerb(k, " think", " thinks") + " you have grown rich and rude. Relations are " + s.rel[k] + ". An army is coming down the King's Highway toward Petra.");
     }
     return null;
   }
@@ -490,13 +493,13 @@
       s.pending = scripted(s) || randomArmy(s);
     }
     if (year === -180) news.push("Around 169 BC, a Jewish book (2 Maccabees) names \"Aretas, ruler of the Arabs\": the first Nabataean king we know by name.");
-    if (s.long && year === 106) news.push("Rome builds a new paved road, the Via Nova Traiana, from Bostra to the Red Sea (AD 111 to 114). More trade now goes north to Bostra and Palmyra.");
+    if (s.long && year === 106) news.push("Rome builds a new paved road, the Via Nova Traiana, from Bostra to the Red Sea (AD 111–114). More trade now goes north to Bostra and Palmyra.");
     if (s.long && year === 130) news.push("Emperor Hadrian visits in AD 130 and renames the city Hadriane Petra.");
 
     // 9. Debt.
     if (s.treasury < 0) {
       s.debt++;
-      if (s.debt < RULES.debtTurns) warn.push("Your treasury is in debt (" + s.treasury + " talents)! If it is still below 0 next turn, the kingdom goes bankrupt. Cut riders, lower costs, or raise tolls.");
+      if (s.debt < RULES.debtTurns) warn.push("Your treasury is in debt (" + s.treasury + " talents)! If it is still below 0 next turn, the kingdom goes bankrupt. Cut riders, lower costs or raise tolls.");
     } else s.debt = 0;
 
     var idx;
@@ -522,7 +525,7 @@
         var t = tributeOf(k);
         if (s.treasury < t) return "You need " + t + " talents. You have " + s.treasury + ".";
         s.treasury -= t; s.rel[k] = clamp(s.rel[k] + 10); s.stats.paid += t;
-        out = "You paid " + t + " talents. The " + c.short + " march home, friendlier than before (relations +10).";
+        out = "You paid " + t + " talents. " + courtRef(k, true) + courtVerb(k, " march", " marches") + " home, friendlier than before (relations +10).";
       } else {
         var ch = hideChance(s, k);
         if (rng() < ch) {
@@ -594,7 +597,7 @@
     RULES: RULES, YEARS: YEARS, LONG_YEARS: LONG_YEARS, OPENNESS: OPENNESS, TARIFFS: TARIFFS, PROJECTS: PROJECTS,
     PROJECT: PROJECT, MONUMENTS: MONUMENTS, LEGS: LEGS, COURTS: COURTS, ACTIONS: ACTIONS, FACTS: FACTS,
     makeRng: makeRng, newGame: newGame, advance: advance, decide: decide, checkEnd: checkEnd, goLong: goLong,
-    courtsAt: courtsAt, tradeAt: tradeAt, seaPressure: seaPressure, capacity: capacity, catchNormal: catchNormal,
+    courtsAt: courtsAt, courtRef: courtRef, courtVerb: courtVerb, tradeAt: tradeAt, seaPressure: seaPressure, capacity: capacity, catchNormal: catchNormal,
     spring: spring, evapRate: evapRate, leakRate: leakRate, resilience: resilience, carrying: carrying,
     legSafety: legSafety, safety: safety, upkeep: upkeep, caravanVolume: caravanVolume, tollIncome: tollIncome,
     craftIncome: craftIncome, waterUse: waterUse, shareChange: shareChange, forecast: forecast,
@@ -625,22 +628,22 @@
   // Text for the intro and the history notes Brad asked to see in the game.
   var INTRO = [
     { title: "Cisterns & Incense", sub: "312 BC · The desert of southern Jordan",
-      text: "You lead a Nabataean clan: desert nomads with camels, a few hidden cisterns, and a secret. You know where the water is.\n\n" +
+      text: "You lead a Nabataean clan: desert nomads with camels, a few hidden cisterns and a secret. You know where the water is.\n\n" +
         "Your only real advantages are that water knowledge and your place on the Incense Road. Camel caravans carry frankincense and myrrh from southern Arabia toward Gaza and the Mediterranean. Incense is light, it never spoils, and temples pay a fortune for it, so it is worth the long, dry crossing." },
     { title: "How to play", sub: "Each turn is about 20 years",
-      text: "1. In Petra Valley, build water works. Water is the hard limit on everything: people, gardens, and how many caravans can drink.\n" +
+      text: "1. In Petra Valley, build water works. Water is the hard limit on everything: people, gardens and how many caravans can drink.\n" +
         "2. Choose how open Petra is. Open means wealth; hidden means safety.\n" +
-        "3. On the Incense Road, set your tolls, guard the road with riders, and keep the great kings friendly.\n" +
+        "3. On the Incense Road, set your tolls, guard the road with riders and keep the great kings friendly.\n" +
         "4. Press Seal the Royal Ledger. Twenty years pass, and your scribes report what happened.\n\n" +
-        "Your goal: keep Petra watered, out of debt and free until AD 106, the year Rome took it in history. Do it richer than history, or play on to AD 363." }
+        "Your goal: keep Petra watered, out of debt and free until AD 106, the year Rome took it in history. Try to end richer than history did, or play on to AD 363." }
   ];
   var VIEW_NOTES = {
     petra: { title: "Petra Valley",
       text: "This is your valley, seen from the side. Rain almost never falls here, but when it does, it races down the bare rock in flash floods that can drown a stranger in the canyons. Your engineers turn those floods into a reservoir.\n\n" +
         "Water is your real technology tree. Each cistern, dam and pipeline lets more people live here and more caravans drink. The blue in the cisterns is your stored water: if it ever runs out, the clan must leave.\n\n" +
-        "The Siq, the narrow canyon into Petra, and the wadis around it turn geography into a weapon. An army can only come in a few men wide, and it cannot find your water." },
+        "The Siq, the narrow canyon into Petra, and the wadis around it turn geography into a weapon. An army can only march in a few men abreast, and it cannot find your water." },
     road: { title: "The Incense Road & Courts",
-      text: "Frankincense and myrrh come from the far south of Arabia. Caravans walk them north past Hegra and through Petra to Gaza and Damascus. More reliable water and safer roads mean longer, safer routes, and higher tolls.\n\n" +
+      text: "Frankincense and myrrh come from the far south of Arabia. Caravans walk them north past Hegra and through Petra to Gaza and Damascus. More reliable water and safer roads mean longer caravan routes and higher tolls.\n\n" +
         "Watch the Red Sea. Greek and Roman ships carry incense to Egypt's ports of Myos Hormos and Berenice. If your tolls are too high or your road is unsafe, merchants switch to the sea, and Petra starves of silver even while its water still flows." }
   };
 
@@ -861,7 +864,7 @@
       }
       for (var i = 0; i < 3; i++) if (R.legSafety(s, i) < 0.8) return { view: "road", leg: i, text: "The " + R.LEGS[i].name.toLowerCase() + " needs more guards: add a rider" };
       var low = R.courtsAt(s.year).filter(function (k) { return s.rel[k] < 40; })[0];
-      if (low && !s.courtDone) return { view: "road", text: "The " + R.COURTS[low].short + " are unfriendly: visit their court" };
+      if (low && !s.courtDone) return { view: "road", text: R.courtRef(low, true) + R.courtVerb(low, " are unfriendly: visit their court", " is unfriendly: visit its court") };
       return { view: null, text: "Ready: Seal the Royal Ledger" };
     }
 
@@ -902,7 +905,7 @@
       this.flash = "";
       if (!force) {
         var reasons = [], f = R.forecast(s);
-        if (!this.visitedRoad) reasons.push({ t: "You haven't looked at the Incense Road this turn. That is where you set tolls, guard caravans, and talk to kings.", view: "road" });
+        if (!this.visitedRoad) reasons.push({ t: "You haven't looked at the Incense Road this turn. That is where you set tolls, guard caravans and talk to kings.", view: "road" });
         if (f.dry < R.capacity(s) * 0.1) reasons.push({ t: "In a dry year your water could fall to about " + Math.max(0, f.dry) + ". If it reaches 0, the clan must leave the valley.", view: "petra" });
         if (f.silver < 0 && s.treasury + f.silver < 0) reasons.push({ t: "Your silver could fall below 0. Riders cost " + R.RULES.riderCost + " talents each per turn.", view: "road" });
         for (var i = 0; i < 3; i++) if (R.legSafety(s, i) < 0.8) { reasons.push({ t: "The " + R.LEGS[i].name.toLowerCase() + " is only " + Math.round(R.legSafety(s, i) * 100) + "% safe. Raiders will rob caravans and merchants will leave. Add a rider or a waystation.", view: "road", leg: i }); break; }
@@ -1050,7 +1053,7 @@
         var f = R.forecast(s);
         self.modal = { kind: "note", title: "Your water, explained", text:
           "Storage: " + cap + " (" + R.plural(n, "cistern") + (s.built.tunnel ? " + the Siq reservoir" : "") + ").\n" +
-          "A normal winter catches " + R.catchNormal(s) + (R.spring(s) ? ", plus " + R.spring(s) + " from the spring pipeline" : "") + ". A drought catches half.\n" +
+          "A normal winter catches " + R.catchNormal(s) + (R.spring(s) ? ", plus " + R.spring(s) + " from the spring pipeline" : "") + ". A drought catches only about 40% of that.\n" +
           "Each turn: people, herds and caravans drink about " + f.use + ". The sun takes " + Math.round(R.evapRate(s) * 100) + "% of what is left, and leaks take " + Math.round(R.leakRate(s) * 100) + "%.\n" +
           "Your water can keep about " + R.commas(R.carrying(s)) + " people. Petra has " + R.commas(s.people) + ".\n" +
           "Earthquake strength of your cisterns: " + R.resilience(s) + " / 100.\n\n" +
@@ -1104,7 +1107,7 @@
       this.heading(rx, y, s.courtDone ? "FOREIGN COURTS (ambassadors sent this turn)" : "FOREIGN COURTS (one visit a turn)");
       y += P ? 22 : 20;
       if (!courts.length) {
-        this.T(rx, y, "Since AD 106 Petra belongs to Rome's province of Arabia. The governor in Bostra makes war and peace now. Rome also takes half your tolls.", F.small - 3, CSS.muted, { wrap: rw });
+        this.T(rx, y, "Since AD 106, Petra has belonged to Rome's province of Arabia. The governor in Bostra makes war and peace now. Rome also takes half your tolls.", F.small - 3, CSS.muted, { wrap: rw });
         return;
       }
       var bottom = this.H - (P ? 112 : 66) - 6;
@@ -1385,7 +1388,7 @@
       var p = s.pending;
       if (m.step === "decision" && p) {
         if (p.kind === "quake") { this.drawQuake(card); return; }
-        y = this.cardHeading(card, p.title, p.kind === "army" ? "Relations with the " + R.COURTS[p.court].short + ": " + s.rel[p.court] : "A choice for the " + s.name);
+        y = this.cardHeading(card, p.title, p.kind === "army" ? "Relations with " + R.courtRef(p.court) + ": " + s.rel[p.court] : "A choice for the " + s.name);
         var t = this.T(card.x, y, p.text, F.small, CSS.ink, { wrap: card.w, lineSpacing: 4 });
         y += t.height + 14;
         var obh = P ? 92 : 70;
@@ -1435,10 +1438,10 @@
 
     drawQuake(card) {
       var s = this.s, F = this.F, self = this, P = this.portrait, m = this.modal;
-      var y = this.cardHeading(card, "19 May, AD 363: the earthquake", "A great quake shakes the whole region");
+      var y = this.cardHeading(card, "May 19, AD 363: the earthquake", "A great quake shakes the whole region");
       var res = R.resilience(s);
       var t = this.T(card.x, y, "Before dawn the ground heaves. Columns topple, houses fall, and carved facades crack. Deep rock-cut cisterns lined with waterproof plaster survive far better than buildings on the surface.\n\n" +
-        "To survive, Petra needs earthquake-strong cisterns (60+, you have " + res + "), water at least 30% full (you have " + Math.round(s.water / R.capacity(s) * 100) + "%), and 100 talents to rebuild (you have " + s.treasury + ").", F.small, CSS.ink, { wrap: card.w, lineSpacing: 4 });
+        "To survive, Petra needs earthquake-strong cisterns (60+, you have " + res + "), water at least 30% full (you have " + Math.round(s.water / R.capacity(s) * 100) + "%) and 100 talents to rebuild (you have " + s.treasury + ").", F.small, CSS.ink, { wrap: card.w, lineSpacing: 4 });
       var bh = P ? 60 : 50;
       this.btn(card.x + card.w - 280, card.bottom - bh, 280, bh, "See what survives  ▶", function () {
         R.decide(s, "quake"); R.checkEnd(s); self.modal = { kind: "end" };
@@ -1454,7 +1457,7 @@
       var y = this.cardHeading(card, titles[o.reason], "The Chronicle of the " + s.name + " · " + R.fmtYear(s.year));
       var texts = {
         client: "Emperor Trajan's governor rides south from Syria, expecting to make Nabataea a Roman province. Instead he finds a rich, watered, loyal friend of Rome. For now, the emperor lets your house rule on as a client kingdom. That is better than history: in the real AD 106, Rome annexed Nabataea as the province of Arabia Petraea.",
-        annexed: "In AD 106, as in history, Emperor Trajan makes Nabataea a Roman province, Arabia Petraea, with hardly a battle. Your house kept Petra watered, paid and free for over 400 years, and handed Rome one of the richest cities of the desert. That is the historical ending. Beating history means staying a kingdom past 106, or ending richer: play on to AD 363, or try again.",
+        annexed: "In AD 106, as in history, Emperor Trajan makes Nabataea a Roman province, Arabia Petraea, with hardly a battle. Your house kept Petra watered, out of debt and free for over 400 years, and handed Rome one of the richest cities of the desert. That is the historical ending. Beating history means staying a kingdom past 106, or ending richer: play on to AD 363, or try again.",
         survived: "Petra is battered, but its deep cisterns hold. The city lives on, smaller, into the Byzantine age: Christians later build churches here and keep written records on papyrus scrolls. Your engineers' water outlasted the incense trade itself.",
         ruin: "With weak cisterns and empty coffers, Petra cannot rebuild. Trade had already moved to the sea and to other roads; now the water system cracks too. The earthquake of AD 363 finishes a weakened city, and Petra slowly shrinks into a quiet ruin.",
         dry: "The last cistern is scraped dry. Without water there are no caravans, no gardens and no city, and the clan must leave the valley. In the desert, water is the hard limit on everything.",
@@ -1483,7 +1486,7 @@
       var summary = o.won ? "The " + s.name + " " + (o.reason === "survived" ? "kept Petra alive through the AD 363 earthquake" : "kept Petra free until AD 106")
         : "The " + s.name + " ruled until " + R.fmtYear(s.year);
       var btns = [];
-      if (o.won && !s.long) btns.push(["Play on to AD 363", function () { R.goLong(s); self.modal = { kind: "note", title: "Roman Petra", text: "Petra is now part of Rome's province of Arabia (or Rome's closest friend). No more wars with kings, but Rome takes half your tolls, and trade slowly moves to the sea and to the new road through Bostra.\n\nYour goal: be ready for the great earthquake of AD 363. Earthquake-strong cisterns (waterproof plaster helps most), full water, and 100 talents of silver." }; }, C.teal]);
+      if (o.won && !s.long) btns.push(["Play on to AD 363", function () { R.goLong(s); self.modal = { kind: "note", title: "Roman Petra", text: "Petra is now part of Rome's province of Arabia (or Rome's closest friend). No more wars with kings, but Rome takes half your tolls, and trade slowly moves to the sea and to the new road through Bostra.\n\nYour goal: be ready for the great earthquake of AD 363. Earthquake-strong cisterns (waterproof plaster helps most), full water and 100 talents of silver." }; }, C.teal]);
       btns.push(["Play again", function () { self.scene.restart({ game: self.gameEntry }); }, C.terra]);
       btns.push(["Back to the journeys", function () { GHG.finish(self, { won: o.won, summary: summary }); }, C.ink]);
       if (P) {

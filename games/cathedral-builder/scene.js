@@ -132,11 +132,11 @@
   COMMISSIONS.forEach(function (c) { COMM[c.id] = c; });
 
   var FACTS = [
-    "Chartres Cathedral burned on 10 June 1194. Its holiest relic, a tunic said to be worn by the Virgin Mary, survived in the crypt, and the people took that as a sign to rebuild. Most of the new cathedral stood by about 1220.",
+    "Chartres Cathedral burned on 10 June 1194. Its holiest relic, a tunic said to have been worn by the Virgin Mary, survived in the crypt, and the people took that as a sign to rebuild. Most of the new cathedral stood by about 1220.",
     "A pointed arch pushes down more steeply than a round one, so Gothic builders could make walls taller and thinner, with room for huge windows.",
     "A vault pushes outward on the walls under it. Flying buttresses are stone arms on the outside that catch that push and carry it down to the ground.",
     "Medieval lime mortar sets slowly, over weeks and months. Builders often stopped laying stone in winter and covered the tops of walls with straw to keep the frost out.",
-    "Stone was lifted with treadwheel cranes: one or two workers walked inside a big wooden wheel, like a hamster, to wind up the rope.",
+    "Stone was lifted with treadwheel cranes: one or two workers walked inside a big wooden wheel, like hamsters, to wind up the rope.",
     "Masons cut a small personal sign, a mason's mark, into the stones they shaped. It showed whose work it was, so they could be paid for it.",
     "Medieval glassmakers colored glass by adding metals: cobalt for deep blue and copper for ruby red. The blue glass of Chartres is world famous.",
     "The choir vault of Beauvais Cathedral was built higher than any other, about 48 meters. In 1284, twelve years after it was finished, part of it fell down.",
@@ -158,7 +158,7 @@
           run: function (s) { s.florins -= 25; s.store.stone += 12; addPP(s, 6); return "The oxen hauled 12 loads of stone through the mud."; } },
         { label: "Lay a timber road", cost: "-8 timber · no more spring mud, +" + RULES.roadBonus + " stone loads every season",
           ok: function (s) { return s.store.timber >= 8; }, why: "You need 8 timber in your stores.",
-          run: function (s) { s.store.timber -= 8; s.road = true; return "Your carpenters laid logs side by side across the mud: a \"corduroy road\". The carts roll easily now."; } },
+          run: function (s) { s.store.timber -= 8; s.road = true; return "Your carpenters laid logs side by side across the mud: a \"corduroy road.\" The carts roll easily now."; } },
         { label: "Dig drains while you wait", cost: "Free · +4% phase progress, structure +5",
           run: function (s) { addPP(s, 4); s.integrity = clamp(s.integrity + 5); return "Your masons dug drains around the foundations. Dry ground means the building won't settle and crack later."; } }
       ] },
@@ -184,7 +184,7 @@
           run: function (s) { s.store.stone -= 10; s.store.timber -= 6; addPP(s, 9); s.integrity = clamp(s.integrity + 10); s.favor = clamp(s.favor - 10); return "The flying buttresses went up and the walls stopped leaning. The Bishop's chapel waits."; } },
         { label: "Build the Bishop's chapel", cost: "+45 florins, Bishop's favor +10 · +1% phase progress, structure -6",
           run: function (s) { s.florins += 45; s.stats.earned += 45; s.favor = clamp(s.favor + 10); addPP(s, 1); s.integrity = clamp(s.integrity - 6); return "The Bishop paid well for his chapel, but the high walls stood unbraced for another season."; } },
-        { label: "Train another senior mason", cost: "-20 florins · +" + RULES.extraMasons + " masons allowed for good, +5% phase progress",
+        { label: "Train another master mason", cost: "-20 florins · +" + RULES.extraMasons + " masons allowed for good, +5% phase progress",
           ok: function (s) { return s.florins >= 20; }, why: "You need 20 florins for the mason's training and test.",
           run: function (s) { s.florins -= 20; s.bonusMasons = RULES.extraMasons; addPP(s, 5); return "You paid for a journeyman to be tested and made a master mason. Your lodge can now take " + RULES.extraMasons + " more masons."; } }
       ],
@@ -231,7 +231,7 @@
         { label: "Pay night watchmen", cost: "-10 florins · they keep water barrels ready",
           ok: function (s) { return s.florins >= 10; }, why: "You need 10 florins.",
           run: function (s) { s.florins -= 10; return "Lightning struck once. The watchmen put out the fire in minutes."; } },
-        { label: "Trust to luck", cost: "Free · half a chance of a fire",
+        { label: "Trust to luck", cost: "Free · an even chance of fire",
           run: function (s) {
             if (s.rng() < 0.5) { s.store.timber = Math.max(0, s.store.timber - 6); s.integrity = clamp(s.integrity - 6);
               return "Lightning set a scaffold on fire. You lost 6 timber, and the heat cracked some stone (structure -6)."; }
@@ -254,7 +254,7 @@
           ok: function (s) { return s.florins >= 15; }, why: "You need 15 florins.",
           run: function (s) { s.florins -= 15; return "You paid 15 florins to the King's officers."; } },
         { label: "Ask the Bishop to plead", cost: "Bishop's favor -8",
-          run: function (s) { s.favor = clamp(s.favor - 8); return "The Bishop got the tax cancelled, and he won't let you forget it."; } }
+          run: function (s) { s.favor = clamp(s.favor - 8); return "The Bishop got the tax canceled, and he won't let you forget it."; } }
       ] },
     { id: "feast", title: "Pilgrims for the great feast", when: function (s) { return season(s) === "Summer" && s.phase >= 2; },
       text: "Thousands of pilgrims are coming for the Feast of the Assumption on 15 August. The canons want to hold the service inside your half-built church.",
@@ -265,7 +265,7 @@
           run: function (s) { s.favor = clamp(s.favor - 4); return "The service was held outside in the rain. The canons grumbled."; } }
       ] },
     { id: "villard", title: "A traveling master builder", when: function (s) { return s.phase >= 3; },
-      text: "A master builder passing through town carries a sketchbook full of drawings: vaults, cranes, and the rose windows of other cathedrals.",
+      text: "A master builder passing through town carries a sketchbook full of drawings: vaults, cranes and the rose windows of other cathedrals.",
       options: [
         { label: "Pay to copy his drawings", cost: "-10 florins · +6% phase progress",
           ok: function (s) { return s.florins >= 10; }, why: "You need 10 florins.",
@@ -300,7 +300,7 @@
   function matList(m) {
     var out = [];
     MATERIALS.forEach(function (x) { if (m[x.id]) out.push(m[x.id] + " " + x.short.toLowerCase()); });
-    return out.join(", ");
+    return out.length > 1 ? out.slice(0, -1).join(", ") + " and " + out[out.length - 1] : out.join("");
   }
 
   function newGame(name, rng) {
@@ -407,7 +407,7 @@
   }
   function whyNotDismiss(s, id) {
     if (s.crew[id] <= 0) return "You have no " + CREW[id].name.toLowerCase() + " to send home.";
-    if (s.crew[id] - 1 < lent(s, id)) return "Those " + CREW[id].name.toLowerCase() + " are lent out on a commission this season. Cancel it first.";
+    if (s.crew[id] - 1 < lent(s, id)) return (lent(s, id) === 1 ? "That " + CREW[id].one + " is" : "Those " + CREW[id].name.toLowerCase() + " are") + " lent out on a commission this season. Cancel it first.";
     return null;
   }
   function dismiss(s, id) {
@@ -482,7 +482,7 @@
     if (s.commission === id) {
       Object.keys(c.use).forEach(function (k) { s.store[k] += c.use[k]; });
       s.commission = null;
-      return "Commission cancelled. Your crew and materials are back on the cathedral.";
+      return "Commission canceled. Your crew and materials are back on the cathedral.";
     }
     var why = whyNotCommission(s, id);
     if (why) return why;
@@ -644,8 +644,8 @@
     { id: "Saint-Julien", who: "Saint Julian" }
   ];
   var TOURS = [
-    { name: "York Minster, England", look: "Stone masonry, the huge Great East Window, and a crypt under the choir. Building took about 250 years (1220 to 1472).", after: 1 },
-    { name: "Notre-Dame de Paris, France", look: "Ribbed vaults, flying buttresses, and the oak roof called \"the forest\", rebuilt after the 2019 fire.", after: 2 },
+    { name: "York Minster, England", look: "Stone masonry, the huge Great East Window and a crypt under the choir. Building took about 250 years (1220 to 1472).", after: 1 },
+    { name: "Notre-Dame de Paris, France", look: "Ribbed vaults, flying buttresses and the oak roof called \"the forest,\" rebuilt after the 2019 fire.", after: 2 },
     { name: "Chartres Cathedral, France", look: "Flying buttresses, and the most complete set of medieval stained glass in the world, with its famous blue.", after: 3 }
   ];
 
@@ -730,11 +730,11 @@
       if (t === "works") {
         this.modal = { kind: "note", title: "The Cathedral Works", text:
           "This is your building site. The drawing shows a slice through the cathedral, and it grows as you build.\n\n" +
-          "Every season:\n1. Hire the crew this phase needs. Each crew row says what they do.\n2. Buy the stone, timber, glass and lead they will use in the Quarry & Market.\n3. Choose a pace: Rush, Steady or Repair.\n4. Press Close the Season. The Clerk of the Works reports what happened.\n\n" +
+          "Every season:\n1. Hire the crew this phase needs. Each crew row says what they do.\n2. In the Quarry & Market, buy the stone, timber, glass and lead they will use.\n3. Choose a pace: Rush, Steady or Repair.\n4. Press Close the season. The Clerk of the Works reports what happened.\n\n" +
           "The gold button at the " + (P ? "top" : "top right") + " always shows your next step." };
       } else {
         this.modal = { kind: "note", title: "The Quarry & Market", text:
-          "Ox carts bring stone from the quarry, oak from the forests, and glass and lead from the workshops. They can only bring so many loads each season, and the weather matters: spring mud and the autumn harvest slow the stone carts.\n\n" +
+          "Ox carts bring stone from the quarry, oak from the forests and glass and lead from the workshops. They can only bring so many loads each season, and the weather matters: spring mud and the autumn harvest slow the stone carts.\n\n" +
           (P ? "At the top" : "On the left") + ", buy materials. The button \"Buy what my crews need\" buys exactly what your crews will use this season.\n\n" +
           (P ? "Below" : "On the right") + ", see where your money comes from and goes, and take a commission: lend some of your crew to the town for a season, for pay." };
       }
@@ -999,7 +999,7 @@
       if (s.done) {
         if (s.pace !== "repair") return { text: "Choose the Repair pace to strengthen the walls", act: "pace" };
         if (s.crew.mason === 0) return { text: "Hire masons to do the repairs", act: "hire", crew: "mason" };
-        return { text: "Ready: press Close the Season", act: "ready" };
+        return { text: "Ready: press Close the season", act: "ready" };
       }
       // a crew this phase needs but has none of
       var order = ["mason", "carpenter", "glazier"].filter(function (id) { return ph.jobs[id]; });
@@ -1014,7 +1014,7 @@
       }
       var idleId = ["glazier", "carpenter", "mason"].filter(function (id) { return !ph.jobs[id] && s.crew[id] - R.lent(s, id) > 0; })[0];
       if (idleId) return { text: R.CREW[idleId].name + " have no work in this phase: send them home", act: "dismiss", crew: idleId };
-      return { text: "Ready: press Close the Season", act: "ready" };
+      return { text: "Ready: press Close the season", act: "ready" };
     }
     doStep(step) {
       if (step.act === "market") this.setTab("market");
@@ -1090,7 +1090,7 @@
         strip.on("pointerup", function () { self.flash = ""; self.refresh(); });
       }
       var ready = this.nextStep().act === "ready";
-      var cb = this.btn(W - bw - 16, y + 9, bw, fh - 18, "Close the Season  ▶", function () { self.doClose(); },
+      var cb = this.btn(W - bw - 16, y + 9, bw, fh - 18, "Close the season  ▶", function () { self.doClose(); },
         { fill: C.cobalt, stroke: C.gold, strokeW: ready ? 4 : 2, sub: "and submit the ledger" });
       if (ready) this.pulse(cb);
     }
@@ -1109,7 +1109,7 @@
         });
         ["mason", "carpenter", "glazier"].forEach(function (id) {
           var idle = s.crew[id] - R.lent(s, id);
-          if (idle > 0 && (s.done ? !(id === "mason" && s.pace === "repair") : !ph.jobs[id])) reasons.push("You are paying " + R.plural(idle, R.CREW[id].one) + " who have no work " + (s.done ? "left" : "in this phase") + ".");
+          if (idle > 0 && (s.done ? !(id === "mason" && s.pace === "repair") : !ph.jobs[id])) reasons.push("You are paying " + R.plural(idle, R.CREW[id].one) + " who " + (idle === 1 ? "has" : "have") + " no work " +(s.done ? "left" : "in this phase") + ".");
         });
         var after = s.florins + R.netForecast(s);
         if (after < 0) reasons.push("After wages you will be " + (-after) + " florins in debt. Two seasons in debt and the works stop. Send some crew home, or take a commission.");
@@ -1235,7 +1235,7 @@
         var task;
         if (!job) task = s.done ? "Nothing left to build" : "No work in this phase";
         else task = job.task + " · " + R.matList(job.use) + " each";
-        if (R.lent(s, c.id)) task = R.lent(s, c.id) + " lent out. " + task;
+        if (R.lent(s, c.id)) task = R.lent(s, c.id) + " lent out. " + task.charAt(0).toUpperCase() + task.slice(1);
         self.T(tx, y + (rh - 6) / 2, task, F.small - 4, job ? CSS.ink : CSS.muted, { origin: [0, 0.5], wrap: tw });
         y += rh;
       });
@@ -1301,7 +1301,7 @@
         var price = R.RULES.price[m.id], lf = R.left(s, m.id);
         self.box(lx, y, lw, rh - 6, C.white, 0.5, C.rule, 1);
         self.T(lx + 10, y + 4, m.name + " · " + price + " fl", F.small, CSS.ink, { bold: true });
-        self.T(lx + 10, y + rh - 10, "in stores " + s.store[m.id] + " · " + lf + " more loads this season", F.small - 4, lf ? CSS.muted : CSS.crimson, { origin: [0, 1], bold: !lf });
+        self.T(lx + 10, y + rh - 10, "In stores " + s.store[m.id] + " · " + R.plural(lf, "more load") + " this season", F.small - 4, lf ? CSS.muted : CSS.crimson, { origin: [0, 1], bold: !lf });
         var why = R.whyNotBuy(s, m.id);
         self.btn(lx + lw - bw * 2 - 12, y + 5, bw, rh - 16, "Buy 1", function () { self.flash = R.buy(s, m.id, 1); },
           { fill: C.cobalt, size: F.small - 1, enabled: !why, why: why });
@@ -1319,7 +1319,7 @@
       if (need && R.canBuyNeeded(s)) this.pulse(nb);
       y += bh + 10;
       var se = R.season(s);
-      var note = se === "Spring" && !s.road ? "Spring mud: " + R.RULES.springMud + " fewer stone loads." : se === "Autumn" ? "Harvest: carters are in the fields, " + R.RULES.harvestHaul + " fewer stone loads." :
+      var note = se === "Spring" && !s.road ? "Spring mud: " + R.RULES.springMud + " fewer stone loads." : se === "Autumn" ? "Harvest: the carters are in the fields, so there are " + R.RULES.harvestHaul + " fewer stone loads." :
         se === "Winter" ? "Winter: oaks are felled now, so there is more timber." : s.road ? "Your timber road brings " + R.RULES.roadBonus + " extra stone loads." : "";
       if (note) { var nt = this.T(lx, y, note, F.small - 3, CSS.cobalt, { bold: true, wrap: lw }); y += nt.height + 8; }
 
@@ -1341,7 +1341,7 @@
         ["Bishop & Chapter's grant", "+" + R.grant(s)],
         ["Pilgrims' offerings", "+" + R.pilgrims(s)],
         ["Commission", R.commissionPay(s) ? "+" + R.commissionPay(s) : "0"],
-        ["Wages (" + (s.crew.mason + s.crew.carpenter + s.crew.glazier) + " workers)", "−" + R.wages(s)]
+        ["Wages (" + R.plural(s.crew.mason + s.crew.carpenter + s.crew.glazier, "worker") + ")","−" + R.wages(s)]
       ];
       var lh = P ? 28 : 23;
       rows.forEach(function (r) {
@@ -1413,7 +1413,7 @@
       var bh = P ? 64 : 50;
       if (this.modal.page === 1) {
         var y = this.cardHeading(card, "Stones & Charters: Building a Gothic Cathedral", "1194 · A cathedral town in northern France");
-        this.T(card.x, y, "On a June night in 1194, fire swept through the old cathedral. Only the crypt survived, with its holy relics. The Bishop and the canons have decided to build again, bigger and brighter, in the new style that we now call Gothic: pointed arches, ribbed vaults, flying buttresses, and walls of colored glass.\n\nThey have chosen you as their master builder.",
+        this.T(card.x, y, "On a June night in 1194, fire swept through the old cathedral. Only the crypt survived, with its holy relics. The Bishop and the canons have decided to build again, bigger and brighter, in the new style that we now call Gothic: pointed arches, ribbed vaults, flying buttresses and walls of colored glass.\n\nThey have chosen you as their master builder.",
           F.body, CSS.ink, { wrap: card.w, lineSpacing: 6 });
         this.btn(card.x + card.w - 220, card.bottom - bh, 220, bh, "Next  ▶", function () { self.modal.page = 2; }, { fill: C.cobalt });
       } else {
@@ -1539,14 +1539,14 @@
     drawTrips(card) {
       var s = this.s, F = this.F, self = this, P = this.portrait;
       var y = this.cardHeading(card, "Field trips: real Gothic cathedrals", "360° tours you can explore");
-      var t = this.T(card.x, y, "The links are on the page below the game, under \"Listen & watch\". They open in a new tab, so your cathedral stays right here. Each phase you finish adds a cathedral to visit with what to look for.", F.small, CSS.ink, { wrap: card.w, lineSpacing: 4 });
+      var t = this.T(card.x, y, "The links are on the page below the game, under \"Listen & watch.\" They open in a new tab, so your cathedral stays right here. Each phase you finish unlocks another cathedral to visit, with tips on what to look for.", F.small, CSS.ink, { wrap: card.w, lineSpacing: 4 });
       y += t.height + 14;
       TOURS.forEach(function (tr) {
         var open = s && s.milestones.indexOf(tr.after) >= 0 || (s && s.done);
         var h = P ? 120 : 76;
         self.box(card.x, y, card.w, h, open ? C.white : C.vellumDark, open ? 0.7 : 1, open ? C.gold : C.rule, open ? 3 : 1);
         self.T(card.x + 12, y + 8, (open ? "★ " : "") + tr.name, F.small, open ? CSS.ink : CSS.muted, { bold: true });
-        self.T(card.x + 12, y + (P ? 38 : 32), open ? "Look for: " + tr.look : "Finish phase " + tr.after + " (" + R.PHASES[tr.after - 1].short + ") to learn what to look for here.", F.small - 3, open ? CSS.ink : CSS.muted, { wrap: card.w - 24 });
+        self.T(card.x + 12, y + (P ? 38 : 32), open ? "Look for: " + tr.look : "Finish Phase " + tr.after + " (" + R.PHASES[tr.after - 1].short + ") to learn what to look for here.", F.small - 3, open ? CSS.ink : CSS.muted, { wrap: card.w - 24 });
         y += h + 10;
       });
       var bh = P ? 60 : 50;
@@ -1556,7 +1556,7 @@
     drawEnd(card) {
       var s = this.s, F = this.F, self = this, P = this.portrait, m = this.modal;
       var years = Math.floor(s.q / 4), qs = s.q % 4;
-      var took = R.plural(years, "year") + (qs ? ", " + R.plural(qs, "season") : "");
+      var took = years ? R.plural(years, "year") + (qs ? ", " + R.plural(qs, "season") : "") : R.plural(qs, "season");
       var titles = {
         consecrated: "The cathedral is consecrated!",
         collapse: "The vault has fallen",
@@ -1585,7 +1585,7 @@
       y += lt.height + 10;
       this.T(card.x, y, "WHY GOTHIC TOOK DECADES", F.small - 2, CSS.crimson, { bold: true });
       y += 22;
-      var why = "Your game ran fast. Real Chartres was one of the quickest: most of it stood about 26 years after the fire, and it was consecrated in 1260. York Minster took about 250 years, and Cologne 632. The same problems you faced slowed them down: money ran out, stone carts stuck in mud, frost stopped the mortar, and walls had to wait for their buttresses. Visit the real ones on the Field trips links below the game.";
+      var why = "Your game ran fast. Real Chartres was one of the quickest: most of it stood about 26 years after the fire, and it was consecrated in 1260. York Minster took about 250 years, and Cologne 632. The same problems you faced slowed them down: money ran out, stone carts stuck in mud, frost stopped the mortar, and walls had to wait for their buttresses. Visit the real ones with the Field trips links below the game.";
       this.T(card.x, y, why, F.small - 3, CSS.muted, { wrap: card.w, lineSpacing: 3 });
       var bh = P ? 60 : 50;
       var bw1 = P ? (card.w - 12) / 2 : 220;

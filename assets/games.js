@@ -9,8 +9,8 @@ window.GHG = {
   eras: [
     { id: "ancient",     name: "Ancient World",      short: "Ancient",     from: -3500, to: 500 },
     { id: "medieval",    name: "Middle Ages",        short: "Medieval",    from: 500,   to: 1450 },
-    { id: "exploration", name: "Age of Exploration", short: "Explore", from: 1450,  to: 1750 },
-    { id: "frontier",    name: "Industry & Frontier", short: "1800s",  from: 1750,  to: 1900 },
+    { id: "exploration", name: "Age of Exploration", short: "Exploration", from: 1450,  to: 1750 },
+    { id: "frontier",    name: "Industry & Frontier", short: "Frontier",  from: 1750,  to: 1900 },
     { id: "modern",      name: "Modern Era",         short: "1900s",       from: 1900,  to: 2000 }
   ],
 
@@ -30,7 +30,7 @@ window.GHG = {
       era: "ancient", start: -1775, end: -1761,
       place: "Mari on the middle Euphrates (modern Syria), between Aleppo and Babylon",
       regions: ["middle-east"],
-      hook: "Rule Mari as King Zimri-Lim. Answer clay-tablet letters from rival kings, send gifts counted to the last jar of oil, keep the tribes loyal, and get ready for Hammurabi of Babylon.",
+      hook: "Rule Mari as King Zimri-Lim. Answer clay-tablet letters from rival kings, send gifts counted to the last jar of oil, keep the tribes loyal and get ready for Hammurabi of Babylon.",
       manage: ["Barley, oil, silver & tin", "Couriers & exact gifts", "Tribes & alliances"],
       ready: true,
       // Brad's recommended reading (2026-11-29). Plain library links for now: swap in affiliate links when ready.
@@ -39,7 +39,7 @@ window.GHG = {
           url: "https://search.worldcat.org/search?q=From+the+Mari+Archives+Sasson" },
         { title: "Letters to the King of Mari (2003)", author: "Wolfgang Heimpel",
           url: "https://search.worldcat.org/search?q=Letters+to+the+King+of+Mari+Heimpel" },
-        { title: "Archives Royales de Mari (ARM), especially volumes 26/1, 26/2 and 27", author: "various editors",
+        { title: "Archives royales de Mari (ARM), especially volumes 26/1, 26/2 and 27", author: "various editors",
           url: "https://search.worldcat.org/search?q=Archives+royales+de+Mari" }
       ],
       references: [
@@ -69,7 +69,7 @@ window.GHG = {
       era: "ancient", start: -245, end: 391,
       place: "Alexandria, Egypt",
       regions: ["mediterranean"],
-      hook: "Keep the great Library's books alive for 600 years. Papyrus rots, patrons change and wars come: choose which scrolls to recopy, and which to ship to safety.",
+      hook: "Keep the great Library's books alive for 600 years. Papyrus rots, patrons change and wars come: choose which scrolls to recopy and which to ship to safety.",
       manage: ["Scribes & papyrus", "Ships to other cities", "Patron's favor"],
       ready: true,
       books: []
@@ -80,7 +80,7 @@ window.GHG = {
       era: "ancient", start: -312, end: 106,
       place: "Petra and the Incense Road, from southern Arabia to Gaza and Damascus",
       regions: ["middle-east"],
-      hook: "Lead a desert clan that knows where the water is. Hide cisterns, tame flash floods, tax the frankincense caravans, and keep Petra free from kings and Rome.",
+      hook: "Lead a desert clan that knows where the water is. Hide cisterns, tame flash floods, tax the frankincense caravans and keep Petra free from kings and Rome.",
       manage: ["Water & cisterns", "Incense tolls", "Kings & Rome"],
       ready: true,
       books: [],
@@ -98,8 +98,8 @@ window.GHG = {
       era: "medieval", start: 1150, end: 1350, guess: true,
       place: "A castle in medieval Europe",
       regions: ["europe"],
-      hook: "Hold your castle through a siege. Every soldier must be fed, so balance soldiers, supplies, and how many days you can last.",
-      manage: ["Soldiers", "Food stores", "Days under siege"],
+      hook: "Hold your castle through a siege. Every soldier must be fed, so balance soldiers, supplies and how long you can last.",
+      manage: ["Soldiers", "Food stores", "Time under siege"],
       // Phaser scene is published from the CastleSiege repo (live since 2026-11-28).
       // If it ever fails to load, the hub falls back to the placeholder, which links to playUrl.
       sceneUrl: "https://13oo12adley.github.io/CastleSiege/scene.js",
@@ -113,7 +113,7 @@ window.GHG = {
       era: "medieval", start: 1350, end: 1400,
       place: "A walled craft town in 14th-century Europe",
       regions: ["europe"],
-      hook: "Rise from apprentice to master armorer and glazier, in a guild that fixes every price, rations every bar of iron, and inspects every piece.",
+      hook: "Rise from apprentice to master armorer and glazier in a guild that fixes every price, rations every bar of iron and inspects every piece.",
       manage: ["Iron, glass & lead", "Fixed prices & quotas", "Guild standing"],
       ready: true,
       books: []
@@ -124,7 +124,7 @@ window.GHG = {
       era: "medieval", start: 1194, end: 1260,
       place: "A cathedral town in northern France, after the fire of 1194",
       regions: ["europe"],
-      hook: "Be the master builder of a Gothic cathedral. Hire masons, carpenters and glaziers, haul stone through the mud, and raise vaults and flying buttresses that won't fall down.",
+      hook: "Be the master builder of a Gothic cathedral. Hire masons, carpenters and glaziers, haul stone through the mud and raise vaults and flying buttresses that won't fall down.",
       manage: ["Stone, timber & glass", "Masons, carpenters & glaziers", "Structure & money"],
       ready: true,
       books: [],
@@ -142,24 +142,24 @@ window.GHG = {
       slug: "exploration-cartography",
       title: "Padrão & Portolan: Age of Exploration Cartography",
       era: "exploration", start: 1434, end: 1522,
-      place: "The Atlantic coast of Africa, the Caribbean, and around the world with Magellan",
+      place: "The Atlantic coast of Africa, the Caribbean and around the world with Magellan",
       regions: ["atlantic", "world"],
       hook: "Be a royal cosmographer. Send ships to unknown coasts and ink what their pilots measure onto the master chart, mistakes and all. Latitude can be measured; longitude is only a guess.",
       manage: ["Ships & stores", "Instruments", "Chart accuracy"],
       ready: true,
       // Plain library links for now: swap in affiliate links when ready.
       books: [
-        { title: "Who Was Ferdinand Magellan? (2004)", author: "Sydelle Kramer", note: "Ages 8-12",
+        { title: "Who Was Ferdinand Magellan? (2004)", author: "Sydelle Kramer", note: "Ages 8–12",
           url: "https://search.worldcat.org/search?q=Who+Was+Ferdinand+Magellan+Kramer" },
-        { title: "Pedro's Journal: A Voyage with Christopher Columbus (1991)", author: "Pam Conrad", note: "Novel, ages 8-12",
+        { title: "Pedro's Journal: A Voyage with Christopher Columbus (1991)", author: "Pam Conrad", note: "Novel, ages 8–12",
           url: "https://search.worldcat.org/search?q=Pedro%27s+Journal+Pam+Conrad" },
-        { title: "Explorers Who Got Lost (1992)", author: "Diane Sansevere Dreher", note: "Ages 9-13",
+        { title: "Explorers Who Got Lost (1992)", author: "Diane Sansevere Dreher", note: "Ages 9–13",
           url: "https://search.worldcat.org/search?q=Explorers+Who+Got+Lost+Dreher" },
         { title: "Conquerors: How Portugal Forged the First Global Empire (2015)", author: "Roger Crowley", note: "For parents",
           url: "https://search.worldcat.org/search?q=Conquerors+How+Portugal+Forged+the+First+Global+Empire+Crowley" },
         { title: "Over the Edge of the World: Magellan's Terrifying Circumnavigation of the Globe (2003)", author: "Laurence Bergreen", note: "For parents",
           url: "https://search.worldcat.org/search?q=Over+the+Edge+of+the+World+Bergreen" },
-        { title: "Longitude (1995)", author: "Dava Sobel", note: "How the longitude problem was finally solved, 250 years later",
+        { title: "Longitude (1995)", author: "Dava Sobel", note: "How the longitude problem was finally solved, about 250 years after these voyages",
           url: "https://search.worldcat.org/search?q=Longitude+Dava+Sobel" }
       ]
     },
@@ -167,7 +167,7 @@ window.GHG = {
       slug: "pony-express",
       title: "Pony Express",
       era: "frontier", start: 1860, end: 1861,
-      place: "St. Joseph, Missouri to Sacramento, California",
+      place: "St. Joseph, Missouri, to Sacramento, California",
       regions: ["north-america"],
       hook: "Rush the mail west by horse relay, station to station, in a race against the telegraph wire going up beside you.",
       manage: ["Horses", "Riders", "Days to deliver"],
@@ -179,7 +179,7 @@ window.GHG = {
       era: "frontier", start: 1862, end: 1890, guess: true,
       place: "The Great Plains",
       regions: ["north-america"],
-      hook: "Prove up a 160-acre claim. Build a sod house, secure your water rights, and survive the grasshopper plagues.",
+      hook: "Prove up a 160-acre claim. Build a sod house, secure your water rights and survive the grasshopper plagues.",
       manage: ["Acres", "Water", "Harvest"],
       books: []
     },
@@ -187,9 +187,9 @@ window.GHG = {
       slug: "railroad-building",
       title: "Railroad Building",
       era: "frontier", start: 1863, end: 1869,
-      place: "Sacramento, California to Promontory Summit, Utah",
+      place: "Sacramento, California, to Promontory Summit, Utah",
       regions: ["north-america"],
-      hook: "Build the transcontinental railroad. Hire crews, grade the land, lay track over the mountains, and race to Promontory Summit.",
+      hook: "Build the transcontinental railroad. Hire crews, grade the land, lay track over the mountains and race to Promontory Summit.",
       manage: ["Work crews", "Rails & ties", "Miles of track"],
       books: []
     },
@@ -210,7 +210,7 @@ window.GHG = {
       era: "modern", start: 1917, end: 1917,
       place: "The North Atlantic, from North America to Britain",
       regions: ["atlantic", "north-america", "europe"],
-      hook: "It is 1917 and U-boats are starving Britain. Gather merchant ships into convoys, guard them with scarce destroyers, and prove convoys work before the food runs out.",
+      hook: "It is 1917 and U-boats are starving Britain. Gather merchant ships into convoys, guard them with scarce destroyers and prove convoys work before the food runs out.",
       manage: ["Convoys & escorts", "Cargo tonnage", "Food reserve"],
       ready: true,
       books: []
@@ -231,7 +231,7 @@ window.GHG = {
       era: "modern", start: 1944, end: 1944,
       place: "Normandy, France",
       regions: ["europe"],
-      hook: "Plan the Normandy landings. Line up landing craft, tides, and weather, and keep the enemy guessing about where you will land.",
+      hook: "Plan the Normandy landings. Line up landing craft, tides and weather, and keep the enemy guessing about where you will land.",
       manage: ["Landing craft", "Tides", "Weather", "Deception"],
       books: []
     }

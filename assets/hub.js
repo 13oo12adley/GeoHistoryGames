@@ -55,7 +55,7 @@
       });
       var heading = data && data.finished ? "Journey complete" : era.name;
       var sub = data && data.finished
-        ? (data.summary ? data.summary + ". " : "") + "Play again or pick another journey."
+        ? (data.summary ? data.summary + (/[.!?]$/.test(data.summary) ? " " : ". ") : "") + "Play it again or pick another journey."
         : "Pick a journey to begin.";
       this.add.text(W / 2, 110, heading, {
         fontFamily: D.FONT_DISPLAY, fontSize: "50px", fontStyle: "bold", color: D.css("band-fg", "#eef2ee")

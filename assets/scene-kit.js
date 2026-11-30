@@ -90,7 +90,7 @@
         this.add.rectangle(0, 0, W, H, GHG.color("band", 0x1c2a35)).setOrigin(0);
         this.add.rectangle(0, H - 10, W, 10, eraColor).setOrigin(0);
 
-        this.add.text(48, 44, GHG.formatRange(g).toUpperCase() + "  ·  " + g.place.toUpperCase(), {
+        this.add.text(48, 44, GHG.formatRange(g).replace(/^c\. /, "ca. ").toUpperCase() + "  ·  " + g.place.toUpperCase(), {
           fontFamily: GHG.FONT_MONO, fontSize: "15px", color: GHG.css("band-muted", "#a9b7bf"),
           wordWrap: { width: W - 96 }
         });

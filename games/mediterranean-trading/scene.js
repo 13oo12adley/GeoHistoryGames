@@ -89,10 +89,10 @@
       perk: "Each batch of bronze makes 12 ingots, not 10.",
       plea: "My furnace wastes nothing. Give me copper and tin." },
     { id: "quartermaster", role: "Quartermaster", name: "Eumedes",
-      perk: "Every galley holds 4 more cargo.",
+      perk: "Every galley holds 4 more loads of cargo.",
       plea: "I can pack a hold so tight a mouse could not fit." },
     { id: "diplomat", role: "Diplomat", name: "Sinaranu",
-      perk: "Warns before a port falls. Stars the best bronze price.",
+      perk: "Warns before a port falls. Marks the best bronze price with a star on the map.",
       plea: "I hear the news in every palace before the kings do." }
   ];
   var SPEC = {};
@@ -282,7 +282,8 @@
       var where = sellersOf(s, good);
       var why = PORT[ship.at].name + " buys " + goodName(good).toLowerCase() + " but doesn't sell it.";
       if (good === "bronze") return why + " Smelt your own at a workshop" + (where.length ? ", or buy it in " + where.join(" or ") : "") + ".";
-      return why + (where.length ? " Buy it in " + where.join(", ") + "." : " No open port sells it now.");
+      var list = where.length > 1 ? where.slice(0, -1).join(", ") + " or " + where[where.length - 1] : where[0];
+      return why + (where.length ? " Buy it in " + list + "." : " No open port sells it now.");
     }
     var p = price(s, ship.at, good);
     if (free(s, ship) < n) return "The hold is full. Sell something or unload at home first.";
@@ -311,7 +312,8 @@
       if (!ship.at || !PORT[ship.at].workshop) return "Smelting needs a workshop: Ugarit or Alashiya.";
       if (ship.cargo.tin < RULES.recipe.tin || ship.cargo.copper < RULES.recipe.copper)
         return "A batch needs 1 tin and 9 copper. You have " + ship.cargo.tin + " tin and " + ship.cargo.copper + " copper.";
-      return "No room for the new ingots. Free up " + (smeltYield(s) - RULES.recipe.tin - RULES.recipe.copper - free(s, ship)) + " space in the hold.";
+      var need = smeltYield(s) - RULES.recipe.tin - RULES.recipe.copper - free(s, ship);
+      return "No room for the new ingots. Free up " + need + (need === 1 ? " space" : " spaces") + " in the hold.";
     }
     ship.cargo.tin -= RULES.recipe.tin; ship.cargo.copper -= RULES.recipe.copper;
     ship.cargo.bronze += smeltYield(s); s.stats.bronzeMade += smeltYield(s);
@@ -380,7 +382,7 @@
         sh.left = sh.total = travel(s, pid, "home");
         lines.push(sh.name + " slipped out of the burning harbor and is sailing home.");
       } else if (sh.to === pid) {
-        if (sh.at) { sh.to = null; lines.push(sh.name + "'s voyage to " + PORT[pid].name + " is cancelled."); }
+        if (sh.at) { sh.to = null; lines.push(sh.name + "'s voyage to " + PORT[pid].name + " is canceled."); }
         else {
           sh.to = "home"; sh.left = sh.total = travel(s, sh.from, "home");
           lines.push(sh.name + " turned back toward home: there is nothing left at " + PORT[pid].name + ".");
@@ -467,7 +469,7 @@
       var esc = Math.round((scribe ? RULES.escapeScribe : RULES.escape) * 100);
       var heavy = sh.cargo.copper + sh.cargo.timber;
       var dumpText = cargoCount(sh) === 0 ? "Show them your empty hold. They let you go."
-        : heavy > 0 ? "Throw all copper and stone & timber overboard (" + heavy + " loads). Safe escape."
+        : heavy > 0 ? "Throw all copper and stone & timber overboard (" + heavy + (heavy === 1 ? " load" : " loads") + "). Safe escape."
         : "Throw half of every cargo overboard. Safe escape.";
       return [
         { key: "pay", label: "Pay tribute: " + tribute + " shekels", detail: "Safe passage.", ok: s.silver >= tribute },
@@ -479,7 +481,7 @@
     var room = free(s, sh);
     var need = RULES.passengerSpace - room;
     var list = [{ key: "take", label: "Take them aboard", detail: "Uses " + RULES.passengerSpace + " cargo spaces until you unload at home.", ok: room >= RULES.passengerSpace }];
-    if (need > 0) list.push({ key: "room", label: "Throw " + need + " cargo overboard to make room", detail: "Your cheapest goods go over the side.", ok: cargoCount(sh) >= need });
+    if (need > 0) list.push({ key: "room", label: "Throw " + need + (need === 1 ? " load" : " loads") + " of cargo overboard to make room", detail: "Your cheapest goods go over the side.", ok: cargoCount(sh) >= need });
     list.push({ key: "leave", label: "Leave them on the dock", detail: "Someone else may help them. Or no one will.", ok: true });
     return list;
   }
@@ -526,7 +528,7 @@
           if (sh.hull <= 0) {
             var who = sh.passengers.length ? " The specialists aboard swam for shore and were lost to you." : "";
             sinkShip(s, sh);
-            out = "The raiders caught " + sh.name + ", stripped it, and set it on fire. It sank." + who;
+            out = "The raiders caught " + sh.name + ", stripped it and set it on fire. It sank." + who;
           } else {
             out = "The raiders caught " + sh.name + " and took half its cargo. Hull now " + sh.hull + "%.";
           }
@@ -669,10 +671,10 @@
       this.seen[t] = true;
       if (t === "home") {
         this.modal = { kind: "note", title: "Your Redoubt", text:
-          "High above the crashing surf sits your family's cliffside estate. Here your silver, stone and timber are safely tucked away from the trouble below, and the Specialists you rescue gather to plan your survival.\n\nFill all four parts of the Redoubt before the old world falls: silver in the vault, stone and timber for the walls, grain for the hungry years, and at least 4 Specialists.\n\nYou start with " + R.RULES.startSilver + " shekels of silver (the gold box at the top). Spend it on goods, sell them for more, and lock the profit in your vault.\n\nYour ship waits in Ugarit. Tap Sea Lanes at the top to trade and send it sailing." };
+          "High above the crashing surf sits your family's cliffside estate. Here your silver, stone and timber are safely tucked away from the trouble below, and the specialists you rescue gather to plan your survival.\n\nFill all four parts of the Redoubt before the old world falls: silver in the vault, stone and timber for the walls, grain for the hungry years, and at least 4 specialists.\n\nYou start with " + R.RULES.startSilver + " shekels of silver (the gold box at the top). Spend it on goods, sell them for more, and lock the profit in your vault.\n\nYour ship waits in Ugarit. Tap Sea Lanes at the top to trade and send it sailing." };
       } else {
         this.modal = { kind: "note", title: "The Sea Lanes", text:
-          "Salt spray hits your face as your galley pulls away from the docks of Ugarit. Every port whispers about the \"Sea Peoples\", raiders and refugees nobody can name. Where they came from is still one of history's great puzzles.\n\nEvery season:\n1. Buy and sell in port.\n2. Tap a port on the map to pick where your ship sails next.\n3. Press Advance season.\n\nEvery port pays different prices. Buy where a good is cheap and sell where it's dear. Your scribe writes every price your ships see in the Price Ledger tab." };
+          "Salt spray hits your face as your galley pulls away from the docks of Ugarit. Every port whispers about the \"Sea Peoples,\" raiders and refugees nobody can name. Where they came from is still one of history's great puzzles.\n\nEvery season:\n1. Buy and sell in port.\n2. Tap a port on the map to pick where your ship sails next.\n3. Press Advance season.\n\nEvery port pays different prices. Buy where a good is cheap and sell where it's dear. Your scribe writes every price your ships see in the Price Ledger tab." };
       }
     }
 
@@ -892,7 +894,7 @@
           if (st) bits.push(st + " stone & timber");
           if (gr) bits.push(gr + " grain");
           people.forEach(function (id) { bits.push(R.SPEC[id].name + " the " + R.SPEC[id].role.toLowerCase()); });
-          self.flash = bits.length ? "Unloaded " + bits.join(", ") + "." : "The Redoubt doesn't need any more of that. It stays in the hold.";
+          self.flash = bits.length ? "Unloaded " + (bits.length > 1 ? bits.slice(0, -1).join(", ") + " and " + bits[bits.length - 1] : bits[0]) + "." : "The Redoubt doesn't need any more of that. It stays in the hold.";
         } });
       }
       if (s.fleet.length < R.RULES.maxShips) {
@@ -917,7 +919,7 @@
       // specialists
       var sw = P ? W - 40 : W - 510;
       var sx = P ? 20 : 490, sy = P ? y + 4 : top;
-      this.T(sx, sy, "SPECIALISTS  (rescue " + g.specialists + " of 6)", F.small, CSS.bronze, { bold: true });
+      this.T(sx, sy, "SPECIALISTS (rescue " + g.specialists + " of 6)", F.small, CSS.bronze, { bold: true });
       sy += P ? 30 : 28;
       if (P) {
         // two columns on phones
@@ -1118,7 +1120,7 @@
         banner = ship.name + " \u2192 " + PORT[ship.to].name + " (" + tt + " season" + (tt > 1 ? "s" : "") + "). Ready to sail!";
         bannerFill = C.good;
       } else if (ship) {
-        banner = ship.name + " is at sea, " + ship.left + " season" + (ship.left > 1 ? "s" : "") + " from " + PORT[ship.to].name;
+        banner = ship.name + " is at sea, " + ship.left + " season" + (ship.left > 1 ? "s" : "") + " from " + PORT[ship.to].name + ".";
         bannerFill = C.aegean;
       }
       if (banner) {
@@ -1321,7 +1323,7 @@
       var bh = P ? 64 : 54;
       if (this.modal.page === 1) {
         var y = this.heading(card, "The Edge of the Bronze Age", "1200 BC · The eastern Mediterranean");
-        this.T(card.x, y, "The world is bound together by a fragile thread, and that thread is forged in bronze. Bronze is made from two metals: copper, mined in the sun-baked hills of Cyprus, and rare tin, hauled thousands of miles to ports in the east.\n\nWithout tin, there are no axes, no chariot fittings, and no swords. Without bronze, empires starve and armies shatter.",
+        this.T(card.x, y, "The world is bound together by a fragile thread, and that thread is forged in bronze. Bronze is made from two metals: copper, mined in the sun-baked hills of Cyprus, and rare tin, hauled thousands of miles to ports in the east.\n\nWithout tin, there are no axes, no chariot fittings and no swords. Without bronze, empires starve and armies shatter.",
           F.body, CSS.ink, { wrap: card.w, lineSpacing: 6 });
         this.btn(card.x + card.w - 220, card.bottom - bh, 220, bh, "Next  ▶", function () { self.modal.page = 2; }, { fill: C.aegean });
         this.removeNameInput();
@@ -1490,8 +1492,8 @@
       var text = m.won
         ? "Like the House of Urtenu in Ugarit, your House of " + s.house + " turned its trade into lasting wealth. You outlived the palaces and retreated to your fortified island estate as the Bronze Age world fell into the dark."
         : m.reason === "ruined"
-          ? "Your last galley is gone, and there is not enough silver to build another. The House of " + s.house + " is swept away in the Late Bronze Age Collapse, leaving only pottery shards for archaeologists to puzzle over 3,000 years later."
-          : "The trade routes have shattered, and the smoke of burning palaces blots out the sun. Without a finished Redoubt, the House of " + s.house + " is swept away in the Late Bronze Age Collapse, leaving only pottery shards for archaeologists to puzzle over 3,000 years later.";
+          ? "Your last galley is gone, and there is not enough silver to build another. The House of " + s.house + " is swept away in the Late Bronze Age collapse, leaving only pottery shards for archaeologists to puzzle over 3,000 years later."
+          : "The trade routes have shattered, and the smoke of burning palaces blots out the sun. Without a finished Redoubt, the House of " + s.house + " is swept away in the Late Bronze Age collapse, leaving only pottery shards for archaeologists to puzzle over 3,000 years later.";
       var t = this.T(card.x, y, text, F.body, CSS.ink, { wrap: card.w, lineSpacing: 5 });
       y += t.height + 14;
       var g = R.goals(s);
@@ -1501,7 +1503,7 @@
         "Silver: " + (s.silver + s.vault) + " shekels (" + s.vault + " in the vault)",
         "Bronze ingots smelted: " + s.stats.bronzeMade,
         "Ships built: " + s.stats.shipsBuilt + " · lost: " + s.stats.shipsLost,
-        "Walls: " + s.stone + "/" + g.stone + " · Grain: " + s.grain + "/" + g.grain,
+        "Stone & timber: " + s.stone + "/" + g.stone + " · Grain: " + s.grain + "/" + g.grain,
         "Specialists: " + (people.length ? people.join(", ") : "none")
       ];
       this.T(card.x, y, "HISTORICAL LEDGER", F.small, CSS.bronze, { bold: true });
