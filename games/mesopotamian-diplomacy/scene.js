@@ -491,7 +491,7 @@
           run: function (s) { ask(s, "yamhad", { oil: 10, tin: 20 }, "Gift for your father Yarim-Lim"); return "Now go to the Euphrates Map, load the caravan for Yamhad, and send it."; } },
         { label: "Write back with excuses", cost: "Yamhad -8", run: function (s) { s.rel.yamhad = clamp(s.rel.yamhad - 8); return "Yarim-Lim was cool about your excuses."; } }
       ] },
-    adad_statue: { from: "Queen Shibtu", key: "palace",
+    adad_statue: { from: "Queen Shibtu", key: "palace", pic: "investiture",
       greet: "Say to my lord: thus says Shibtu, your servant.",
       body: "The palace is well. The Assyrians who ruled here before you came left the storerooms half empty, but the scribes are counting every jar. My lord, Adad, the storm god of Aleppo, gave you your throne. Will you set up a statue of yourself in his temple, to thank him?",
       note: "Kings named each year after a great deed. Zimri-Lim really named a year \"the year he set up his statue for Adad of Aleppo.\" Gifts to the gods make your rule look right to the people. That is legitimacy.",
@@ -521,7 +521,7 @@
           run: function (s) { s.grain -= 15; s.tribes.benj = clamp(s.tribes.benj + 10); return "The Benjaminite flocks drank from the river. The headmen are pleased."; } },
         { label: "Refuse: the fields are for barley", cost: "Benjaminites -8", run: function (s) { s.tribes.benj = clamp(s.tribes.benj - 8); return "The headmen rode away angry."; } }
       ] },
-    brother: { from: "Hammurabi, King of Babylon", key: "babylon",
+    brother: { from: "Hammurabi, King of Babylon", key: "babylon", pic: "hammurabi",
       greet: "Say to Zimri-Lim, my brother: thus says Hammurabi, your brother.",
       body: "May the gods keep you well. Between you and me there is only friendship. My palace needs fine oil for the great festival. Send me 20 jars, and I will send you garments of Babylon such as no king has seen.",
       note: "Hammurabi calls you \"brother,\" an equal. For now Babylon is a friend. A friendly Babylon is less likely to attack later.",
@@ -530,7 +530,7 @@
           run: function (s) { ask(s, "babylon", { oil: 20 }, "Oil for Hammurabi's festival"); s.flags.garments = true; return "Go to the Euphrates Map and send the oil caravan to Babylon."; } },
         { label: "Send only good wishes", cost: "Babylon -6", run: function (s) { s.rel.babylon = clamp(s.rel.babylon - 6); return "Hammurabi's reply was polite, and cold."; } }
       ] },
-    kibri: { from: "Kibri-Dagan, Governor of Terqa", key: "palace",
+    kibri: { from: "Kibri-Dagan, Governor of Terqa", key: "palace", pic: "livers",
       greet: "Say to my lord: thus says Kibri-Dagan, your servant.",
       body: "A prophet came to the temple of Dagan and said to me: \"Dagan has sent me. Let the king not make treaties with the Benjaminites without asking the god first.\" I send you his words. I also send a lock of his hair and the hem of his robe.",
       note: "An āpilum (AH-pee-loom) was a prophet. The king tested a prophet's words by having a diviner (bārû) check them with a sheep's liver, using the hair and robe hem.",
@@ -607,7 +607,7 @@
           run: function (s) { ask(s, "yamhad", { grain: 40 }, "Barley for hungry Yamhad"); return "Load the barley for Yamhad on the Euphrates Map."; } },
         { label: "Explain that Mari needs it", cost: "Yamhad -8", run: function (s) { s.rel.yamhad = clamp(s.rel.yamhad - 8); return "Yarim-Lim understood, a little."; } }
       ] },
-    hit: { from: "Hammurabi, King of Babylon", key: "babylon",
+    hit: { from: "Hammurabi, King of Babylon", key: "babylon", pic: "hammurabi",
       greet: "Say to Zimri-Lim, my brother: thus says Hammurabi, your brother.",
       body: "The town of Hit and its bitumen wells have always belonged to Babylon. My envoys will take charge of it. Do not let this little thing come between brothers.",
       note: "Bitumen is natural tar, used to waterproof boats and as mortar. Hit sits on the Euphrates between Mari and Babylon. Its tolls bring Mari 10 shekels of silver a year. This quarrel is real: Mari letters argue about Hit.",
@@ -651,7 +651,7 @@
           run: function (s) { s.grain -= 20; s.oil -= 5; s.legit = clamp(s.legit + 6); return "Mari feasted for three days."; } },
         { label: "Send a happy letter home", cost: "legitimacy +1", run: function (s) { s.legit = clamp(s.legit + 1); return "Shibtu read your letter to the whole palace."; } }
       ] },
-    ice_house: { from: "Kibri-Dagan, Governor of Terqa", key: "palace",
+    ice_house: { from: "Kibri-Dagan, Governor of Terqa", key: "palace", pic: "tablet",
       greet: "Say to my lord: thus says Kibri-Dagan, your servant.",
       body: "No king on the Euphrates has ever built an ice house. If my lord builds one at Terqa, his guests will drink cool wine in the summer heat, and every king will hear of it.",
       note: "Zimri-Lim really built an ice house at Terqa, and boasted about it in an inscription.",
@@ -687,7 +687,7 @@
           run: function (s) { ask(s, "yamhad", { oil: 10 }, "Oil for the temple of Adad"); return "Load the oil for Yamhad on the Euphrates Map."; } },
         { label: "Not this year", cost: "Yamhad -5", run: function (s) { s.rel.yamhad = clamp(s.rel.yamhad - 5); return "The envoy went home with nothing."; } }
       ] },
-    envoys: { from: "Bahdi-Lim, Palace Prefect of Mari", key: "palace",
+    envoys: { from: "Bahdi-Lim, Palace Prefect of Mari", key: "palace", pic: "inside",
       greet: "Say to my lord: thus says Bahdi-Lim, your servant.",
       body: "Envoys from Babylon, Eshnunna and Yamhad are all in the palace at once. Each one wants to know what the others said. They eat our barley, and they do not leave.",
       note: "Envoys were spies too. Kings kept them waiting, fed them and watched what they learned.",
@@ -719,7 +719,7 @@
           tag: "help_elam", run: function (s) { s.away += 20; s.silver += 30; s.rel.eshnunna = clamp(s.rel.eshnunna - 20); s.rel.babylon = clamp(s.rel.babylon + 6); s.tinCut = Math.max(s.tinCut, 1); return "Your soldiers marched east with the Elamites and Babylonians, and came back with plunder."; } },
         { label: "Stay out of it", cost: "Babylon -4", run: function (s) { s.rel.babylon = clamp(s.rel.babylon - 4); return "Hammurabi noticed that Mari stayed home."; } }
       ] },
-    elam_turns: { from: "Hammurabi, King of Babylon", key: "babylon",
+    elam_turns: { from: "Hammurabi, King of Babylon", key: "babylon", pic: "hammurabi",
       greet: "Say to Zimri-Lim, my brother: thus says Hammurabi, your brother.",
       body: "The Elamite took Eshnunna, and now he marches against me! Help me, my brother. Send 20 jars of oil and 20 gur of barley for my army, and I will never forget it.",
       note: "Elam turned on its allies. Zimri-Lim named a year \"the year he went to the help of Babylon.\" Helping Babylon now makes Hammurabi friendlier later.",
@@ -738,7 +738,7 @@
         { label: "Send only a letter", cost: "Yamhad -10", run: function (s) { s.rel.yamhad = clamp(s.rel.yamhad - 10); return "The new king of Yamhad noticed how little Mari sent."; } }
       ],
       after: function (s) { s.yamhadKing = "Hammurabi of Yamhad"; s.rel.yamhad = clamp(s.rel.yamhad - 10); } },
-    babylon_troops: { from: "Hammurabi, King of Babylon", key: "babylon",
+    babylon_troops: { from: "Hammurabi, King of Babylon", key: "babylon", pic: "hammurabi",
       greet: "Say to Zimri-Lim, my brother: thus says Hammurabi, your brother.",
       body: "Elam has gone home, beaten. Now Rim-Sin of Larsa troubles me. Send me your soldiers for this year, as brothers do.",
       note: "Mari soldiers really fought in Hammurabi's wars. But every soldier sent south is one who isn't guarding Mari, and who sees how strong Babylon is.",
@@ -748,7 +748,7 @@
           run: function (s) { s.away += 20; s.rel.babylon = clamp(s.rel.babylon + 12); s.intel = s.y; return "Your soldiers marched south. Their commander writes home about Babylon's army (see Babylon on the map)."; } },
         { label: "Send excuses", cost: "Babylon -10", run: function (s) { s.rel.babylon = clamp(s.rel.babylon - 10); return "Hammurabi wrote back: \"I will remember this, brother.\""; } }
       ] },
-    larsa: { from: "Yarim-Addu, Mari's envoy in Babylon", key: "babylon",
+    larsa: { from: "Yarim-Addu, Mari's envoy in Babylon", key: "babylon", pic: "palace",
       greet: "Say to my lord: thus says Yarim-Addu, your servant.",
       body: "Hammurabi has taken Larsa! Rim-Sin's kingdom is his. Now his scribes ask me questions about Mari: how many soldiers, how high the walls. My lord, Babylon is looking north.",
       note: "Hammurabi conquered Larsa in 1763 BC. With the south in his hands, Babylon's army is much bigger.",
@@ -824,7 +824,7 @@
           run: function (s) { s.tin -= 10; s.silver += 40; return "The merchant from Caphtor sailed home with Mari's tin."; } },
         { label: "Keep the tin", cost: "nothing", run: function () { return "Tin is precious. You keep it."; } }
       ] },
-    dream: { from: "Queen Shibtu", key: "palace",
+    dream: { from: "Queen Shibtu", key: "palace", pic: "livers",
       greet: "Say to my lord: thus says Shibtu, your servant.",
       body: "A woman came to the palace. She dreamed that the god Dagan said: \"Zimri-Lim, do not go far from Mari this year.\" I send you a lock of her hair and the hem of her robe.",
       note: "Dreams and prophecies came from ordinary people too. The king's diviners (bārû) checked them by reading a sheep's liver.",
@@ -1150,7 +1150,41 @@
   function stylus() { tone([900, 1300], 0.08, 0.04, "triangle"); }
   function horn() { tone([196, 294], 1.2, 0.07, "triangle"); }
 
+  // Real photographs from Wikimedia Commons, next to this file in img/. Credits and licenses: img/CREDITS.md.
+  var BASE = (document.currentScript && document.currentScript.src)
+    ? document.currentScript.src.replace(/[^\/?#]*([?#].*)?$/, "") : "../../games/" + SLUG + "/";
+  var PICS = {
+    tablet: { file: "tablet.jpg", caption: "A real tablet of Zimri-Lim, about the ice house he built at Terqa. (Louvre AO 20161)" },
+    investiture: { file: "investiture.jpg", caption: "The Investiture of Zimri-Lim, a wall painting from his palace. In the middle, the goddess Ishtar hands the king the signs of his power. (Louvre AO 19826, photo Marie-Lan Nguyen)" },
+    livers: { file: "livers.jpg", caption: "Clay models of sheep livers from Mari. Diviners (bārû) learned to read the signs from them. (Louvre AO 19837)" },
+    palace: { file: "palace.jpg", caption: "Mari today: the ruins of Zimri-Lim's palace (left) and the temple tower. (Photo Gianfranco Gazzetti, 2004, CC BY-SA 4.0)" },
+    inside: { file: "inside.jpg", caption: "Mud-brick walls inside the palace of Mari, under a modern roof that protects them. (Photo Heretiq, CC BY-SA 2.5)" },
+    hammurabi: { file: "hammurabi.jpg", caption: "Hammurabi's laws, carved on a stone pillar a few years after he took Mari. At the top, he stands before the sun god. (Louvre Sb 8, photo Mbzt, CC BY 3.0)" }
+  };
+  var REPORT_PICS = ["palace", "tablet", "inside", "investiture", "livers", "hammurabi"];
+
   class TabletsOfMari extends Phaser.Scene {
+    preload() {
+      var self = this;
+      Object.keys(PICS).forEach(function (k) {
+        if (!self.textures.exists("mari-" + k)) self.load.image("mari-" + k, BASE + "img/" + PICS[k].file);
+      });
+    }
+    // A photo fitted into a box, with its caption underneath. Returns the height used (0 if missing).
+    pic(key, x, y, w, h) {
+      var info = PICS[key];
+      if (!info || !this.textures.exists("mari-" + key) || h < 60) return 0;
+      var cap = this.T(x, 0, info.caption, this.F.small - 6, CSS.muted, { wrap: w, lineSpacing: 1 });
+      var ih0 = Math.max(40, h - cap.height - 6);
+      var img = this.add_(this.add.image(0, 0, "mari-" + key));
+      var k = Math.min(w / img.width, ih0 / img.height);
+      img.setScale(k);
+      var iw = img.width * k, ih = img.height * k;
+      img.setOrigin(0).setPosition(x + (w - iw) / 2, y);
+      this.box(x + (w - iw) / 2 - 1, y - 1, iw + 2, ih + 2, 0, 0, C.ink, 2);
+      cap.y = y + ih + 5;
+      return ih + 5 + cap.height + 4;
+    }
     create(data) {
       this.gameEntry = data && data.game;
       this.s = null;
@@ -1826,10 +1860,12 @@
       var F = this.F, self = this, P = this.portrait, bh = P ? 64 : 50;
       if (this.modal.page === 1) {
         var y = this.cardHeading(card, "Tablets of Mari", "Zimri-Lim and the Age of Hammurabi · 1775 BC");
+        var tw = P ? card.w : card.w - 300;
+        if (!P) this.pic("investiture", card.x + tw + 24, y + 4, 276, card.bottom - bh - 16 - y);
         var t = this.T(card.x, y, "Mari is a rich city on the Euphrates River, halfway between Aleppo in the west and Babylon in the south. Every boat of tin, grain and timber that passes pays a toll.\n\nYou are Zimri-Lim. You have just won back your family's throne. Your queen, Shibtu, is the daughter of the great king of Yamhad. Around you are proud tribes, rival kings and one very clever king in Babylon: Hammurabi.",
-          F.body, CSS.ink, { wrap: card.w, lineSpacing: 6 });
-        var artH = Math.min(P ? 220 : 150, card.bottom - bh - 30 - (y + t.height + 16));
-        if (artH > 80) this.drawPalaceArt(card.x + (P ? 10 : 60), y + t.height + 16, card.w - (P ? 20 : 120), artH);
+          F.body, CSS.ink, { wrap: tw, lineSpacing: 6 });
+        if (P) this.pic("investiture", card.x, y + t.height + 16, card.w, card.bottom - bh - 30 - (y + t.height + 16));
+
         this.btn(card.x + card.w - 220, card.bottom - bh, 220, bh, "Next  ▶", function () { self.modal.page = 2; }, { fill: C.lapis });
       } else {
         var y2 = this.cardHeading(card, "How to rule Mari");
@@ -1931,18 +1967,29 @@
         return;
       }
       var y = card.y;
-      var ft = this.T(card.x, y, d.from, F.big + 2, CSS.crimson, { display: true, bold: true, wrap: card.w });
+      var side = d.pic && !P && !d.final && this.textures.exists("mari-" + d.pic);
+      var tw = side ? card.w - 270 : card.w;
+      var ft = this.T(card.x, y, d.from, F.big + 2, CSS.crimson, { display: true, bold: true, wrap: tw });
       y += ft.height + 6;
-      var gt = this.T(card.x, y, d.greet, F.body - 1, CSS.lapis, { italic: true, bold: true, wrap: card.w });
+      var gt = this.T(card.x, y, d.greet, F.body - 1, CSS.lapis, { italic: true, bold: true, wrap: tw });
       y += gt.height + 6;
-      var body = this.T(card.x, y, d.body, P ? F.body : F.body, CSS.ink, { wrap: card.w, lineSpacing: 5 });
+      var body = this.T(card.x, y, d.body, F.body, CSS.ink, { wrap: tw, lineSpacing: 5 });
       y += body.height + 8;
       if (d.final) y = this.drawReckoning(card, y);
       else {
-        var nt = this.T(card.x + 12, y + 7, "ⓘ " + d.note, F.small - 3, CSS.muted, { wrap: card.w - 24 });
-        this.box(card.x, y, card.w, nt.height + 14, C.clayLight, 0.7, C.silt, 1);
+        var nt = this.T(card.x + 12, y + 7, "ⓘ " + d.note, F.small - 3, CSS.muted, { wrap: tw - 24 });
+        this.box(card.x, y, tw, nt.height + 14, C.clayLight, 0.7, C.silt, 1);
         nt.setDepth(1);
         y += nt.height + 22;
+      }
+      if (side) {
+        var answeredRoom = L.answered != null ? card.bottom - bh - 70 - card.y : 300;
+        var ph = this.pic(d.pic, card.x + tw + 20, card.y + 4, 250, Math.min(answeredRoom, Math.max(200, y - card.y - 12)));
+        y = Math.max(y, card.y + ph + 10);
+      } else if (d.pic && P && !d.final) {
+        var need = L.answered != null ? 150 : d.options.length * 84;
+        var room0 = card.bottom - bh - 16 - y - need;
+        if (room0 >= 150) y += this.pic(d.pic, card.x, y, card.w, Math.min(room0, 300)) + 8;
       }
       if (L.answered != null) {
         var o = d.options[L.answered];
@@ -2025,7 +2072,8 @@
       rep.lines.forEach(function (l) { bullet(l); });
       rep.news.forEach(function (l) { bullet(l, CSS.lapis); });
       if (!m.fact) m.fact = R.FACTS[(rep.y * 5 + 2) % R.FACTS.length];
-      if (yy < bottom - 50) this.T(card.x, yy + 6, "From the tablets: " + m.fact, size - 2, CSS.muted, { wrap: card.w });
+      if (yy < bottom - 50) { var ftx = this.T(card.x, yy + 6, "From the tablets: " + m.fact, size - 2, CSS.muted, { wrap: card.w }); yy += ftx.height + 16; }
+      if (bottom - yy >= 150) this.pic(REPORT_PICS[rep.y % REPORT_PICS.length], card.x, yy, card.w, Math.min(bottom - yy, P ? 320 : 260));
       var bw = P ? card.w : 340;
       if (m.review) {
         this.btn(card.x + card.w - bw, card.bottom - bh, bw, bh, "Back to the palace", function () { self.modal = null; }, { fill: C.lapis });
@@ -2068,8 +2116,10 @@
       this.T(card.x, y, "THE YEARS OF YOUR REIGN", F.small - 2, CSS.crimson, { bold: true });
       y += P ? 26 : 22;
       var names = s.yearNames.slice(-(P ? 8 : 5)).map(function (n) { return n.year + " BC: " + n.name; }).join("\n");
-      this.T(card.x, y, names, F.small - 4, CSS.muted, { wrap: card.w, lineSpacing: 2 });
+      var nm = this.T(card.x, y, names, F.small - 4, CSS.muted, { wrap: card.w, lineSpacing: 2 });
       var bh = P ? 58 : 48;
+      y += nm.height + 12;
+      if (card.bottom - bh - 10 - y >= 110) this.pic(o.won ? "investiture" : "palace", card.x, y, card.w, Math.min(card.bottom - bh - 12 - y, P ? 300 : 200));
       var summary = o.won ? titles[o.reason] + " (" + R.yearBC(s) + " BC)" : titles[o.reason] + ", " + R.yearBC(s) + " BC";
       var canExtend = o.won && !s.ext && (o.reason === "independent" || o.reason === "treaty");
       var n = canExtend ? 3 : 2, gap = 10, bw = (card.w - gap * (n - 1)) / n;
