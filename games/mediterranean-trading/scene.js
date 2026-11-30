@@ -32,6 +32,7 @@
     goals: { vault: 250, stone: 12, grain: 12, specialists: 4 },
     stoneWithMason: 8,
     tribute: 15, tributeScribe: 8,
+    vaultStep: 25, lowPurse: 20,
     escape: 0.5, escapeScribe: 0.7,
     raidHull: 40, raidHullScribe: 25,
     stormHull: 15,
@@ -286,7 +287,8 @@
     }
     var p = price(s, ship.at, good);
     if (free(s, ship) < n) return "The hold is full. Sell something or unload at home first.";
-    if (s.silver < p * n) return "Not enough silver: it costs " + p * n + " and you have " + s.silver + ".";
+    if (s.silver < p * n) return "Not enough silver: it costs " + p * n + " and you have " + s.silver + "." +
+      (s.vault > 0 ? " You can take silver back out of the vault on the Home tab." : "");
     s.silver -= p * n; ship.cargo[good] += n;
     return null;
   }
@@ -339,6 +341,13 @@
     var n = Math.min(amount, s.silver, room);
     if (n <= 0) return "Nothing to lock away.";
     s.silver -= n; s.vault += n;
+    return null;
+  }
+  // Take silver back out of the vault, so a trader who locked away every shekel can keep trading.
+  function withdraw(s, amount) {
+    var n = Math.min(amount, s.vault);
+    if (n <= 0) return "The vault is empty.";
+    s.vault -= n; s.silver += n;
     return null;
   }
   // Unload stone, grain and passengers at the Redoubt. Returns what moved.
@@ -558,7 +567,7 @@
     RULES: RULES, GOODS: GOODS, PORTS: PORTS, PORT: PORT, SPECIALISTS: SPECIALISTS, SPEC: SPEC, FACTS: FACTS,
     makeRng: makeRng, newGame: newGame, advance: advance, options: options, resolve: resolve, ending: ending,
     buy: buy, sell: sell, smelt: smelt, canSmelt: canSmelt, smeltYield: smeltYield, repair: repair, repairCost: repairCost,
-    setCourse: setCourse, deposit: deposit, unload: unload, buildShip: buildShip, canBuildShip: canBuildShip,
+    setCourse: setCourse, deposit: deposit, withdraw: withdraw, unload: unload, buildShip: buildShip, canBuildShip: canBuildShip,
     price: price, canBuyHere: canBuyHere, travel: travel, capacity: capacity, used: used, free: free,
     goals: goals, rescuedCount: rescuedCount, redoubtDone: redoubtDone, has: has, seasonName: seasonName,
     omen: omen, bestBronzePort: bestBronzePort, notePrices: notePrices, shipById: shipById, cargoCount: cargoCount
@@ -876,9 +885,22 @@
           self.modal = { kind: "end", won: true, sealed: true };
         } });
       }
+      var step = R.RULES.vaultStep;
       if (room > 0) {
-        actions.push({ label: "Lock 10 shekels in the vault", ok: s.silver > 0, fill: C.terracotta, fn: function () { self.say(R.deposit(s, 10)); } });
-        actions.push({ label: "Lock 50 shekels in the vault", ok: s.silver > 0, fill: C.terracotta, fn: function () { self.say(R.deposit(s, 50)); } });
+        actions.push({ label: "Lock " + step + " shekels in the vault", ok: s.silver > 0, fill: C.terracotta, fn: function () {
+          var err = R.deposit(s, step);
+          self.say(err);
+          if (!err && s.silver < R.RULES.lowPurse && s.fleet.length) {
+            self.flash = "Careful: your purse is almost empty, and your ships need silver to buy goods. Tap \u201cTake " + step + " shekels out\u201d to get some back.";
+          }
+        } });
+      }
+      if (s.vault > 0 && !R.redoubtDone(s)) {
+        actions.push({ label: "Take " + step + " shekels out", ok: true, fill: C.parchmentDark, color: CSS.ink, fn: function () {
+          var err = R.withdraw(s, step);
+          self.say(err);
+          if (!err) self.flash = "You took silver out of the vault. You have " + s.silver + " shekels to trade with now.";
+        } });
       }
       var atHome = s.fleet.filter(function (sh) { return sh.at === "home"; });
       var toUnload = atHome.filter(function (sh) { return sh.cargo.timber + sh.cargo.grain + sh.passengers.length > 0; });
