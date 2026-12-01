@@ -647,7 +647,31 @@
         "Watch the Red Sea. Greek and Roman ships carry incense to Egypt's ports of Myos Hormos and Berenice. If your tolls are too high or your road is unsafe, merchants switch to the sea, and Petra starves of silver even while its water still flows." }
   };
 
+  // Real photographs, so players can see the places. They live next to this file, in img/.
+  // Credits and licenses: img/CREDITS.md. If a picture fails to load, the card just shows text.
+  var BASE = (document.currentScript && document.currentScript.src)
+    ? document.currentScript.src.replace(/[^\/?#]*([?#].*)?$/, "") : "../../games/" + SLUG + "/";
+  var PICS = {
+    khazneh: { file: "khazneh.jpg", caption: "The Treasury (Al-Khazneh), carved into Petra's cliff in the 1st century AD.",
+      credit: "Photo: Graham Racher, CC BY-SA 2.0" },
+    incense: { file: "frankincense.jpg", caption: "Frankincense: dried tree sap from southern Arabia. Light, long-lasting and worth a fortune.",
+      credit: "Photo: snotch, public domain" },
+    siq: { file: "siq-channel.jpg", caption: "A Nabataean water channel cut along the wall of the Siq. It carried spring water into Petra.",
+      credit: "Photo: Michael Gunther, CC BY-SA 3.0" },
+    hegra: { file: "hegra.jpg", caption: "Qasr al-Farid, a Nabataean tomb at Hegra (Saudi Arabia), on the Incense Road. 1st century AD.",
+      credit: "Photo: Richard Mortel, CC BY 2.0" },
+    temple: { file: "great-temple.jpg", caption: "Fallen columns of Petra's Great Temple. Earthquakes toppled much of the city.",
+      credit: "Photo: Michael Gunther, CC BY-SA 3.0" }
+  };
+
   class CisternsIncense extends Phaser.Scene {
+    preload() {
+      var self = this;
+      this.load.on("loaderror", function () {}); // a missing picture is fine
+      Object.keys(PICS).forEach(function (k) {
+        if (!self.textures.exists("nab-" + k)) self.load.image("nab-" + k, BASE + "img/" + PICS[k].file);
+      });
+    }
     create(data) {
       this.gameEntry = data && data.game;
       this.s = null;
@@ -700,7 +724,7 @@
       if (this.view === v) return;
       this.view = v; this.flash = "";
       if (v === "road") this.visitedRoad = true;
-      if (!this.seen[v]) { this.seen[v] = true; this.modal = { kind: "note", title: VIEW_NOTES[v].title, text: VIEW_NOTES[v].text }; }
+      if (!this.seen[v]) { this.seen[v] = true; this.modal = { kind: "note", title: VIEW_NOTES[v].title, text: VIEW_NOTES[v].text, pic: v === "petra" ? "siq" : "hegra" }; }
       this.refresh();
     }
     explain(msg) {
@@ -1236,6 +1260,31 @@
       t.setDepth(1); b.setDepth(0.5);
     }
 
+    // Where a card's photo goes: beside the text on wide screens, under it on phones held upright.
+    picLayout(card, key) {
+      if (!key || !PICS[key] || !this.textures.exists("nab-" + key)) return { tw: card.w, key: null };
+      if (this.portrait) return { tw: card.w, key: key, below: true };
+      var w = 270;
+      return { tw: card.w - w - 22, key: key, x: card.x + card.w - w, w: w };
+    }
+    placePic(lay, card, top, textBottom, bottom) {
+      if (!lay.key) return 0;
+      if (lay.below) return this.pic(lay.key, card.x, textBottom + 12, card.w, bottom - textBottom - 12 - 52);
+      return this.pic(lay.key, lay.x, top + 4, lay.w, Math.min(300, bottom - top - 60));
+    }
+    // A photo fitted into a box, with its caption underneath. Returns the height used.
+    pic(key, x, y, w, h) {
+      if (h < 90) return 0;
+      var img = this.add_(this.add.image(0, 0, "nab-" + key));
+      var k = Math.min(w / img.width, h / img.height);
+      img.setScale(k);
+      var iw = img.width * k, ih = img.height * k, ix = x + (w - iw) / 2;
+      img.setOrigin(0).setPosition(ix, y);
+      this.box(ix - 1, y - 1, iw + 2, ih + 2, 0, 0, C.ink, 2);
+      var cap = this.T(x, y + ih + 6, PICS[key].caption + " (" + PICS[key].credit + ", Wikimedia Commons)", this.F.small - 5, CSS.muted, { wrap: w, lineSpacing: 1 });
+      return ih + 6 + cap.height;
+    }
+
     drawIntro(card) {
       var F = this.F, self = this, P = this.portrait, m = this.modal;
       var bh = P ? 62 : 50;
@@ -1243,7 +1292,9 @@
       if (m.page < 2) {
         this.removeNameInput();
         var y = this.cardHeading(card, page.title, page.sub);
-        this.T(card.x, y, page.text, P ? F.body : F.body - 1, CSS.ink, { wrap: card.w, lineSpacing: 5 });
+        var lay = this.picLayout(card, m.page === 0 ? "khazneh" : "incense");
+        var it = this.T(card.x, y, page.text, P ? F.body : F.body - 1, CSS.ink, { wrap: lay.tw, lineSpacing: 5 });
+        this.placePic(lay, card, y, y + it.height, card.bottom - bh - 10);
         this.btn(card.x + card.w - 200, card.bottom - bh, 200, bh, "Next  ▶", function () { m.page++; }, { fill: C.teal });
         if (m.page > 0) this.btn(card.x, card.bottom - bh, 130, bh, "◀ Back", function () { m.page--; }, { fill: C.sandDark, color: CSS.ink, stroke: C.rule });
         return;
@@ -1314,7 +1365,7 @@
       this.s = R.newGame("House of " + name);
       this.view = "petra";
       this.seen.petra = true;
-      this.modal = { kind: "note", title: "312 BC: an army is coming", text:
+      this.modal = { kind: "note", title: "312 BC: an army is coming", pic: "siq", text:
         "Antigonus the One-Eyed, one of Alexander the Great's generals, wants the Nabataeans' silver and herds. His soldiers will arrive this turn.\n\n" +
         "Your best defense is not a wall. It is water the enemy cannot find. The higher your Hidden % and the fuller your cisterns, the better your people can vanish into the desert.\n\n" +
         "This turn: look over Petra Valley (the cisterns are your water), then open the Incense Road to check your tolls and riders. Then press Seal the Royal Ledger." };
@@ -1323,8 +1374,10 @@
     drawNote(card) {
       var F = this.F, self = this, P = this.portrait, m = this.modal;
       var y = this.cardHeading(card, m.title);
-      this.T(card.x, y, m.text, P ? F.small + 1 : F.small, CSS.ink, { wrap: card.w, lineSpacing: 5 });
       var bh = P ? 58 : 48;
+      var lay = this.picLayout(card, m.pic);
+      var nt = this.T(card.x, y, m.text, P ? F.small + 1 : F.small, CSS.ink, { wrap: lay.tw, lineSpacing: 5 });
+      this.placePic(lay, card, y, y + nt.height, card.bottom - bh - 10);
       this.btn(card.x + card.w - 200, card.bottom - bh, 200, bh, "Got it", function () { self.modal = null; }, { fill: C.teal });
     }
 
@@ -1440,8 +1493,10 @@
       var s = this.s, F = this.F, self = this, P = this.portrait, m = this.modal;
       var y = this.cardHeading(card, "May 19, AD 363: the earthquake", "A great quake shakes the whole region");
       var res = R.resilience(s);
+      var bh0 = P ? 60 : 50, lay = this.picLayout(card, "temple");
       var t = this.T(card.x, y, "Before dawn the ground heaves. Columns topple, houses fall, and carved facades crack. Deep rock-cut cisterns lined with waterproof plaster survive far better than buildings on the surface.\n\n" +
-        "To survive, Petra needs earthquake-strong cisterns (60+, you have " + res + "), water at least 30% full (you have " + Math.round(s.water / R.capacity(s) * 100) + "%) and 100 talents to rebuild (you have " + s.treasury + ").", F.small, CSS.ink, { wrap: card.w, lineSpacing: 4 });
+        "To survive, Petra needs earthquake-strong cisterns (60+, you have " + res + "), water at least 30% full (you have " + Math.round(s.water / R.capacity(s) * 100) + "%) and 100 talents to rebuild (you have " + s.treasury + ").", F.small, CSS.ink, { wrap: lay.tw, lineSpacing: 4 });
+      this.placePic(lay, card, y, y + t.height, card.bottom - bh0 - 10);
       var bh = P ? 60 : 50;
       this.btn(card.x + card.w - 280, card.bottom - bh, 280, bh, "See what survives  ▶", function () {
         R.decide(s, "quake"); R.checkEnd(s); self.modal = { kind: "end" };
@@ -1486,7 +1541,7 @@
       var summary = o.won ? "The " + s.name + " " + (o.reason === "survived" ? "kept Petra alive through the AD 363 earthquake" : "kept Petra free until AD 106")
         : "The " + s.name + " ruled until " + R.fmtYear(s.year);
       var btns = [];
-      if (o.won && !s.long) btns.push(["Play on to AD 363", function () { R.goLong(s); self.modal = { kind: "note", title: "Roman Petra", text: "Petra is now part of Rome's province of Arabia (or Rome's closest friend). No more wars with kings, but Rome takes half your tolls, and trade slowly moves to the sea and to the new road through Bostra.\n\nYour goal: be ready for the great earthquake of AD 363. Earthquake-strong cisterns (waterproof plaster helps most), full water and 100 talents of silver." }; }, C.teal]);
+      if (o.won && !s.long) btns.push(["Play on to AD 363", function () { R.goLong(s); self.modal = { kind: "note", title: "Roman Petra", pic: "khazneh", text: "Petra is now part of Rome's province of Arabia (or Rome's closest friend). No more wars with kings, but Rome takes half your tolls, and trade slowly moves to the sea and to the new road through Bostra.\n\nYour goal: be ready for the great earthquake of AD 363. Earthquake-strong cisterns (waterproof plaster helps most), full water and 100 talents of silver." }; }, C.teal]);
       btns.push(["Play again", function () { self.scene.restart({ game: self.gameEntry }); }, C.terra]);
       btns.push(["Back to the journeys", function () { GHG.finish(self, { won: o.won, summary: summary }); }, C.ink]);
       if (P) {
