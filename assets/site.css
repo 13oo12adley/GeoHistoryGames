@@ -271,3 +271,8 @@ a { color: inherit; }
 .feedback-icon { font-size: 1.2rem; line-height: 1; }
 .feedback-thanks { margin: 0; color: var(--muted); font-size: 0.95rem; flex-basis: 100%; }
 .feedback-thanks:empty { display: none; }
+
+/* About page */
+.about { padding-block: 2.25rem 3rem; }
+.about p { margin: 0 0 1rem; max-width: 62ch; font-size: 1.12rem; }
+.about p:last-child { margin-top: 1.5rem; font-weight: 700; }
