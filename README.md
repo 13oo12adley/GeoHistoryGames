@@ -16,6 +16,7 @@ eras/<era>/index.html           Era hub: list of journeys + the Phaser stage + D
 games/<slug>/scene.js           One self-contained Phaser scene per game
 games/<slug>/index.html         Old link, redirects to the game in its era hub
 assets/games.js                 The catalog. Every game, era and region lives here.
+assets/sources.js               Primary sources and histories behind each game (shown under Dig deeper)
 assets/scene-kit.js             Shared helpers and the scene contract (read this before writing a game)
 assets/hub.js                   Hub page logic: loads a game's scene.js and runs it
 assets/feedback.js              Thumbs up / down shown under every game (see Player feedback)
@@ -26,6 +27,8 @@ assets/*-template.*             Templates the hub, redirect and scene files were
 tools/wwi-maps/build_maps.py    Rebuilds the WWI game's maps (games/wwi-geography-sprint/map-data.js) from Natural Earth
 tools/portolan-maps/build_maps.py  Rebuilds Padrão & Portolan's coastlines (games/exploration-cartography/map-data.js) from Natural Earth
 tools/portolan-maps/sim.js      Balance test for Padrão & Portolan: plays many games with simple bots (node tools/portolan-maps/sim.js)
+tools/red-blue-stamps/sim.js    Balance test for Red & Blue Stamps: plays many months with a random shopper and a careful planner
+tools/golden-spike/sim.js       Balance test for Golden Spike (railroad-building): win rate of each three-turn plan
 .nojekyll                       Tells GitHub Pages to serve files as-is
 ```
 
@@ -63,7 +66,7 @@ All links are relative, so it works under any repository name.
 
 ## Add a game
 
-1. Add an entry to `games` in `assets/games.js` (slug, title, era, start/end years, place, regions, hook, manage).
+1. Add an entry to `games` in `assets/games.js` (slug, title, era, start/end years, place, regions, ages, hook, manage). `ages: { min, max }` drives the landing-page age filter; leave out `max` when older kids and adults will enjoy it too.
 2. Copy any folder in `games/` to `games/<new-slug>/` and change the slug in both files.
 3. Don't add feedback buttons inside the game: the thumbs up / down bar comes with the hub (and with `play.html`, see Player feedback).
 
@@ -88,6 +91,12 @@ Free sources a game draws on (podcasts, videos, sites) go in `references` and sh
 ```js
 references: [{ kind: "Podcast", title: "Episode title", by: "Host", url: "https://..." }]
 ```
+
+## Sources behind each game
+
+`assets/sources.js` lists the primary sources and histories each game draws on, keyed by slug. The hub shows them under Dig deeper as "Sources behind this game". Each entry is `{ kind: "primary" | "history", cite, url, note }`; `url` and `note` are optional. These are free texts and library links, not affiliate links, and a title already in the game's `books` is not repeated there.
+
+Games that aren't built yet (Homestead Farming, D-Day Planning) already have their sources in this file. Start a new game's research there.
 
 ## Sharing a filtered view
 

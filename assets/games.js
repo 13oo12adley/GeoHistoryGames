@@ -223,14 +223,31 @@ window.GHG = {
     },
     {
       slug: "railroad-building",
-      title: "Railroad Building",
+      title: "Golden Spike: The 5-Minute Railroad Race",
       era: "frontier", start: 1863, end: 1869,
-      place: "Sacramento, California, to Promontory Summit, Utah",
+      place: "Sacramento, California, and Omaha, Nebraska, to Promontory Summit, Utah Territory",
       regions: ["north-america"],
       ages: { min: 8, max: 10 },
-      hook: "Build the transcontinental railroad. Hire crews, grade the land, lay track over the mountains and race to Promontory Summit.",
-      manage: ["Work crews", "Rails & ties", "Miles of track"],
-      books: []
+      hook: "Pick the Central Pacific or the Union Pacific and race to Promontory Summit in three big turns. Then drive the Golden Spike and send the one-word telegraph that told America: DONE.",
+      manage: ["Crew strength", "Rails & ties", "Miles of track"],
+      ready: true,
+      // Plain library links for now: swap in affiliate links when ready.
+      books: [
+        { title: "Ten Mile Day: And the Building of the Transcontinental Railroad (1993)", author: "Mary Ann Fraser", note: "Ages 7–10",
+          url: "https://search.worldcat.org/search?q=Ten+Mile+Day+Mary+Ann+Fraser" },
+        { title: "Coolies (2001)", author: "Yin, illustrated by Chris Soentpiet", note: "Picture book about two Chinese brothers on the Central Pacific",
+          url: "https://search.worldcat.org/search?q=Coolies+Yin+Soentpiet" },
+        { title: "Iron Horses (1999)", author: "Verla Kay", note: "Rhyming picture book, ages 4–8",
+          url: "https://search.worldcat.org/search?q=Iron+Horses+Verla+Kay" },
+        { title: "Nothing Like It in the World: The Men Who Built the Transcontinental Railroad, 1863–1869 (2000)", author: "Stephen E. Ambrose", note: "For parents",
+          url: "https://search.worldcat.org/search?q=Nothing+Like+It+in+the+World+Ambrose" },
+        { title: "Ghosts of Gold Mountain: The Epic Story of the Chinese Who Built the Transcontinental Railroad (2019)", author: "Gordon H. Chang", note: "For parents",
+          url: "https://search.worldcat.org/search?q=Ghosts+of+Gold+Mountain+Gordon+Chang" }
+      ],
+      references: [
+        { kind: "Website", title: "Golden Spike National Historical Park (National Park Service)",
+          url: "https://www.nps.gov/gosp/" }
+      ]
     },
     {
       slug: "wwi-geography-sprint",
@@ -258,14 +275,32 @@ window.GHG = {
     },
     {
       slug: "home-front-rationing",
-      title: "Home Front Rationing",
-      era: "modern", start: 1942, end: 1945, guess: true,
-      place: "An American town during World War II",
+      title: "Red & Blue Stamps: The 1943 Home Front Shopping Game",
+      era: "modern", start: 1943, end: 1943,
+      place: "A corner market in an American town, April 1943",
       regions: ["north-america"],
-      ages: { min: 9 },
-      hook: "Feed your family with a ration book. Spend your points wisely, and decide whether a black-market trade is worth the risk.",
-      manage: ["Ration points", "Family meals", "Risk"],
-      books: []
+      ages: { min: 8, max: 11 },
+      hook: "Shop for your family with War Ration Book Two. Every food has two prices, money and red or blue points. Feed everyone for four weeks of April 1943.",
+      manage: ["Red & blue points", "Grocery money", "Family dinners"],
+      ready: true,
+      books: [],
+      // Sources for the game's facts and numbers. The game's "About this game" screen lists them too.
+      references: [
+        { kind: "Website", title: "Food Rationing on the World War II Home Front (National Park Service)",
+          url: "https://www.nps.gov/articles/000/food-rationing-on-the-world-war-ii-home-front.htm" },
+        { kind: "Website", title: "Meat Rationing on the World War II Home Front (National Park Service)",
+          url: "https://www.nps.gov/articles/000/meat-rationing-on-the-world-war-ii-home-front.htm" },
+        { kind: "Website", title: "Sugar: The First and Last Food Rationed on the World War II Home Front (National Park Service)",
+          url: "https://www.nps.gov/articles/000/sugar-the-first-and-last-food-rationed-on-the-world-war-ii-home-front.htm" },
+        { kind: "Primary source", title: "Victory Bulletin, March 17, 1943: meat, fats and cheese rationing begins March 29 (Office of War Information)",
+          url: "https://www.govinfo.gov/content/pkg/GOVPUB-PR32_5000-190bce9ba6453f23ac7e1f57f16c031a/html/GOVPUB-PR32_5000-190bce9ba6453f23ac7e1f57f16c031a.htm" },
+        { kind: "Article", title: "Make It Do: Rationing of Canned Goods in World War II", by: "Sarah Sundin",
+          url: "https://www.sarahsundin.com/make-it-do-rationing-of-canned-goods-in-world-war-ii-2/" },
+        { kind: "Article", title: "Make It Do: Meat and Cheese Rationing in World War II", by: "Sarah Sundin",
+          url: "https://www.sarahsundin.com/make-it-do-meat-and-cheese-rationing-in-world-war-ii-2/" },
+        { kind: "Primary source", title: "\"Budget your ration points\": A&P ad with 1943 point values and prices, Mount Clemens, Michigan, newspaper, April 1, 1943, page 12 (Library of Congress)",
+          url: "https://tile.loc.gov/storage-services/service/ndnp/mimtptc/batch_mimtptc_alma_ver01/data/sn96077289/00414187584/1943040101/0012.pdf" }
+      ]
     },
     {
       slug: "d-day-planning",
