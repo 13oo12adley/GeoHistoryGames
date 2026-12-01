@@ -143,7 +143,67 @@
     "Few master builders' names survive. One sketchbook from around 1230, by Villard de Honnecourt, shows drawings of churches, machines and the rose window of Chartres.",
     "Some Gothic cathedrals took centuries. Cologne Cathedral was begun in 1248 and not finished until 1880.",
     "The roof frame of Notre-Dame de Paris was called \"the forest\" because it used so much oak. It burned in 2019 and was rebuilt with oak beams. The cathedral reopened in December 2024.",
-    "In the 1140s, crowds at Chartres harnessed themselves to carts and hauled stone for their church, singing hymns as they pulled."
+    "In the 1140s, crowds at Chartres harnessed themselves to carts and hauled stone for their church, singing hymns as they pulled.",
+    "The Gothic style began at the Abbey of Saint-Denis near Paris. Abbot Suger rebuilt its choir with tall windows full of colored light, and it was dedicated in 1144.",
+    "The word \"Gothic\" started as an insult. Italian writers of the 1500s thought the style was rough and barbaric, like the Goths who had attacked Rome.",
+    "\"Cathedral\" comes from the Latin word cathedra, which means chair. A cathedral is the church that holds the bishop's chair.",
+    "The long main hall of a church is called the nave, from the Latin word for ship. The arms that cross it are called transepts, which give the church the shape of a cross.",
+    "Most medieval churches were built so the altar faces east, toward the sunrise and toward Jerusalem.",
+    "A rib vault is built in two steps. First masons set stone ribs on wooden frames. Then they fill the spaces between the ribs with thin, light stone panels.",
+    "Heavy stone pinnacles on top of buttresses are not just decoration. Their weight presses down and helps the buttress soak up the sideways push of the vault.",
+    "Gargoyles are rain spouts. They carry water off the roof and away from the walls. The name comes from an old French word for throat, the same root as \"gargle.\"",
+    "Many of the famous stone monsters on Notre-Dame de Paris are not medieval. The architect Eugène Viollet-le-Duc added them during a restoration in the 1800s.",
+    "The pieces of a stained-glass window are held together by strips of lead shaped like the letter H. Then the whole panel is set into an iron frame in the window.",
+    "Faces, hands and folds of cloth in stained glass were painted onto the glass with a dark paint made of ground glass and metal, then baked in a kiln so it would never wash off.",
+    "Medieval glass was made by melting sand with the ashes of burned wood, often beech. Glassmakers worked in the forests, where the wood for their furnaces grew.",
+    "Many windows at Chartres were paid for by town trades. Look at the bottom of a window and you can find bakers, butchers, shoemakers and wine sellers at work.",
+    "Stained-glass windows told Bible stories in pictures. In an age when most people could not read, the windows were like a giant picture book.",
+    "Chartres still has most of its original stained glass from the 1200s, more than almost any other cathedral in the world.",
+    "The \"Blue Virgin\" window at Chartres is older than the rest of the cathedral. Its glass of Mary was made around 1180 and survived the fire of 1194.",
+    "The west front of Chartres, with its carved Royal Portal, was built in the 1140s and 1150s. It survived the fire of 1194 and was joined to the new cathedral.",
+    "Chartres has two very different spires. The south spire is plain and dates from the 1100s. The fancy north spire was added in the early 1500s.",
+    "A labyrinth about 13 meters across is set into the floor of Chartres Cathedral. People walked its winding path as a kind of prayer.",
+    "The labyrinth in the floor of Amiens Cathedral names the three master builders who worked there: Robert de Luzarches, Thomas de Cormont and his son Renaud.",
+    "Amiens Cathedral, begun in 1220, is the largest cathedral in France. You could fit two Notre-Dames de Paris inside it.",
+    "Notre-Dame de Paris was begun in 1163 under Bishop Maurice de Sully. It was one of the first big churches to use flying buttresses.",
+    "The north rose window of Notre-Dame de Paris, made around 1250, is nearly 13 meters across.",
+    "Medieval cathedrals were brightly painted. Scientists have found traces of red, blue and gold on the stone statues at the doors of Amiens Cathedral.",
+    "Reims Cathedral is where the kings of France were crowned. It is famous for a stone angel with a big smile above one of its doors.",
+    "German shells set Reims Cathedral on fire in 1914, during World War I. It took about twenty years to repair.",
+    "King Louis IX of France built the Sainte-Chapelle in Paris to hold a relic he believed was Jesus' crown of thorns. It was dedicated in 1248, and its walls are almost all glass.",
+    "Most stone for Chartres came from a quarry at the nearby village of Berchères-les-Pierres. You can still walk through the old quarry today.",
+    "Moving stone by boat was much cheaper than by cart. Canterbury Cathedral in England used creamy white stone shipped across the sea from Caen in Normandy.",
+    "Masons often cut blocks to rough size right at the quarry. Why haul heavy waste stone for miles when you could chip it off first?",
+    "To lift a block, masons cut a wedge-shaped hole in its top and fitted an iron tool called a lewis inside. The tighter the rope pulled, the tighter the lewis gripped.",
+    "Builders hid iron bars and clamps inside the stonework to tie the walls together. The Sainte-Chapelle has iron chains running around its walls.",
+    "Master masons drew full-size plans of windows and arches on special plaster floors. A medieval tracing floor still survives above a hallway at York Minster.",
+    "Masons used thin wooden patterns called templates to trace the exact shape of a molding onto each stone, so hundreds of stones would match.",
+    "The masons' workshop on a building site was called the lodge. They cut stone, rested and ate there, and in winter they kept carving stone inside it.",
+    "The best stone carvers were called freemasons because they worked \"freestone,\" a fine stone that can be carved in any direction without splitting.",
+    "Scaffolding poles were often pushed into small holes left in the walls. On many old churches you can still see these \"putlog holes\" today.",
+    "Lime mortar is made by burning limestone in a kiln to make quicklime, then mixing it with sand and water.",
+    "Masons were paid by the day, and the days were longer in summer. Building records from England show that workers often got lower wages in winter.",
+    "Medieval builders measured in feet, but a foot was not the same everywhere. Each town could have its own measure.",
+    "Church bells were so heavy that they were often cast in a pit dug right next to the church, so they did not have to be carried far.",
+    "Many cathedral roofs were covered with sheets of lead. When Notre-Dame burned in 2019, hundreds of tons of lead in its roof and spire melted.",
+    "When Laon's cathedral burned in 1112, its priests carried the church's relics on a tour of France and England to raise money to rebuild.",
+    "Stone oxen stand high on the towers of Laon Cathedral. Legend says they honor the oxen that hauled stone up the steep hill to the building site.",
+    "In 1174 the choir of Canterbury Cathedral burned. A monk named Gervase watched the rebuilding and wrote down what the builders did, year by year.",
+    "William of Sens, the master builder rebuilding Canterbury, fell from the scaffolding around 1178 and was badly hurt. Another William, called William the Englishman, took over.",
+    "Durham Cathedral in England, begun in 1093, has some of the oldest stone rib vaults in Europe, built even before the Gothic style began.",
+    "Salisbury Cathedral was built in only about 38 years, from 1220 to 1258. That is why it all looks like one matching style.",
+    "The spire of Salisbury Cathedral, added in the 1300s, is about 123 meters tall, the tallest church spire in Britain.",
+    "With its spire, Lincoln Cathedral in England was the tallest building in the world for more than 200 years, until the spire blew down in a storm in the 1500s.",
+    "Strasbourg Cathedral was the tallest building in the world from 1647 to 1874. Its spire is about 142 meters high.",
+    "York Minster took about 250 years to build, from 1220 to 1472.",
+    "The Great East Window of York Minster, made by John Thornton from 1405 to 1408, is about the size of a tennis court.",
+    "King Henry III began rebuilding Westminster Abbey in London in the Gothic style in 1245.",
+    "Work on Cologne Cathedral stopped in the 1400s. A wooden crane sat on top of its unfinished tower for about 400 years and became a symbol of the city.",
+    "Cologne Cathedral was finished using a medieval drawing of its towers that was rediscovered in the early 1800s.",
+    "Milan Cathedral was begun in 1386. The last of its bronze doors was not put in until 1965, almost six hundred years later.",
+    "In the 1300s Siena planned to make its cathedral much bigger. The Black Death of 1348 killed so many people that the work stopped. The unfinished walls still stand.",
+    "Seville Cathedral in Spain was built where a great mosque had stood. Its bell tower, the Giralda, was once the mosque's minaret.",
+    "Beauvais Cathedral never got its nave: only the choir and transepts were ever built. In 1573 its tall crossing tower collapsed too."
   ];
 
   // The Clerk of the Works' four big problems, one per phase (they fire once each).
@@ -303,6 +363,23 @@
     return out.length > 1 ? out.slice(0, -1).join(", ") + " and " + out[out.length - 1] : out.join("");
   }
 
+  // Each game deals the history facts like a deck of cards: the Chartres fire story first
+  // (it sets the scene), then the rest in a fresh random order, so no fact repeats in a game.
+  // Uses Math.random (not the game's rng) so seeded balance runs are unchanged.
+  function factDeck() {
+    var rest = [];
+    for (var i = 1; i < FACTS.length; i++) rest.push(i);
+    for (var j = rest.length - 1; j > 0; j--) {
+      var k = Math.floor(Math.random() * (j + 1)), t = rest[j]; rest[j] = rest[k]; rest[k] = t;
+    }
+    return [0].concat(rest);
+  }
+  function nextFact(s) {
+    if (!s.facts) s.facts = factDeck();
+    var i = s.facts.shift();
+    return i === undefined ? null : FACTS[i];
+  }
+
   function newGame(name, rng) {
     var store = {}, crew = {};
     MATERIALS.forEach(function (m) { store[m.id] = RULES.startStore[m.id]; });
@@ -312,7 +389,7 @@
       integrity: RULES.startIntegrity, florins: RULES.startFlorins, favor: RULES.startFavor,
       store: store, crew: crew, bought: {}, pace: "steady", commission: null,
       road: false, bonusMasons: 0, fired: {}, seen: {}, debt: 0,
-      report: null, over: null, rng: rng || Math.random, milestones: [],
+      report: null, over: null, rng: rng || Math.random, milestones: [], facts: factDeck(),
       stats: { earned: 0, wages: 0, spent: 0, rushed: 0, problems: [] }
     };
   }
@@ -504,6 +581,7 @@
   // Close the season. Fills s.report; may set s.report.problem (a choice to make).
   function advance(s) {
     var rep = { q: s.q, season: season(s), year: year(s), lines: [], warn: [], news: [], problem: null, decided: false, milestones: [] };
+    rep.fact = nextFact(s);
     var p = plan(s);
     var phaseBefore = s.phase, msBefore = s.milestones.length;
     MATERIALS.forEach(function (m) { s.store[m.id] -= p.use[m.id]; });
@@ -608,7 +686,7 @@
 
   var Rules = {
     RULES: RULES, SEASONS: SEASONS, MATERIALS: MATERIALS, MAT: MAT, CREWS: CREWS, CREW: CREW, PHASES: PHASES,
-    PACES: PACES, COMMISSIONS: COMMISSIONS, COMM: COMM, FACTS: FACTS, BOTTLENECKS: BOTTLENECKS, BOTTLENECK: BOTTLENECK,
+    PACES: PACES, COMMISSIONS: COMMISSIONS, COMM: COMM, FACTS: FACTS, nextFact: nextFact, BOTTLENECKS: BOTTLENECKS, BOTTLENECK: BOTTLENECK,
     EVENTS: EVENTS, EVENT: EVENT,
     makeRng: makeRng, newGame: newGame, advance: advance, decide: decide, ending: ending, plan: plan,
     season: season, year: year, phaseDef: phaseDef, overall: overall, cap: cap, lent: lent, supply: supply, left: left,
@@ -1517,9 +1595,8 @@
       rep.lines.forEach(function (l) { bullet(l); });
       rep.news.forEach(function (l) { if (l.indexOf("PHASE COMPLETE") !== 0) bullet(l, CSS.cobalt); });
       if (rep.result) bullet(rep.result, CSS.ink);
-      if (!m.fact) m.fact = R.FACTS[(rep.q * 5 + 3) % R.FACTS.length];
-      if (yy < bottom - 60) {
-        this.T(card.x, yy + 4, "From history: " + m.fact, size - 2, CSS.muted, { wrap: card.w });
+      if (rep.fact && yy < bottom - 60) {
+        this.T(card.x, yy + 4, "From history: " + rep.fact, size - 2, CSS.muted, { wrap: card.w });
       }
       if (s.over) {
         this.btn(card.x + card.w - 240, card.bottom - bh, 240, bh, "Continue  ▶", function () {
