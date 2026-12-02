@@ -40,7 +40,9 @@ window.GHG.sources = {
     { kind: "primary", cite: "Nabataean inscriptions from the tombs at Hegra (Mada'in Salih). Translated in John F. Healey, The Nabataean Tomb Inscriptions of Mada'in Salih (Oxford University Press, 1993)",
       url: "https://search.worldcat.org/search?q=Nabataean+Tomb+Inscriptions+of+Mada%27in+Salih+Healey" },
     { kind: "history", cite: "Konstantinos D. Politis, editor, The World of the Nabataeans (Franz Steiner, 2007)", note: "Scholarly conference papers",
-      url: "https://search.worldcat.org/search?q=The+World+of+the+Nabataeans+Politis" }
+      url: "https://search.worldcat.org/search?q=The+World+of+the+Nabataeans+Politis" },
+    { kind: "history", cite: "Jane Taylor, Petra and the Lost Kingdom of the Nabataeans (I.B. Tauris, 2001; Harvard University Press, 2002)", note: "Easiest place to start",
+      url: "https://search.worldcat.org/search?q=Petra+and+the+Lost+Kingdom+of+the+Nabataeans+Taylor" }
   ],
 
   "library-of-alexandria": [

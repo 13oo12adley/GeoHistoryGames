@@ -105,7 +105,6 @@ window.GHG = {
       ready: true,
       // Bookshop.org affiliate links from Brad (2026-12-02).
       books: [
-        { title: "Petra and the Lost Kingdom of the Nabataeans", author: "Jane Taylor", isbn: "9780674011434" },
         { title: "Petra", author: "Grace Hansen", isbn: "9781532104435" }
       ],
       // Free sources behind the game (not affiliate links). Shown under "Listen & watch".
