@@ -49,7 +49,8 @@ window.GHG = {
         { title: "Letters to the King of Mari (2003)", author: "Wolfgang Heimpel",
           url: "https://search.worldcat.org/search?q=Letters+to+the+King+of+Mari+Heimpel" },
         { title: "Archives royales de Mari (ARM), especially volumes 26/1, 26/2 and 27", author: "various editors",
-          url: "https://search.worldcat.org/search?q=Archives+royales+de+Mari" }
+          url: "https://search.worldcat.org/search?q=Archives+royales+de+Mari" },
+        { title: "Hammurabi: Babylonian Ruler", author: "Christine Mayfield and Linda Meyer", isbn: "9780756500559" }
       ],
       references: [
         { kind: "Website", title: "ARCHIBAB: searchable Mari and Old Babylonian texts, with translations",
@@ -104,7 +105,8 @@ window.GHG = {
       ready: true,
       // Bookshop.org affiliate links from Brad (2026-12-02).
       books: [
-        { title: "Petra and the Lost Kingdom of the Nabataeans", author: "Jane Taylor", isbn: "9780674011434" }
+        { title: "Petra and the Lost Kingdom of the Nabataeans", author: "Jane Taylor", isbn: "9780674011434" },
+        { title: "Petra", author: "Grace Hansen", isbn: "9781532104435" }
       ],
       // Free sources behind the game (not affiliate links). Shown under "Listen & watch".
       references: [
@@ -328,7 +330,14 @@ window.GHG = {
       ages: { min: 12 },
       hook: "Plan the Normandy landings. Line up landing craft, tides and weather, and keep the enemy guessing about where you will land.",
       manage: ["Landing craft", "Tides", "Weather", "Deception"],
-      books: []
+      // Bookshop.org affiliate links from Brad (2026-12-02).
+      books: [
+        { title: "What Was D-Day?", author: "Patricia Brennan Demuth", isbn: "9780448484075" },
+        { title: "I Survived the Battle of D-Day, 1944", author: "Lauren Tarshis", isbn: "9781338317398" },
+        { title: "D-Day: The World War II Invasion That Changed History", author: "Deborah Hopkinson", isbn: "9780545682480" },
+        { title: "Remember D-Day", author: "Ronald J. Drez", isbn: "9781426322457" },
+        { title: "D-Day: The Invasion of Normandy, 1944 (young readers edition)", author: "Rick Atkinson", isbn: "9781250062918" }
+      ]
     }
   ]
 };
