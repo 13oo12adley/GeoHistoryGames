@@ -66,7 +66,11 @@ window.GHG = {
       hook: "Run a merchant house in 1200 BC. Turn copper and tin into bronze, and build a safe Redoubt before the Bronze Age world collapses.",
       manage: ["Copper, tin & bronze", "Galleys & cargo", "Your Redoubt"],
       ready: true,
-      books: [],
+      // Bookshop.org affiliate links from Brad (2026-12-02).
+      books: [
+        { title: "1177 B.C.: A Graphic History of the Year Civilization Collapsed", author: "Eric H. Cline and Glynnis Fawkes", isbn: "9780691213026" },
+        { title: "1177 B.C.: The Year Civilization Collapsed (revised edition)", author: "Eric H. Cline", isbn: "9780691208015" }
+      ],
       // Free sources behind the game (not affiliate links). Shown under "Listen & watch".
       references: [
         { kind: "Podcast", title: "Fall of Civilizations: The Bronze Age Collapse (Spotify)", by: "Paul Cooper",
@@ -83,7 +87,10 @@ window.GHG = {
       hook: "Keep the great Library's books alive for 600 years. Papyrus rots, patrons change and wars come: choose which scrolls to recopy and which to ship to safety.",
       manage: ["Scribes & papyrus", "Ships to other cities", "Patron's favor"],
       ready: true,
-      books: []
+      // Bookshop.org affiliate links from Brad (2026-12-02).
+      books: [
+        { title: "The Library of Alexandria", author: "Kelly Trumble", isbn: "9780547532899" }
+      ]
     },
     {
       slug: "nabataean-trade",
@@ -95,7 +102,10 @@ window.GHG = {
       hook: "Lead a desert clan that knows where the water is. Hide cisterns, tame flash floods, tax the frankincense caravans and keep Petra free from kings and Rome.",
       manage: ["Water & cisterns", "Incense tolls", "Kings & Rome"],
       ready: true,
-      books: [],
+      // Bookshop.org affiliate links from Brad (2026-12-02).
+      books: [
+        { title: "Petra and the Lost Kingdom of the Nabataeans", author: "Jane Taylor", isbn: "9780674011434" }
+      ],
       // Free sources behind the game (not affiliate links). Shown under "Listen & watch".
       references: [
         { kind: "Podcast", title: "The episode that inspired this game (listen on Spotify)",
@@ -118,7 +128,10 @@ window.GHG = {
       sceneUrl: "https://13oo12adley.github.io/CastleSiege/scene.js",
       playUrl: "https://13oo12adley.github.io/CastleSiege/",
       ready: true,
-      books: []
+      // Bookshop.org affiliate links from Brad (2026-12-02).
+      books: [
+        { title: "Castle: Revised and in Full Color", author: "David Macaulay", isbn: "9780544102262" }
+      ]
     },
     {
       slug: "medieval-guild",
@@ -142,7 +155,10 @@ window.GHG = {
       hook: "Be the master builder of a Gothic cathedral. Hire masons, carpenters and glaziers, haul stone through the mud and raise vaults and flying buttresses that won't fall down.",
       manage: ["Stone, timber & glass", "Masons, carpenters & glaziers", "Structure & money"],
       ready: true,
-      books: [],
+      // Bookshop.org affiliate links from Brad (2026-12-02).
+      books: [
+        { title: "Cathedral: The Story of Its Construction, Revised and in Full Color", author: "David Macaulay", isbn: "9780544100008" }
+      ],
       // Field trips: free 360-degree tours, shown under "Listen & watch" (opened in a new tab).
       references: [
         { kind: "360° tour", title: "Chartres Cathedral: panoramic views (by Andrew Tallon)",
@@ -190,7 +206,8 @@ window.GHG = {
       hook: "Carry the mochila nearly 2,000 miles from Missouri to California. Pace your horse, beat the trail and switch horses fast to deliver the mail in 10 days.",
       manage: ["Horse energy", "The mochila", "Days to deliver"],
       books: [
-        { title: "They're Off! The Story of the Pony Express", author: "Cheryl Harness",
+        { title: "Riding the Pony Express", author: "Clyde Robert Bulla", isbn: "9798888181249" },
+        { title: "They're Off! The Story of the Pony Express", author: "Cheryl Harness", isbn: "9780689851216",
           url: "https://search.worldcat.org/search?q=They%27re+Off+Story+of+the+Pony+Express+Harness" },
         { title: "Orphans Preferred: The Twisted Truth and Lasting Legend of the Pony Express", author: "Christopher Corbett", note: "For parents",
           url: "https://search.worldcat.org/search?q=Orphans+Preferred+Corbett" }

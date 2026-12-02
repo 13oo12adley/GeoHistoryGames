@@ -28,8 +28,6 @@ window.GHG.sources = {
       url: "https://search.worldcat.org/search?q=Ancient+Records+of+Egypt+Breasted+volume+4" },
     { kind: "primary", cite: "The Amarna letters, for the trading world 150 years earlier (about 1360–1330 BC). Translated in William L. Moran, The Amarna Letters (Johns Hopkins University Press, 1992)",
       url: "https://search.worldcat.org/search?q=The+Amarna+Letters+Moran" },
-    { kind: "history", cite: "Eric H. Cline, 1177 B.C.: The Year Civilization Collapsed (Princeton University Press, 2014; revised 2021)", note: "Easiest place to start",
-      url: "https://search.worldcat.org/search?q=1177+B.C.+The+Year+Civilization+Collapsed+Cline" },
     { kind: "history", cite: "Robert Drews, The End of the Bronze Age: Changes in Warfare and the Catastrophe ca. 1200 B.C. (Princeton University Press, 1993)",
       url: "https://search.worldcat.org/search?q=The+End+of+the+Bronze+Age+Drews" }
   ],
@@ -41,8 +39,6 @@ window.GHG.sources = {
       url: "https://www.livius.org/sources/content/diodorus/diodorus-on-the-nabataeans/" },
     { kind: "primary", cite: "Nabataean inscriptions from the tombs at Hegra (Mada'in Salih). Translated in John F. Healey, The Nabataean Tomb Inscriptions of Mada'in Salih (Oxford University Press, 1993)",
       url: "https://search.worldcat.org/search?q=Nabataean+Tomb+Inscriptions+of+Mada%27in+Salih+Healey" },
-    { kind: "history", cite: "Jane Taylor, Petra and the Lost Kingdom of the Nabataeans (I.B. Tauris, 2001; Harvard University Press, 2002)", note: "Easiest place to start",
-      url: "https://search.worldcat.org/search?q=Petra+and+the+Lost+Kingdom+of+the+Nabataeans+Taylor" },
     { kind: "history", cite: "Konstantinos D. Politis, editor, The World of the Nabataeans (Franz Steiner, 2007)", note: "Scholarly conference papers",
       url: "https://search.worldcat.org/search?q=The+World+of+the+Nabataeans+Politis" }
   ],
