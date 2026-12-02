@@ -153,7 +153,8 @@
       g.books.forEach(function (bk) {
         var li = document.createElement("li");
         var a = document.createElement("a");
-        a.href = bk.url; a.rel = "sponsored noopener"; a.target = "_blank"; a.textContent = bk.title;
+        a.href = D.bookUrl(bk); a.target = "_blank"; a.textContent = bk.title;
+        a.rel = bk.isbn ? "sponsored noopener" : "noopener";
         li.appendChild(a);
         if (bk.author) li.appendChild(document.createTextNode(" by " + bk.author));
         books.appendChild(li);

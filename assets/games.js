@@ -338,3 +338,12 @@ window.GHG.formatRange = function (g) {
   if (g.start < 0 && g.end < 0) return circa + Math.abs(g.start) + "–" + Math.abs(g.end) + " BC";
   return circa + f(g.start) + "–" + f(g.end);
 };
+
+// Bookshop.org affiliate links. A book with an `isbn` (ISBN-13, digits only) links to
+// https://bookshop.org/a/<affiliate id>/<isbn>; a book without one keeps its plain `url`.
+window.GHG.BOOKSHOP_AFFILIATE = "132424";
+window.GHG.bookUrl = function (bk) {
+  var isbn = String(bk.isbn || "").replace(/[^0-9Xx]/g, "");
+  if (isbn) return "https://bookshop.org/a/" + window.GHG.BOOKSHOP_AFFILIATE + "/" + isbn;
+  return bk.url;
+};
