@@ -159,12 +159,14 @@
         if (bk.author) li.appendChild(document.createTextNode(" by " + bk.author));
         books.appendChild(li);
       });
-    } else {
-      for (var i = 0; i < 3; i++) {
-        var li = document.createElement("li"); li.className = "slot"; li.textContent = "Book recommendation coming soon";
-        books.appendChild(li);
-      }
     }
+    // No "coming soon" placeholders: a game without books simply shows no book list.
+    var hasBooks = !!(g.books && g.books.length);
+    books.hidden = !hasBooks;
+    ["books-intro", "books-fine"].forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el) el.hidden = !hasBooks;
+    });
 
     // Free references (podcasts, videos, sites) that the game draws on.
     var refs = document.getElementById("refs");
