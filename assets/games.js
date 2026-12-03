@@ -49,8 +49,7 @@ window.GHG = {
         { title: "Letters to the King of Mari (2003)", author: "Wolfgang Heimpel",
           url: "https://search.worldcat.org/search?q=Letters+to+the+King+of+Mari+Heimpel" },
         { title: "Archives royales de Mari (ARM), especially volumes 26/1, 26/2 and 27", author: "various editors",
-          url: "https://search.worldcat.org/search?q=Archives+royales+de+Mari" },
-        { title: "Hammurabi: Babylonian Ruler", author: "Christine Mayfield and Linda Meyer", isbn: "9780756500559" }
+          url: "https://search.worldcat.org/search?q=Archives+royales+de+Mari" }
       ],
       references: [
         { kind: "Website", title: "ARCHIBAB: searchable Mari and Old Babylonian texts, with translations",
