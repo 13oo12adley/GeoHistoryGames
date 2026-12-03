@@ -105,8 +105,7 @@
       ]),
       el("div", { "class": "card-foot" }, [
         el("span", { "class": "foot-meta" }, [
-          g.ages ? el("span", { "class": "ages", text: D.formatAges(g.ages) }) : null,
-          el("span", { "class": "soon", text: g.ready ? "Ready to play" : "Coming soon" })
+          g.ages ? el("span", { "class": "ages", text: D.formatAges(g.ages) }) : null
         ]),
         el("a", { "class": "btn", href: href, text: "Play" })
       ])

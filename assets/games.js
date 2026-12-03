@@ -9,7 +9,7 @@ window.GHG = {
   eras: [
     { id: "ancient",     name: "Ancient World",      short: "Ancient",     from: -3500, to: 500 },
     { id: "medieval",    name: "Middle Ages",        short: "Medieval",    from: 500,   to: 1450 },
-    { id: "exploration", name: "Age of Exploration", short: "Exploration", from: 1450,  to: 1750 },
+    { id: "exploration", name: "Age of Exploration", short: "Explorers",   from: 1450,  to: 1750 },
     { id: "frontier",    name: "Industry & Frontier", short: "Frontier",  from: 1750,  to: 1900 },
     { id: "modern",      name: "Modern Era",         short: "1900s",       from: 1900,  to: 2000 }
   ],
@@ -369,6 +369,11 @@ window.GHG.formatRange = function (g) {
   if (g.start < 0 && g.end < 0) return circa + Math.abs(g.start) + "–" + Math.abs(g.end) + " BC";
   return circa + f(g.start) + "–" + f(g.end);
 };
+
+// Only finished games (ready: true) are shown anywhere on the site. Unbuilt entries stay in
+// allGames so their plans, books and sources are kept for when they are written.
+window.GHG.allGames = window.GHG.games;
+window.GHG.games = window.GHG.allGames.filter(function (g) { return g.ready; });
 
 // Bookshop.org affiliate links. A book with an `isbn` (ISBN-13, digits only) links to
 // https://bookshop.org/a/<affiliate id>/<isbn>; a book without one keeps its plain `url`.

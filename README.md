@@ -1,6 +1,6 @@
 # Geo History Games
 
-Live at https://13oo12adley.github.io/GeoHistoryGames/
+Live at https://geohistorygames.com/
 
 Player votes (thumbs up / down on every game): https://geohistorygames.goatcounter.com
 
@@ -30,6 +30,9 @@ tools/portolan-maps/sim.js      Balance test for Padrão & Portolan: plays many 
 tools/red-blue-stamps/sim.js    Balance test for Red & Blue Stamps: plays many months with a random shopper and a careful planner
 tools/golden-spike/sim.js       Balance test for Golden Spike (railroad-building): win rate of each three-turn plan
 .nojekyll                       Tells GitHub Pages to serve files as-is
+404.html                        Page shown for a bad link
+robots.txt, sitemap.xml         For search engines (update sitemap.xml when an era page is added)
+assets/og-image.png             Preview image when a link is shared (Facebook, iMessage, etc.)
 ```
 
 ## Writing a game
@@ -70,9 +73,8 @@ All links are relative, so it works under any repository name.
 2. Copy any folder in `games/` to `games/<new-slug>/` and change the slug in both files.
 3. Don't add feedback buttons inside the game: the thumbs up / down bar comes with the hub (and with `play.html`, see Player feedback).
 
-When a game is playable, set `ready: true` on it. The card then says "Play" instead of "See the journey".
+When a game is playable, set `ready: true` on it. Games without it are hidden everywhere on the site (landing page, era hubs, counts and filters) but stay in `GHG.allGames`, so their plans, books and sources are kept until the game is written.
 
-A game that still lives outside the shared stack (Castle Defense, until its Phaser rewrite lands) gets a `playUrl`. With `ready: true`, its placeholder scene shows a button that opens that address.
 
 ## Add books (Dig deeper)
 
