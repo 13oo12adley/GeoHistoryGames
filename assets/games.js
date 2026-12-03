@@ -66,7 +66,11 @@ window.GHG = {
       hook: "Run a merchant house in 1200 BC. Turn copper and tin into bronze, and build a safe Redoubt before the Bronze Age world collapses.",
       manage: ["Copper, tin & bronze", "Galleys & cargo", "Your Redoubt"],
       ready: true,
-      books: [],
+      // Bookshop.org affiliate links from Brad (2026-12-02).
+      books: [
+        { title: "1177 B.C.: A Graphic History of the Year Civilization Collapsed", author: "Eric H. Cline and Glynnis Fawkes", isbn: "9780691213026" },
+        { title: "1177 B.C.: The Year Civilization Collapsed (revised edition)", author: "Eric H. Cline", isbn: "9780691208015" }
+      ],
       // Free sources behind the game (not affiliate links). Shown under "Listen & watch".
       references: [
         { kind: "Podcast", title: "Fall of Civilizations: The Bronze Age Collapse (Spotify)", by: "Paul Cooper",
@@ -83,7 +87,10 @@ window.GHG = {
       hook: "Keep the great Library's books alive for 600 years. Papyrus rots, patrons change and wars come: choose which scrolls to recopy and which to ship to safety.",
       manage: ["Scribes & papyrus", "Ships to other cities", "Patron's favor"],
       ready: true,
-      books: []
+      // Bookshop.org affiliate links from Brad (2026-12-02).
+      books: [
+        { title: "The Library of Alexandria", author: "Kelly Trumble", isbn: "9780547532899" }
+      ]
     },
     {
       slug: "nabataean-trade",
@@ -95,7 +102,10 @@ window.GHG = {
       hook: "Lead a desert clan that knows where the water is. Hide cisterns, tame flash floods, tax the frankincense caravans and keep Petra free from kings and Rome.",
       manage: ["Water & cisterns", "Incense tolls", "Kings & Rome"],
       ready: true,
-      books: [],
+      // Bookshop.org affiliate links from Brad (2026-12-02).
+      books: [
+        { title: "Petra", author: "Grace Hansen", isbn: "9781532104435" }
+      ],
       // Free sources behind the game (not affiliate links). Shown under "Listen & watch".
       references: [
         { kind: "Podcast", title: "The episode that inspired this game (listen on Spotify)",
@@ -118,7 +128,10 @@ window.GHG = {
       sceneUrl: "https://13oo12adley.github.io/CastleSiege/scene.js",
       playUrl: "https://13oo12adley.github.io/CastleSiege/",
       ready: true,
-      books: []
+      // Bookshop.org affiliate links from Brad (2026-12-02).
+      books: [
+        { title: "Castle: Revised and in Full Color", author: "David Macaulay", isbn: "9780544102262" }
+      ]
     },
     {
       slug: "medieval-guild",
@@ -142,7 +155,10 @@ window.GHG = {
       hook: "Be the master builder of a Gothic cathedral. Hire masons, carpenters and glaziers, haul stone through the mud and raise vaults and flying buttresses that won't fall down.",
       manage: ["Stone, timber & glass", "Masons, carpenters & glaziers", "Structure & money"],
       ready: true,
-      books: [],
+      // Bookshop.org affiliate links from Brad (2026-12-02).
+      books: [
+        { title: "Cathedral: The Story of Its Construction, Revised and in Full Color", author: "David Macaulay", isbn: "9780544100008" }
+      ],
       // Field trips: free 360-degree tours, shown under "Listen & watch" (opened in a new tab).
       references: [
         { kind: "360° tour", title: "Chartres Cathedral: panoramic views (by Andrew Tallon)",
@@ -190,7 +206,8 @@ window.GHG = {
       hook: "Carry the mochila nearly 2,000 miles from Missouri to California. Pace your horse, beat the trail and switch horses fast to deliver the mail in 10 days.",
       manage: ["Horse energy", "The mochila", "Days to deliver"],
       books: [
-        { title: "They're Off! The Story of the Pony Express", author: "Cheryl Harness",
+        { title: "Riding the Pony Express", author: "Clyde Robert Bulla", isbn: "9798888181249" },
+        { title: "They're Off! The Story of the Pony Express", author: "Cheryl Harness", isbn: "9780689851216",
           url: "https://search.worldcat.org/search?q=They%27re+Off+Story+of+the+Pony+Express+Harness" },
         { title: "Orphans Preferred: The Twisted Truth and Lasting Legend of the Pony Express", author: "Christopher Corbett", note: "For parents",
           url: "https://search.worldcat.org/search?q=Orphans+Preferred+Corbett" }
@@ -311,7 +328,14 @@ window.GHG = {
       ages: { min: 12 },
       hook: "Plan the Normandy landings. Line up landing craft, tides and weather, and keep the enemy guessing about where you will land.",
       manage: ["Landing craft", "Tides", "Weather", "Deception"],
-      books: []
+      // Bookshop.org affiliate links from Brad (2026-12-02).
+      books: [
+        { title: "What Was D-Day?", author: "Patricia Brennan Demuth", isbn: "9780448484075" },
+        { title: "I Survived the Battle of D-Day, 1944", author: "Lauren Tarshis", isbn: "9781338317398" },
+        { title: "D-Day: The World War II Invasion That Changed History", author: "Deborah Hopkinson", isbn: "9780545682480" },
+        { title: "Remember D-Day", author: "Ronald J. Drez", isbn: "9781426322457" },
+        { title: "D-Day: The Invasion of Normandy, 1944 (young readers edition)", author: "Rick Atkinson", isbn: "9781250062918" }
+      ]
     }
   ]
 };
@@ -337,4 +361,13 @@ window.GHG.formatRange = function (g) {
   if (g.start === g.end) return circa + f(g.start);
   if (g.start < 0 && g.end < 0) return circa + Math.abs(g.start) + "–" + Math.abs(g.end) + " BC";
   return circa + f(g.start) + "–" + f(g.end);
+};
+
+// Bookshop.org affiliate links. A book with an `isbn` (ISBN-13, digits only) links to
+// https://bookshop.org/a/<affiliate id>/<isbn>; a book without one keeps its plain `url`.
+window.GHG.BOOKSHOP_AFFILIATE = "132424";
+window.GHG.bookUrl = function (bk) {
+  var isbn = String(bk.isbn || "").replace(/[^0-9Xx]/g, "");
+  if (isbn) return "https://bookshop.org/a/" + window.GHG.BOOKSHOP_AFFILIATE + "/" + isbn;
+  return bk.url;
 };
