@@ -192,7 +192,7 @@ window.GHG = {
         { title: "Over the Edge of the World: Magellan's Terrifying Circumnavigation of the Globe (2003)", author: "Laurence Bergreen", note: "For parents",
           url: "https://search.worldcat.org/search?q=Over+the+Edge+of+the+World+Bergreen" },
         { title: "Longitude (1995)", author: "Dava Sobel", note: "How the longitude problem was finally solved, about 250 years after these voyages",
-          url: "https://search.worldcat.org/search?q=Longitude+Dava+Sobel" }
+          isbn: "9780802715296", url: "https://search.worldcat.org/search?q=Longitude+Dava+Sobel" }
       ]
     },
     {
@@ -259,7 +259,11 @@ window.GHG = {
         { title: "Nothing Like It in the World: The Men Who Built the Transcontinental Railroad, 1863–1869 (2000)", author: "Stephen E. Ambrose", note: "For parents",
           url: "https://search.worldcat.org/search?q=Nothing+Like+It+in+the+World+Ambrose" },
         { title: "Ghosts of Gold Mountain: The Epic Story of the Chinese Who Built the Transcontinental Railroad (2019)", author: "Gordon H. Chang", note: "For parents",
-          url: "https://search.worldcat.org/search?q=Ghosts+of+Gold+Mountain+Gordon+Chang" }
+          url: "https://search.worldcat.org/search?q=Ghosts+of+Gold+Mountain+Gordon+Chang" },
+        { title: "We Were There at the Driving of the Golden Spike", author: "David Shepherd", note: "Historical fiction",
+          isbn: "9780486492599" },
+        { title: "The Story of the Golden Spike", author: "R. Conrad Stein", note: "Short nonfiction",
+          isbn: "9780516446219" }
       ],
       references: [
         { kind: "Website", title: "Golden Spike National Historical Park (National Park Service)",
@@ -300,7 +304,10 @@ window.GHG = {
       hook: "Shop for your family with War Ration Book Two. Every food has two prices, money and red or blue points. Feed everyone for four weeks of April 1943.",
       manage: ["Red & blue points", "Grocery money", "Family dinners"],
       ready: true,
-      books: [],
+      books: [
+        { title: "A Child's War: Growing Up on the Home Front", author: "Mike Brown", note: "Rationing and wartime childhood on the British home front",
+          isbn: "9780752458588" }
+      ],
       // Sources for the game's facts and numbers. The game's "About this game" screen lists them too.
       references: [
         { kind: "Website", title: "Food Rationing on the World War II Home Front (National Park Service)",
