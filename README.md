@@ -31,7 +31,7 @@ tools/red-blue-stamps/sim.js    Balance test for Red & Blue Stamps: plays many m
 tools/golden-spike/sim.js       Balance test for Golden Spike (railroad-building): win rate of each three-turn plan
 .nojekyll                       Tells GitHub Pages to serve files as-is
 404.html                        Page shown for a bad link
-robots.txt, sitemap.xml         For search engines (update sitemap.xml when an era page is added)
+robots.txt, sitemap.xml         For search engines (add each new era page and game play.html to sitemap.xml)
 assets/og-image.png             Preview image when a link is shared (Facebook, iMessage, etc.)
 ```
 
