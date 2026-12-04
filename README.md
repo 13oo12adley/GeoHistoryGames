@@ -50,6 +50,10 @@ GHG.registerScene("<slug>", class extends Phaser.Scene {
 
 The canvas is 960 x 600 and scales to fit. A scene that needs a different shape (for example a tall layout on phones held upright) calls `GHG.setStageSize(this, w, h)`; the hub goes back to 960 x 600 when the scene ends. Mediterranean Trading, Medieval Guild, Stones & Charters, Convoy Escort and Fast Mail West do this, and each also has a standalone page (`games/<slug>/play.html`) that runs the scene without the hub. `GHG.color("era-medieval")`, `GHG.button(...)` and the font constants in `scene-kit.js` keep games looking like the site. A game hosted in its own repo sets `sceneUrl` in `games.js` to its published `scene.js`, and the hub loads that instead (Castle Defense does this). A game can load its own images or sounds from `games/<slug>/` (paths relative to the hub page are `../../games/<slug>/...`).
 
+### Keep it fast on phones
+
+Most players are on phones, so a game should reach its first screen without waiting for every picture. Load only the picture(s) the first screen shows in `preload()`, and load the rest at the end of `create()` with `GHG.loadInBackground(scene, [[textureKey, url], ...], onLoad)`. When a screen is drawn before its picture has arrived, draw it without the picture and redraw it in `onLoad` (Atlantic Convoy, Tablets of Mari, Cisterns & Incense, Golden Spike and Red & Blue Stamps do this). Photos shown inside the game rarely need to be more than 800 pixels on the long side; save them as JPEG at about quality 75.
+
 ## Player feedback (every game gets it)
 
 Every game has a thumbs up / thumbs down bar under the stage: "Did you like <title>?". It is part of the shared stack, so **a game never writes its own feedback code**, and a new game gets it automatically:

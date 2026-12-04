@@ -181,4 +181,19 @@
   }
 
   render();
+
+  // Most visitors tap a game next. Once this page has loaded, fetch the game engine (Phaser,
+  // about 310 KB, the biggest wait on a phone) and the hub's scripts into the browser cache,
+  // so the game page opens quickly. Skipped when the phone asks to save data or is on 2G.
+  window.addEventListener("load", function () {
+    var c = navigator.connection;
+    if (c && (c.saveData || /2g/.test(c.effectiveType || ""))) return;
+    if (!window.fetch) return;
+    setTimeout(function () {
+      ["assets/vendor/phaser-3.80.1.min.js", "assets/sources.js", "assets/scene-kit.js",
+        "assets/feedback.js", "assets/hub.js"].forEach(function (u) {
+        try { fetch(u, { credentials: "same-origin", priority: "low" }).catch(function () {}); } catch (e) {}
+      });
+    }, 300);
+  });
 })();

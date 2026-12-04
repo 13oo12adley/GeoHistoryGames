@@ -316,9 +316,6 @@
   };
 
   class RedBlueStamps extends Phaser.Scene {
-    preload() {
-      if (!this.textures.exists("rbs-ad")) this.load.image("rbs-ad", AD_URL);
-    }
     create(data) {
       this.gameEntry = data && data.game;
       this.objs = [];
@@ -331,6 +328,8 @@
       this.input.on("pointerdown", function () { Sound.start(); });
       this.events.once("shutdown", function () { window.removeEventListener("resize", self.onResize); });
       this.fitLayout(true);
+      // The 1943 ad is only shown near the end, so it loads in the background and the game starts sooner.
+      GHG.loadInBackground(this, [["rbs-ad", AD_URL]], function () { if (self.phase === "ad") self.render(false); });
     }
 
     // Phones held upright get a tall canvas so the cards and text stay big.
