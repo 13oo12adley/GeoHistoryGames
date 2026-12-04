@@ -1,11 +1,23 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://geohistorygames.com/</loc><lastmod>2026-12-02</lastmod></url>
-  <url><loc>https://geohistorygames.com/about/</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://geohistorygames.com/</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://geohistorygames.com/about/</loc><lastmod>2026-12-04</lastmod></url>
   <url><loc>https://geohistorygames.com/parents/</loc><lastmod>2026-12-04</lastmod></url>
-  <url><loc>https://geohistorygames.com/eras/ancient/</loc><lastmod>2026-12-02</lastmod></url>
-  <url><loc>https://geohistorygames.com/eras/medieval/</loc><lastmod>2026-12-02</lastmod></url>
-  <url><loc>https://geohistorygames.com/eras/exploration/</loc><lastmod>2026-12-02</lastmod></url>
-  <url><loc>https://geohistorygames.com/eras/frontier/</loc><lastmod>2026-12-02</lastmod></url>
-  <url><loc>https://geohistorygames.com/eras/modern/</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://geohistorygames.com/eras/ancient/</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://geohistorygames.com/eras/medieval/</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://geohistorygames.com/eras/exploration/</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://geohistorygames.com/eras/frontier/</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://geohistorygames.com/eras/modern/</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://geohistorygames.com/games/mesopotamian-diplomacy/play.html</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://geohistorygames.com/games/mediterranean-trading/play.html</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://geohistorygames.com/games/library-of-alexandria/play.html</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://geohistorygames.com/games/nabataean-trade/play.html</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://geohistorygames.com/games/medieval-guild/play.html</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://geohistorygames.com/games/cathedral-builder/play.html</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://geohistorygames.com/games/exploration-cartography/play.html</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://geohistorygames.com/games/pony-express/play.html</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://geohistorygames.com/games/railroad-building/play.html</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://geohistorygames.com/games/wwi-geography-sprint/play.html</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://geohistorygames.com/games/convoy-escort/play.html</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://geohistorygames.com/games/home-front-rationing/play.html</loc><lastmod>2026-12-04</lastmod></url>
 </urlset>
