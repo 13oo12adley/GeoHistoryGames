@@ -710,11 +710,10 @@
   };
 
   class AtlanticConvoy extends Phaser.Scene {
+    // Only the intro's picture loads before the game starts; the rest follow in the background
+    // (see the end of create) so phones get to the first screen quickly.
     preload() {
-      var self = this;
-      Object.keys(PICS).forEach(function (k) {
-        if (!self.textures.exists("ace-" + k)) self.load.image("ace-" + k, BASE + "img/" + PICS[k].file);
-      });
+      if (!this.textures.exists("ace-" + PICS.uboat.file)) this.load.image("ace-" + PICS.uboat.file, BASE + "img/" + PICS.uboat.file);
     }
     create(data) {
       this.gameEntry = data && data.game;
@@ -734,6 +733,11 @@
       window.addEventListener("resize", this.onResize);
       this.events.once("shutdown", function () { window.removeEventListener("resize", self.onResize); });
       this.fitLayout();
+      // Textures are keyed by file, since several pictures share one file.
+      var files = {};
+      Object.keys(PICS).forEach(function (k) { files[PICS[k].file] = true; });
+      GHG.loadInBackground(this, Object.keys(files).map(function (f) { return ["ace-" + f, BASE + "img/" + f]; }),
+        function () { if (self.picMissing) { self.picMissing = false; self.dirty = true; } });
     }
 
     // Phones held upright get a tall canvas so the text stays big enough to read.
@@ -1319,8 +1323,9 @@
     pic(key, x, y, w, h, opts) {
       opts = opts || {};
       var info = PICS[key];
-      if (!info || !this.textures.exists("ace-" + key)) return 0;
-      var img = this.add_(this.add.image(0, 0, "ace-" + key));
+      if (!info) return 0;
+      if (!this.textures.exists("ace-" + info.file)) { this.picMissing = true; return 0; } // redrawn when it arrives
+      var img = this.add_(this.add.image(0, 0, "ace-" + info.file));
       var k = Math.min(w / img.width, h / img.height);
       img.setScale(k);
       var iw = img.width * k, ih = img.height * k;

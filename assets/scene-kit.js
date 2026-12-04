@@ -62,6 +62,21 @@
     }
   };
 
+  // Load pictures after the game has started, so players on phones don't wait for every
+  // picture before the first screen appears. files: [[textureKey, url], ...]; ones already
+  // loaded are skipped. onLoad(key) runs as each one arrives while the scene is running, so
+  // the scene can redraw a screen it drew without that picture. Load the picture the first
+  // screen needs in preload() as usual, and the rest with this at the end of create().
+  GHG.loadInBackground = function (scene, files, onLoad) {
+    var todo = files.filter(function (f) { return !scene.textures.exists(f[0]); });
+    if (!todo.length) return;
+    var load = scene.load;
+    load.on("loaderror", function () {}); // a missing picture is fine: the scene draws without it
+    if (onLoad) load.on("filecomplete", function (key) { if (scene.sys.isActive()) onLoad(key); });
+    todo.forEach(function (f) { load.image(f[0], f[1]); });
+    load.start();
+  };
+
   // A simple text button drawn in Phaser.
   GHG.button = function (scene, x, y, label, onClick, opts) {
     opts = opts || {};

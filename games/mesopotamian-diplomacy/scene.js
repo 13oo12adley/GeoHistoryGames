@@ -1164,16 +1164,16 @@
   var REPORT_PICS = ["palace", "tablet", "inside", "investiture", "livers", "hammurabi"];
 
   class TabletsOfMari extends Phaser.Scene {
+    // Only the intro's picture loads before the game starts; the rest follow in the background
+    // (see the end of create) so phones get to the first screen quickly.
     preload() {
-      var self = this;
-      Object.keys(PICS).forEach(function (k) {
-        if (!self.textures.exists("mari-" + k)) self.load.image("mari-" + k, BASE + "img/" + PICS[k].file);
-      });
+      if (!this.textures.exists("mari-investiture")) this.load.image("mari-investiture", BASE + "img/" + PICS.investiture.file);
     }
     // A photo fitted into a box, with its caption underneath. Returns the height used (0 if missing).
     pic(key, x, y, w, h) {
       var info = PICS[key];
-      if (!info || !this.textures.exists("mari-" + key) || h < 60) return 0;
+      if (!info || h < 60) return 0;
+      if (!this.textures.exists("mari-" + key)) { this.picMissing = true; return 0; } // redrawn when it arrives
       var cap = this.T(x, 0, info.caption, this.F.small - 6, CSS.muted, { wrap: w, lineSpacing: 1 });
       var ih0 = Math.max(40, h - cap.height - 6);
       var img = this.add_(this.add.image(0, 0, "mari-" + key));
@@ -1203,6 +1203,8 @@
       window.addEventListener("resize", this.onResize);
       this.events.once("shutdown", function () { window.removeEventListener("resize", self.onResize); });
       this.fitLayout();
+      GHG.loadInBackground(this, Object.keys(PICS).map(function (k) { return ["mari-" + k, BASE + "img/" + PICS[k].file]; }),
+        function () { if (self.picMissing) { self.picMissing = false; self.dirty = true; } });
     }
 
     // Phones held upright get a tall canvas so the text stays big enough to read.

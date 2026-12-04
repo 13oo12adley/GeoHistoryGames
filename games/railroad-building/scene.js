@@ -272,15 +272,12 @@
   };
 
   class GoldenSpike extends Phaser.Scene {
-    preload() {
-      var self = this;
-      Object.keys(PICS).forEach(function (k) {
-        if (!self.textures.exists("gs-" + k)) self.load.image("gs-" + k, BASE + "img/" + PICS[k].file);
-      });
-    }
+    // The title screen needs no pictures, so they all load in the background (see the end of
+    // create) and phones get to the first screen quickly.
     // A photo scaled to fit a box (top-left at x, y). Returns its height, or 0 if it didn't load.
     pic(key, x, y, maxW, maxH, depth) {
-      if (!key || !this.textures.exists("gs-" + key)) return null;
+      if (!key) return null;
+      if (!this.textures.exists("gs-" + key)) { this.picMissing = true; return null; } // redrawn when it arrives
       var img = this.add_(this.add.image(x, y, "gs-" + key).setOrigin(0));
       var k = Math.min(maxW / img.width, maxH / img.height);
       img.setScale(k);
@@ -306,6 +303,8 @@
       this.input.on("pointerdown", function () { Sound.start(); });
       this.events.once("shutdown", function () { window.removeEventListener("resize", self.onResize); });
       this.fitLayout(true);
+      GHG.loadInBackground(this, Object.keys(PICS).map(function (k) { return ["gs-" + k, BASE + "img/" + PICS[k].file]; }),
+        function () { if (self.picMissing) self.render(false); });
     }
 
     makeTextures() {
@@ -460,6 +459,7 @@
 
     // ---------- main render ----------
     render(animate) {
+      this.picMissing = false;
       this.clearAll();
       this.sayText = null;
       var P = this.portrait;

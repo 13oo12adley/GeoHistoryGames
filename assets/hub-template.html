@@ -59,8 +59,23 @@
   </div>
 </footer>
 
-<script src="../../assets/vendor/phaser-3.80.1.min.js"></script>
 <script src="../../assets/games.js"></script>
+<script>
+  // A link straight to a game (?game=<slug>): start downloading its scene.js now, alongside
+  // Phaser, instead of waiting for Phaser to finish first. Saves a round trip on phones.
+  (function () {
+    try {
+      var slug = new URLSearchParams(location.search).get("game");
+      var g = slug && GHG.games.filter(function (x) { return x.slug === slug; })[0];
+      if (!g) return;
+      var l = document.createElement("link");
+      l.rel = "preload"; l.as = "script";
+      l.href = g.sceneUrl || ("../../games/" + slug + "/scene.js");
+      document.head.appendChild(l);
+    } catch (e) {}
+  })();
+</script>
+<script src="../../assets/vendor/phaser-3.80.1.min.js"></script>
 <script src="../../assets/sources.js"></script>
 <script src="../../assets/scene-kit.js"></script>
 <script src="../../assets/feedback.js"></script>

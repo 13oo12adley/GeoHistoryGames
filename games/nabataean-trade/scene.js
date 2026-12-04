@@ -665,12 +665,11 @@
   };
 
   class CisternsIncense extends Phaser.Scene {
+    // Only the intro's picture loads before the game starts; the rest follow in the background
+    // (see the end of create) so phones get to the first screen quickly.
     preload() {
-      var self = this;
       this.load.on("loaderror", function () {}); // a missing picture is fine
-      Object.keys(PICS).forEach(function (k) {
-        if (!self.textures.exists("nab-" + k)) self.load.image("nab-" + k, BASE + "img/" + PICS[k].file);
-      });
+      if (!this.textures.exists("nab-khazneh")) this.load.image("nab-khazneh", BASE + "img/" + PICS.khazneh.file);
     }
     create(data) {
       this.gameEntry = data && data.game;
@@ -700,6 +699,8 @@
         if (Math.abs(dx) > 110 && Math.abs(dy) < 70) self.setView(dx < 0 ? "road" : "petra");
       });
       this.fitLayout();
+      GHG.loadInBackground(this, Object.keys(PICS).map(function (k) { return ["nab-" + k, BASE + "img/" + PICS[k].file]; }),
+        function () { if (self.picMissing) { self.picMissing = false; self.dirty = true; } });
     }
 
     // Phones held upright get a tall canvas so the text stays big enough to read.
@@ -1262,7 +1263,8 @@
 
     // Where a card's photo goes: beside the text on wide screens, under it on phones held upright.
     picLayout(card, key) {
-      if (!key || !PICS[key] || !this.textures.exists("nab-" + key)) return { tw: card.w, key: null };
+      if (!key || !PICS[key]) return { tw: card.w, key: null };
+      if (!this.textures.exists("nab-" + key)) { this.picMissing = true; return { tw: card.w, key: null }; } // redrawn when it arrives
       if (this.portrait) return { tw: card.w, key: key, below: true };
       var w = 270;
       return { tw: card.w - w - 22, key: key, x: card.x + card.w - w, w: w };
