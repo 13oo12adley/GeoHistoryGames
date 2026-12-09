@@ -48,18 +48,33 @@
   // scene shuts down.
   GHG.setStageSize = function (scene, w, h) {
     var el = scene.game.canvas.parentElement;
-    if (el) el.style.aspectRatio = w + " / " + h;
+    if (el) {
+      el.style.aspectRatio = w + " / " + h;
+      el.style.setProperty("--stage-ratio", String(w / h));
+    }
     scene.scale.setGameSize(w, h);
     scene.scale.refresh();
+    GHG.showWholeStage(el);
     if (!scene.__ghgRestoreSize) {
       scene.__ghgRestoreSize = true;
       scene.events.once("shutdown", function () {
         scene.__ghgRestoreSize = false;
-        if (el) el.style.aspectRatio = "";
+        if (el) { el.style.aspectRatio = ""; el.style.removeProperty("--stage-ratio"); }
         scene.scale.setGameSize(GHG.WIDTH, GHG.HEIGHT);
         scene.scale.refresh();
       });
     }
+  };
+
+  // On a small screen, scroll the page so the whole game is in view (the stage is sized to fit
+  // the screen in site.css). Does nothing when it is already fully visible.
+  GHG.showWholeStage = function (el) {
+    if (!el || !el.getBoundingClientRect || window.innerWidth >= 900) return;
+    requestAnimationFrame(function () {
+      var r = el.getBoundingClientRect();
+      if (r.top >= 0 && r.bottom <= window.innerHeight) return;
+      window.scrollTo({ top: window.scrollY + r.top - Math.max(0, (window.innerHeight - r.height) / 2), behavior: "smooth" });
+    });
   };
 
   // Load pictures after the game has started, so players on phones don't wait for every
