@@ -118,7 +118,8 @@
       if (D.feedback) D.feedback.show(g);
       try { history.replaceState(null, "", location.pathname + "?game=" + slug); } catch (e) {}
     });
-    document.getElementById("game").scrollIntoView({ behavior: "smooth", block: "nearest" });
+    if (D.showWholeStage && window.innerWidth < 900) D.showWholeStage(document.getElementById("game"));
+    else document.getElementById("game").scrollIntoView({ behavior: "smooth", block: "nearest" });
   }
 
   // ---------- Page ----------

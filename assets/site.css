@@ -238,6 +238,10 @@ a { color: inherit; }
 .era-tab[aria-current="page"] { color: var(--band); background: var(--band-fg); border-color: var(--band-fg); }
 .stage.live { display: block; padding: 0; border: 0; background: var(--band); overflow: hidden; border-bottom: 4px solid var(--c, var(--accent)); }
 .stage.live canvas { display: block; }
+/* The whole game always fits on one screen, so a player never has to scroll the page to reach
+   part of it (on a phone, a swipe on the game drags a tile instead of scrolling).
+   --stage-ratio is the game's width / height; GHG.setStageSize updates it. */
+.stage.live { max-width: min(100%, 60rem, calc((100svh - 12px) * var(--stage-ratio, 1.6))); }
 /* Shown while the game engine downloads (Phaser replaces it with the canvas). */
 .stage.live:empty { display: grid; place-items: center; }
 .stage.live:empty::before { content: "Loading the game…"; color: var(--band-muted, #a9b7bf); font-size: 1.1rem; animation: ghg-pulse 1.4s ease-in-out infinite alternate; }
